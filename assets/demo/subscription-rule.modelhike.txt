@@ -1,0 +1,19 @@
+Subscription
+============
+** id          : ID
+*  owner       : Reference@Customer
+*  status      : String
+-  cancelledAt : Date
+
+Cancellation Rules
+??????????????????
+@ input:: subscription: Subscription
+@ output:: canCancel: Boolean
+
+rule activeOnly
+| when: subscription.status == "ACTIVE"
+| then: canCancel = true
+
+rule notActive
+| when: otherwise
+| then: canCancel = false

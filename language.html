@@ -1,0 +1,528 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="light" />
+  <meta name="theme-color" content="#0A1128" />
+
+  <title>Language &amp; Compiler — ModelHike</title>
+  <meta name="description"
+    content="The ModelHike modeling language: typed, Markdown-inspired Source Models — validated, inspected, and compiled through deterministic blueprints. CLI and MCP included." />
+
+  <link rel="canonical" href="https://modelhike.com/language.html" />
+  <link rel="icon" href="assets/logo-mark.svg" type="image/svg+xml" />
+  <link rel="manifest" href="assets/site.webmanifest" />
+  <link rel="alternate" type="text/markdown" href="language.md" title="Page copy (markdown)" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://modelhike.com/language.html" />
+  <meta property="og:title" content="A language for WHAT. Blueprints for HOW. — ModelHike" />
+  <meta property="og:description" content="Typed Source Models, validated. Compiled through deterministic blueprints." />
+  <meta property="og:image" content="https://modelhike.com/assets/og.svg" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="preload" href="assets/fonts/Wremena%20Bold.woff" as="font" type="font/woff" crossorigin />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="assets/styles.css" />
+
+  <noscript><style>
+    .tabpanel { display: block; }
+    .stepper__panel { display: block; }
+    [hidden] { display: block !important; }
+  </style></noscript>
+
+  <script>
+    (function () {
+      try {
+        if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          document.documentElement.classList.add('js-anim');
+        }
+      } catch (e) { /* no-op */ }
+    })();
+  </script>
+</head>
+
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="grid-bg" aria-hidden="true"></div>
+
+  <header class="nav" id="nav">
+    <div class="container nav__inner">
+      <a href="index.html" class="brand" aria-label="ModelHike home">
+        <img src="assets/logo-mark.svg" class="brand__mark" width="24" height="24" alt="" aria-hidden="true" />
+        <span class="brand__name">ModelHike</span>
+        <span class="brand__tag">/ language</span>
+      </a>
+      <button class="nav__toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="nav__links" id="nav-links" aria-label="Primary">
+        <a href="index.html#vs-spec">vs Spec-Driven</a>
+        <a href="https://github.com/modelhike/modelhike" rel="noopener">GitHub</a>
+        <a href="index.html#start" class="btn btn--nav">Get Started</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <div class="pagehead">
+      <div class="container">
+        <span class="eyebrow" data-reveal>Meet ModelHike</span>
+        <h1 data-reveal>A language for WHAT.<br />Blueprints for HOW.</h1>
+        <p class="punch" data-reveal>ModelHike is a typed application modeling language and compiler.
+          Lightweight, Markdown-inspired syntax defines application structures and supported behavior.
+          The compiler validates models and turns supported declarations into conventional source code through framework-specific blueprints.</p>
+        <p class="line" data-reveal>Readable enough to discuss. Precise enough to compile.</p>
+      </div>
+    </div>
+
+    <!-- (b) annotated DSL sample -->
+    <section class="subsection" aria-labelledby="syntax-title">
+      <div class="container">
+        <h2 id="syntax-title" data-reveal>The syntax at a glance</h2>
+        <div class="split split--wide-left">
+          <div class="codeframe" data-reveal>
+            <div class="codeframe__bar"><span>billing.modelhike — syntax excerpt</span><span>modelhike</span></div>
+            <pre><code><span class="mh-cmt">===</span>
+Billing APIs   <span class="mh-tag">#blueprint(api-nestjs-monorepo)</span>
+<span class="mh-cmt">====</span>
++ Billing
+
+<span class="mh-cmt">=== Billing ===</span>
+
+<span class="mh-key">Subscription</span>
+<span class="mh-key">============</span>
+<span class="mh-mark">**</span> _id: String
+<span class="mh-mark">*</span>  plan: <span class="mh-type">Plan</span>
+<span class="mh-mark">*</span>  owner: <span class="mh-type">Customer</span>
+<span class="mh-mark">*</span>  startDate: Date
+<span class="mh-mark">-</span>  cancelledAt: Date
+<span class="mh-key">~</span>  cancel(): void
+<span class="mh-key">~</span>  renew(months): Subscription</code></pre>
+          </div>
+          <ul class="legend" data-reveal>
+            <li><code>**</code> identity — marks the record's key</li>
+            <li><code>*</code> required property</li>
+            <li><code>-</code> optional property</li>
+            <li><code>~</code> method signature</li>
+            <li><code>===</code> containers and modules</li>
+            <li><code>+</code> declares a module in a container</li>
+            <li><code>#blueprint(…)</code> assigns the generation target</li>
+          </ul>
+        </div>
+        <p class="caption" data-reveal style="margin-top:14px">Syntax excerpt — Plan and Customer definitions omitted. A runnable model defines every referenced type.</p>
+      </div>
+    </section>
+
+    <!-- (c) workflow loop -->
+    <section class="subsection" aria-labelledby="loop-title">
+      <div class="container">
+        <h2 id="loop-title" data-reveal>Define. Validate. Inspect. Compile. Extend.</h2>
+        <ol class="steps">
+          <li data-reveal><span class="n">01</span><div><b>Define</b><p>Describe application concepts and supported behaviors in the modeling language.</p></div></li>
+          <li data-reveal><span class="n">02</span><div><b>Validate</b><p>Check supported structural and semantic rules with compiler diagnostics.</p></div></li>
+          <li data-reveal><span class="n">03</span><div><b>Inspect</b><p>Explore entities, operations, dependencies, and generated artifacts.</p></div></li>
+          <li data-reveal><span class="n">04</span><div><b>Compile</b><p>Transform supported definitions into source code using implementation blueprints.</p></div></li>
+          <li data-reveal><span class="n">05</span><div><b>Extend</b><p>Write conventional code for algorithms and behavior better expressed imperatively.</p></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- (d) pipeline -->
+    <section class="subsection" aria-labelledby="pipe-title">
+      <div class="container">
+        <h2 id="pipe-title" data-reveal>The pipeline</h2>
+        <p class="lead" data-reveal>Six phases. The model load path is shared by every command.</p>
+        <div class="pipelinerail" data-reveal aria-label="Compiler pipeline">
+          <span class="pnode" style="--pd:0s"><span>Discover</span></span>
+          <span class="pnode" style="--pd:0.45s"><span>Load</span></span>
+          <span class="pnode" style="--pd:0.9s"><span>Hydrate</span></span>
+          <span class="pnode" style="--pd:1.35s"><span>Validate</span></span>
+          <span class="pnode" style="--pd:1.8s"><span>Render</span></span>
+          <span class="pnode" style="--pd:2.25s"><span>Persist</span></span>
+        </div>
+        <ul class="legend" data-reveal style="max-width:680px;margin-top:20px">
+          <li><b>Discover</b> — find all <code>.modelhike</code> files</li>
+          <li><b>Load</b> — parse into the in-memory model</li>
+          <li><b>Hydrate</b> — post-load refinements and annotation cascade</li>
+          <li><b>Validate</b> — semantic checks with structured diagnostics; never halts</li>
+          <li><b>Render</b> — run the blueprint's templates and scripts</li>
+          <li><b>Persist</b> — write generated files to the output directory</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- (e) CLI examples -->
+    <section class="subsection" id="cli" aria-labelledby="cli-title">
+      <div class="container">
+        <h2 id="cli-title" data-reveal>CLI examples</h2>
+        <p class="lead" data-reveal>A non-interactive Smart CLI: human-readable by default, <code>--format json</code> for structured output, stdin via <code>--input -</code>, no prompts.</p>
+
+        <div data-reveal>
+          <div class="tabs" role="tablist" aria-label="CLI command examples">
+            <button role="tab" aria-selected="true" id="tab-validate" aria-controls="panel-validate">validate</button>
+            <button role="tab" aria-selected="false" id="tab-dry-run" aria-controls="panel-dry-run" tabindex="-1">dry-run</button>
+            <button role="tab" aria-selected="false" id="tab-generate" aria-controls="panel-generate" tabindex="-1">generate</button>
+            <button role="tab" aria-selected="false" id="tab-explain" aria-controls="panel-explain" tabindex="-1">explain</button>
+            <button role="tab" aria-selected="false" id="tab-wdo" aria-controls="panel-wdo" tabindex="-1">what-depends-on</button>
+            <button role="tab" aria-selected="false" id="tab-fix" aria-controls="panel-fix" tabindex="-1">fix</button>
+            <button role="tab" aria-selected="false" id="tab-preflight" aria-controls="panel-preflight" tabindex="-1">preflight</button>
+          </div>
+
+          <div class="cli-panel">
+            <div role="tabpanel" id="panel-validate" class="tabpanel is-active" aria-labelledby="tab-validate">
+              <span class="badge">Documented example — diagnosing an unresolved type</span>
+              <pre><code><span class="c-cmt"># the model references CustomerProfile, which is never defined</span>
+$ printf '===\nAPIs\n====\n+ Billing\n\n=== Billing ===\n\nSubscription\n============\n* _id: String\n* owner: CustomerProfile\n' \
+    | .build/debug/modelhike validate --input -
+
+<span class="c-cmt">→ W301  Type 'CustomerProfile' referenced by property 'owner' in 'Subscription' not found.</span>
+<span class="c-cmt"># fix the model, or let `modelhike fix` attempt supported corrections first</span></code></pre>
+            </div>
+            <div role="tabpanel" id="panel-dry-run" class="tabpanel" aria-labelledby="tab-dry-run" hidden>
+              <span class="badge">Example command</span>
+              <pre><code>$ modelhike dry-run --input model.modelhike --blueprint api-nestjs-monorepo --container APIs
+
+<span class="c-cmt"># previews the generated file tree and manifest without writing anything</span></code></pre>
+            </div>
+            <div role="tabpanel" id="panel-generate" class="tabpanel" aria-labelledby="tab-generate" hidden>
+              <span class="badge">Example command</span>
+              <pre><code>$ modelhike generate --input model.modelhike --blueprint api-nestjs-monorepo --container APIs --output ./generated
+
+<span class="c-cmt"># without --output, files are written to ./modelhike-output</span>
+<span class="c-cmt"># with --blueprint, also pass a target: --container (here) or --system-view</span></code></pre>
+            </div>
+            <div role="tabpanel" id="panel-explain" class="tabpanel" aria-labelledby="tab-explain" hidden>
+              <span class="badge">Example command</span>
+              <pre><code>$ modelhike explain --input model.modelhike
+
+<span class="c-cmt"># summarizes what the model means: containers, entities, APIs, relationships</span></code></pre>
+            </div>
+            <div role="tabpanel" id="panel-wdo" class="tabpanel" aria-labelledby="tab-wdo" hidden>
+              <span class="badge">Example command</span>
+              <pre><code>$ modelhike what-depends-on Payment --input model.modelhike
+
+<span class="c-cmt"># reverse dependencies across model references —</span>
+<span class="c-cmt"># supports rename/remove impact analysis</span></code></pre>
+            </div>
+            <div role="tabpanel" id="panel-fix" class="tabpanel" aria-labelledby="tab-fix" hidden>
+              <span class="badge">Example command</span>
+              <pre><code>$ modelhike fix --input model.modelhike --codes W301
+
+<span class="c-cmt"># attempts supported auto-fixes and returns corrected model text with an audit trail</span></code></pre>
+            </div>
+            <div role="tabpanel" id="panel-preflight" class="tabpanel" aria-labelledby="tab-preflight" hidden>
+              <span class="badge">Example command</span>
+              <pre><code>$ modelhike preflight --input model.modelhike --blueprint api-nestjs-monorepo
+
+<span class="c-cmt"># generation-readiness checklist: validation state, module references, blueprint assignment</span></code></pre>
+            </div>
+          </div>
+        </div>
+
+        <p class="caption" data-reveal style="margin-top:20px">Exit codes: 0 success · 1 warnings · 2 errors · 3 parse failure · 4 generation failure.</p>
+        <p class="caption" data-reveal style="margin-top:8px">Run it yourself: clone <a href="https://github.com/modelhike/modelhike" rel="noopener" style="text-decoration:underline">github.com/modelhike/modelhike</a> and <code>swift build</code>. Outputs shown here are transcribed from the reference docs unless labeled recorded.</p>
+      </div>
+    </section>
+
+    <!-- (f) MCP -->
+    <section class="subsection" aria-labelledby="mcp-title">
+      <div class="container">
+        <h2 id="mcp-title" data-reveal>MCP tools for AI agents</h2>
+        <p class="lead" data-reveal>The MCP server runs over stdio — no HTTP, no networking config. Agents in Cursor, Windsurf, or Claude Code call structured JSON tools directly.</p>
+        <div class="tooltable-wrap" data-reveal>
+          <table class="tooltable">
+            <thead><tr><th scope="col">Tool</th><th scope="col">What it does</th></tr></thead>
+            <tbody>
+              <tr><td><code>modelhike/validate</code></td><td>Parse and validate a model. Structured diagnostics with codes like W301.</td></tr>
+              <tr><td><code>modelhike/generate</code></td><td>Compile the model and persist generated output. Returns the file manifest.</td></tr>
+              <tr><td><code>modelhike/dry-run</code></td><td>Preview generated files and the output tree without writing anything.</td></tr>
+              <tr><td><code>modelhike/inline-generate</code></td><td>Generate from inline model content and an inline blueprint JSON object.</td></tr>
+              <tr><td><code>modelhike/explain</code></td><td>Summarize containers, entities, APIs, relationships.</td></tr>
+              <tr><td><code>modelhike/inspect</code></td><td>Drill into one entity: properties, references, generated artifacts.</td></tr>
+              <tr><td><code>modelhike/what-depends-on</code></td><td>Reverse dependencies, with rename/remove impact analysis.</td></tr>
+              <tr><td><code>modelhike/list-types</code></td><td>List declared model types so agents can resolve unfound-type diagnostics.</td></tr>
+              <tr><td><code>modelhike/fix</code></td><td>Attempt supported auto-fixes; returns corrected text plus an audit trail.</td></tr>
+              <tr><td><code>modelhike/preflight</code></td><td>Generation-readiness checklist across validation, module references, blueprint assignment.</td></tr>
+              <tr><td><code>modelhike/list-blueprints</code></td><td>Show available code-generation blueprints.</td></tr>
+              <tr><td><code>modelhike/dsl-schema-in-markdown</code></td><td>The canonical DSL specification as markdown.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="cmd cmd--light" data-reveal style="margin-top:20px" role="group" aria-label="MCP configuration">
+          <pre><code><span class="c-cmt">"mcpServers": {</span>
+  "modelhike": {
+    "command": "/path/to/.build/debug/modelhike-mcp",
+    "transportType": "stdio"
+  }
+<span class="c-cmt">}</span></code></pre>
+          <button class="copy" type="button" data-copy='{"command":"/path/to/.build/debug/modelhike-mcp","transportType":"stdio"}'>Copy</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- (g) blueprints -->
+    <section class="subsection" aria-labelledby="bps-title">
+      <div class="container">
+        <h2 id="bps-title" data-reveal>Blueprints</h2>
+        <p class="lead" data-reveal>A blueprint is a folder of templates and scripts that compiles a model into a specific stack. Add your own with <code>--blueprints &lt;path&gt;</code>.</p>
+        <div class="tooltable-wrap" data-reveal>
+          <table class="tooltable">
+            <thead><tr><th scope="col">Blueprint</th><th scope="col">Stack</th><th scope="col">Surface</th></tr></thead>
+            <tbody>
+              <tr><td><code>api-nestjs-monorepo</code></td><td>NestJS + TypeScript monorepo</td><td>REST APIs, CQRS (<code>@nestjs/cqrs</code>), MongoDB, Yup validation, soft delete + audit, pagination, PlantUML docs</td></tr>
+              <tr><td><code>api-springboot-monorepo</code></td><td>Spring Boot 3.x + Java</td><td>GraphQL APIs, reactive WebFlux, MongoDB</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="caption" data-reveal style="margin-top:14px">Blueprints have different capabilities and surfaces. A model preserves your definitions; it does not make frameworks identical.</p>
+      </div>
+    </section>
+
+    <!-- relocated: #why -->
+    <section class="subsection" id="why" aria-labelledby="why-title">
+      <div class="container">
+        <span class="eyebrow" data-reveal>Why compile a spec</span>
+        <h2 id="why-title" data-reveal>The spec became the source of truth. But the AI still has to guess.</h2>
+        <p class="lead" data-reveal>Spec-driven development is an important step forward. It places requirements and design decisions before implementation. But a specification interpreted by an AI and a specification understood by a compiler are not the same thing.</p>
+        <p class="lead" data-reveal>Interpretation leaves implementation decisions open. Probabilistic generation may produce different implementations from the same requirements. And someone must verify not only what changed, but whether the implementation still reflects intent.</p>
+        <div class="split" data-reveal style="margin-top:14px">
+          <div class="codeframe">
+            <div class="codeframe__bar"><span>Spec interpreted</span></div>
+            <pre><code>Specification
+  → AI interpretation
+  → Source Code</code></pre>
+          </div>
+          <div class="codeframe">
+            <div class="codeframe__bar"><span>Spec compiled</span></div>
+            <pre><code>Typed Source Model
+  → Compiler + Blueprints
+  → Source Code</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- relocated: #change -->
+    <section class="subsection" id="change" aria-labelledby="change-title">
+      <div class="container">
+        <span class="eyebrow" data-reveal>When requirements change</span>
+        <h2 id="change-title" data-reveal>Fix the source. Not the symptoms.</h2>
+        <p class="lead" data-reveal>AI still finds the right change. Once a decision is in a blueprint, nobody reinvents it.</p>
+        <div class="split" data-reveal>
+          <div class="codeframe">
+            <div class="codeframe__bar"><span>Spec-driven AI workflow</span></div>
+            <pre><code>Update spec
+  → AI interpretation
+  → Generated changes
+  → Review and correct</code></pre>
+          </div>
+          <div class="codeframe">
+            <div class="codeframe__bar"><span>ModelHike workflow</span></div>
+            <pre><code>Update supported Source Model
+  → Validate
+  → Compile
+  → Verify</code></pre>
+          </div>
+        </div>
+
+        <div class="stepper" data-reveal id="stepper" data-player="changestory" aria-label="Change workflow">
+          <div class="stepper__nav" role="tablist" aria-label="Change steps">
+            <button role="tab" aria-selected="true" aria-current="true" data-step="1" id="cs-1">1 · Model before</button>
+            <button role="tab" aria-selected="false" data-step="2" id="cs-2" tabindex="-1">2 · The change</button>
+            <button role="tab" aria-selected="false" data-step="3" id="cs-3" tabindex="-1">3 · Validate</button>
+            <button role="tab" aria-selected="false" data-step="4" id="cs-4" tabindex="-1">4 · Compile</button>
+            <button role="tab" aria-selected="false" data-step="5" id="cs-5" tabindex="-1">5 · Inspect impact</button>
+            <button role="tab" aria-selected="false" data-step="6" id="cs-6" tabindex="-1">6 · Still yours</button>
+          </div>
+          <div class="stepper__panel is-active" data-panel="1" role="tabpanel" aria-labelledby="cs-1">
+            <h3>Model before</h3>
+            <p>The Subscription entity, before the change.</p>
+            <pre><code><span class="mh-key">Subscription</span>
+<span class="mh-key">============</span>
+<span class="mh-mark">**</span> _id: String
+<span class="mh-mark">*</span>  plan: <span class="mh-type">Plan</span>
+<span class="mh-mark">*</span>  owner: <span class="mh-type">Customer</span>
+<span class="mh-mark">*</span>  startDate: Date
+<span class="mh-mark">-</span>  cancelledAt: Date</code></pre>
+          </div>
+          <div class="stepper__panel" data-panel="2" role="tabpanel" aria-labelledby="cs-2" hidden>
+            <h3>The change</h3>
+            <p>Business wants pausing: one optional date. The entire business-level decision is two lines.</p>
+            <pre><code><span class="mh-mark">*</span>  startDate: Date
+<span class="d-add">+  -  pausedAt: Date</span>
+<span class="mh-mark">-</span>  cancelledAt: Date</code></pre>
+          </div>
+          <div class="stepper__panel" data-panel="3" role="tabpanel" aria-labelledby="cs-3" hidden>
+            <h3>Validate</h3>
+            <p>Run the compiler's structural and semantic checks.</p>
+            <pre><code>$ modelhike validate --input billing.modelhike</code></pre>
+            <p class="caption" style="margin-top:10px">Example command · the complete fixture defines every referenced type (Plan, Customer)</p>
+          </div>
+          <div class="stepper__panel" data-panel="4" role="tabpanel" aria-labelledby="cs-4" hidden>
+            <h3>Compile</h3>
+            <p>Load → Hydrate → Validate → Render → Persist.</p>
+            <pre><code>$ modelhike generate --input billing.modelhike --blueprint api-nestjs-monorepo --container "Billing APIs"</code></pre>
+            <p class="caption" style="margin-top:10px">Example command · with <code style="font-size:inherit">--blueprint</code>, pass a target (<code style="font-size:inherit">--container</code>)</p>
+          </div>
+          <div class="stepper__panel" data-panel="5" role="tabpanel" aria-labelledby="cs-5" hidden>
+            <h3>Inspect impact</h3>
+            <p>Inspect the generated entity and validation definitions. Exact changes depend on the blueprint.</p>
+            <pre><code>$ modelhike inspect Subscription --input billing.modelhike</code></pre>
+            <p class="caption" style="margin-top:10px">Example command · recorded before/after diffs are added when available</p>
+          </div>
+          <div class="stepper__panel" data-panel="6" role="tabpanel" aria-labelledby="cs-6" hidden>
+            <h3>Still yours</h3>
+            <p>Behavior, tests, and review remain engineering work. Review the decision. Inspect the implementation. Verify the result.</p>
+          </div>
+        </div>
+
+        <div class="rule-card" data-reveal style="margin-top:24px">
+          <p class="rule-card__label">Direction of the project — not yet executable</p>
+          <p>Richer rule modeling is on the roadmap — e.g. "a refund never exceeds the original charge" as a first-class declaration. Today, such rules live in code and tests.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- relocated: #agents -->
+    <section class="subsection" id="agents" aria-labelledby="agents-title">
+      <div class="container">
+        <span class="eyebrow" data-reveal>AI where it helps. Determinism where it counts.</span>
+        <h2 id="agents-title" data-reveal>Prompts propose. Compilers enforce their rules.</h2>
+        <p class="lead" data-reveal>AI is good at exploration, interpretation, and proposing solutions. A compiler is good at applying rules that have already been defined. ModelHike brings both into one development workflow.</p>
+        <p class="lead" data-reveal>Agents drive the loop: draft → validate → diagnose → fix → explain → approve → generate.</p>
+        <p class="lead" data-reveal>Every MCP call returns structured JSON. Every diagnostic carries a stable code and a source location. The agent drives validation and error-correction; a developer approves the important decisions.</p>
+        <p class="pull" data-reveal>Use intelligence where judgment is needed. Use determinism where the rules are known.</p>
+        <p class="caption" data-reveal style="margin-top:14px">Deterministic means repeatable output from fixed model, blueprint, toolchain, and configuration inputs. It does not make an incorrect specification correct.</p>
+      </div>
+    </section>
+
+    <!-- relocated: #roadmap -->
+    <section class="subsection" id="roadmap" aria-labelledby="roadmap-title">
+      <div class="container">
+        <span class="eyebrow" data-reveal>Direction of the project</span>
+        <h2 id="roadmap-title" data-reveal>From modeling structure to modeling outcomes.</h2>
+        <p class="lead" data-reveal>Application types and relationships are a foundation. But business software ultimately exists to produce meaningful outcomes. A payment is authorized. An order is fulfilled. A reservation is cancelled. A refund respects its limits.</p>
+        <p class="lead" data-reveal>ModelHike is evolving toward richer outcome and constraint modeling — business behavior expressed more directly, without the model prescribing every implementation algorithm.</p>
+        <p class="pull" data-reveal>Not simply more code from fewer lines. <em>More application meaning, expressed before implementation.</em></p>
+        <p class="caption" data-reveal style="margin-top:14px">Roadmap: outcome/constraint modeling, packaged CLI distribution, VS Code extension, plugin system.</p>
+      </div>
+    </section>
+
+    <section class="closer minicloser" aria-label="Get started">
+      <div class="container">
+        <h2>Compile the WHAT. Automate the HOW.</h2>
+        <p>ModelHike — Own the WHAT. Automate the HOW.</p>
+        <div class="finale__cta">
+          <a class="btn btn--accent btn--lg" href="https://github.com/modelhike/modelhike" rel="noopener">Try ModelHike</a>
+          <a class="btn btn--on-dark btn--lg" href="index.html">Back to the story</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer" role="contentinfo">
+    <div class="container footer__inner">
+      <div>
+        <a href="index.html" class="brand" aria-label="ModelHike home">
+          <img src="assets/logo-mark.svg" class="brand__mark" width="24" height="24" alt="" aria-hidden="true" />
+          <span class="brand__name">ModelHike</span>
+        </a>
+        <p class="footer__motto">Own the WHAT. Automate the HOW.</p>
+        <p class="footer__sub">The Source Model Compiler.</p>
+      </div>
+      <div>
+        <h4>Product</h4>
+        <nav aria-label="Product">
+          <a href="index.html#model-native">Model-Native</a>
+          <a href="language.html">Language</a>
+          <a href="faq.html">FAQ</a>
+        </nav>
+      </div>
+      <div>
+        <h4>Resources</h4>
+        <nav aria-label="Resources">
+          <a href="https://github.com/modelhike/modelhike" rel="noopener">GitHub</a>
+          <a href="https://github.com/modelhike/modelhike/tree/main/docs" rel="noopener">Docs</a>
+          <a href="llms-full.txt">llms-full.txt</a>
+        </nav>
+      </div>
+    </div>
+    <div class="foot-scene" aria-hidden="true">
+      <svg viewBox="0 0 1600 220" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id="fs-sky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#0A1128"/><stop offset="0.5" stop-color="#182752"/><stop offset="1" stop-color="#0d1526"/>
+          </linearGradient>
+          <radialGradient id="fs-moon" cx="0.5" cy="0.5" r="0.5">
+            <stop offset="0" stop-color="#f6edc8" stop-opacity="0.9"/>
+            <stop offset="0.45" stop-color="#f6edc8" stop-opacity="0.28"/>
+            <stop offset="1" stop-color="#f6edc8" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="fs-far" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#3a4e78"/><stop offset="1" stop-color="#243453"/>
+          </linearGradient>
+          <linearGradient id="fs-mid" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#284a36"/><stop offset="1" stop-color="#18291f"/>
+          </linearGradient>
+        </defs>
+        <rect width="1600" height="220" fill="url(#fs-sky)"/>
+        <!-- stars -->
+        <g fill="#aebfdf">
+          <circle cx="90" cy="30" r="1.4" opacity="0.85"/><circle cx="180" cy="60" r="1" opacity="0.5"/>
+          <circle cx="265" cy="24" r="1.1" opacity="0.65"/><circle cx="340" cy="48" r="0.9" opacity="0.4"/>
+          <circle cx="430" cy="18" r="1.5" opacity="0.9"/><circle cx="505" cy="55" r="1" opacity="0.5"/>
+          <circle cx="590" cy="30" r="1.2" opacity="0.7"/><circle cx="660" cy="64" r="0.9" opacity="0.45"/>
+          <circle cx="745" cy="20" r="1.3" opacity="0.8"/><circle cx="830" cy="50" r="1" opacity="0.55"/>
+          <circle cx="915" cy="26" r="1.4" opacity="0.85"/><circle cx="990" cy="60" r="0.9" opacity="0.4"/>
+          <circle cx="1080" cy="22" r="1.1" opacity="0.6"/><circle cx="1160" cy="52" r="1" opacity="0.5"/>
+          <circle cx="1250" cy="34" r="1.4" opacity="0.75"/><circle cx="1330" cy="14" r="1" opacity="0.5"/>
+          <circle cx="1420" cy="58" r="1.2" opacity="0.65"/><circle cx="1500" cy="26" r="0.9" opacity="0.45"/>
+          <circle cx="1560" cy="70" r="1.1" opacity="0.6"/>
+        </g>
+        <!-- moon + halo -->
+        <circle cx="1120" cy="52" r="46" fill="url(#fs-moon)"/>
+        <circle cx="1120" cy="52" r="19" fill="#f2e7c4"/>
+        <!-- far ridge (hazy): irregular satellite peaks -->
+        <path d="M0 138 L60 118 L118 130 L178 96 L228 118 L290 104 L348 124 L420 96 L478 118 L540 108 L606 128 L680 100 L742 118 L812 92 L880 116 L950 104 L1018 122 L1090 96 L1160 120 L1240 108 L1312 124 L1380 104 L1450 122 L1520 110 L1600 126 V220 H0 Z" fill="url(#fs-far)" opacity="0.8"/>
+        <!-- hero peak, snow-capped — echoes the badge silhouette -->
+        <path d="M445 178 C490 140 528 98 558 62 C569 48 577 42 586 42 C595 42 603 48 614 62 C644 98 682 140 727 178 L670 200 L502 200 Z" fill="#2a4470"/>
+        <path d="M445 178 C490 140 528 98 558 62 L586 42 L586 200 L502 200 Z" fill="#233a61" opacity="0.7"/>
+        <path d="M558 62 C569 48 577 42 586 42 C595 42 603 48 614 62 C621 70 628 79 634 87 L622 82 L612 91 L600 80 L589 88 L577 78 L567 86 L558 79 L551 82 Z" fill="#e9e4d4" opacity="0.9"/>
+        <!-- mid ridge (alpine green), rolling organic slopes -->
+        <path d="M0 176 C50 166 90 150 130 146 C170 142 205 156 250 150 C295 144 325 126 365 130 C405 134 430 152 475 150 C520 148 555 130 600 132 C645 134 685 154 730 152 C775 150 815 134 860 138 C905 142 945 160 990 158 C1035 156 1075 140 1120 144 C1165 148 1205 164 1250 160 C1295 156 1335 142 1380 146 C1425 150 1465 162 1510 158 C1545 155 1580 152 1600 154 V220 H0 Z" fill="url(#fs-mid)"/>
+        <!-- winding trail down the hero peak's green foot, toward the badge -->
+        <path d="M586 96 C572 110 548 116 558 128 C568 140 536 146 540 158 C544 170 552 184 556 196" fill="none" stroke="#e8e2d2" stroke-width="4.5" stroke-linecap="round" opacity="0.5"/>
+        <circle cx="558" cy="128" r="4" fill="#e8e2d2" opacity="0.5"/>
+        <circle cx="540" cy="158" r="4" fill="#e8e2d2" opacity="0.5"/>
+        <!-- near ridge (dark), rolling terrain -->
+        <path d="M0 200 C60 186 130 170 210 174 C290 178 350 194 430 190 C510 186 570 170 650 174 C730 178 800 196 880 192 C960 188 1030 172 1110 176 C1190 180 1260 196 1340 192 C1420 188 1500 174 1600 184 V220 H0 Z" fill="#0a1224"/>
+        <!-- pines on the near ridge -->
+        <g fill="#070d18">
+          <path d="M98 186 l9 -26 9 26 Z"/><path d="M112 190 l6 -17 6 17 Z"/>
+          <path d="M420 190 l10 -28 10 28 Z"/><path d="M436 194 l6 -16 6 16 Z"/>
+          <path d="M726 186 l9 -24 9 24 Z"/><path d="M740 190 l5 -14 5 14 Z"/>
+          <path d="M1090 178 l10 -26 10 26 Z"/><path d="M1104 183 l6 -15 6 15 Z"/>
+          <path d="M1336 190 l9 -24 9 24 Z"/>
+          <path d="M1470 188 l8 -20 8 20 Z"/><path d="M1482 192 l5 -13 5 13 Z"/>
+        </g>
+      </svg>
+      <img class="foot-scene__logo" src="assets/logo-transparent.png" alt="">
+    </div>
+    <div class="container footer__bottom">
+      <span>© <span id="year">2026</span> ModelHike · MIT License</span>
+      <span>compiled, not guessed.</span>
+    </div>
+  </footer>
+
+  <script src="assets/app.js" defer></script>
+</body>
+
+</html>

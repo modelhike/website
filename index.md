@@ -1,304 +1,69 @@
-# ModelHike — Site Copy v1
+# ModelHike — Own the WHAT. Automate the HOW.
 
-Companion markdown for `index.html` (same basename: one `.html`, one `.md` per page).
-Faithful mirror of the live page. Section numbers follow top-to-bottom order.
-Update this file whenever `index.html` copy changes.
+AI is stealing your time. Your spec is still a prompt. Every run, AI interprets it again — a different guess each time.
+Source shouldn't be prompt-guessed. **Make it compiled.**
 
-**Brand stack reference**
+## The problem
+Your app's behavior is hidden in your code. One rule. Five files. No single place to read it.
+When can a subscription be cancelled? Ask five files. The decision is buried.
+And AI makes it worse. Code got cheaper. Your attention didn't.
 
-- Category: Intent compiler
-- Slogan: Diff the Intent, not the Code
-- Hero: AI is stealing your time. Diff the Intent, not the Code.
-- Technical positioning: Intent-native, not prompt-guessed
-- Manifestos in use:
-  - *Code is downstream now.*
-  - *ModelHike is Intent-native. Not prompt-guessed.*
-  - *Source intent is the new source code.*
+## The answer
+Source Code has a missing counterpart. Meet the Source Model.
+WHY is Intent (purpose). WHAT is the Source Model (domain, relationships, behavior). HOW is Source Code (implementation).
+Typed. Versioned. Validated. Compiled. Kept for the next change.
+The Subscription model even holds the Cancellation Rules block (@ input / @ output / rule → when / then) — the rule, in one place. One rule. One place. Readable and compilable.
 
----
+## Why not specs
+Spec-driven dev has the right intent. And the wrong implementation. It made the spec the source of truth, then asked AI to guess the code.
+Three flaws:
+1. **The spec is prose. Prose is ambiguous.** Natural language leaves the HOW open to interpretation. If implementation details are still debatable, the foundation is already weak.
+2. **The AI is non-deterministic.** Same spec, same model, two runs: two codebases, two different bugs.
+3. **The human is the bottleneck.** Every generated diff, reviewed line by line, by an exhausted senior at 4:47pm on a Friday.
+Prose in. LLM guess out. Different every time. Three flaws, compounding. So what fixes all three?
 
-## 1. Hero
+## The contrast
+Spec-driven vs Model-Native. Same goal. A better way for the AI-era.
+Spec-driven: Spec → AI interprets → Code. Interpreted. Regenerated. Re-reviewed.
+Model-Native: Source Model → Compiler + Blueprints → Code. Validated. Compiled. Reviewed once.
+Stop treating the spec as instructions for AI. Start treating it as source.
 
-> AI is stealing your time.
+## The idea
+Welcome to Model-Native Development.
+ModelHike fixes all three — by moving up from source code to the Source Model.
+- **Declaration, not prose.** (fixes: ambiguity) Stop describing your app in English and hoping AI reads it right. Define entities, APIs, relationships, and rules precisely in one typed DSL.
+- **Compilation, not generation.** (fixes: drift) Same model + blueprint → same output. Auditable. Reproducible. Shippable.
+- **Review at the source.** (fixes: the bottleneck) Review a few lines of model change, not hundreds of generated files.
+- **AI in the loop.** (keeps AI where it helps) AI in your editor drafts and refines the model through MCP. The compiler handles the rest: grounded, repeatable, reviewable.
+Not a planning doc. Not a stale diagram. Not a discarded prompt. The same model card rides a timeline: drafted → generated → rule changed → re-targeted.
+A model that outlives your code.
+Model what's meaningful. Code what's necessary. Automate what's repeatable.
+No code cage. Output is real source code you can read, test, and change.
 
-# Diff the Intent, not the Code.
+## Meet ModelHike — how it works
+ModelHike is the markdown-like language for application modelling. You write the Source Model. Blueprints compile it into real, readable code.
+Own the WHAT. Automate the HOW. 38 lines in. 1,418 lines out.
 
-ModelHike is the intent compiler for the AI era. Spec-driven development has the right intent, but the wrong implementation.
+Recorded output (build artifacts excluded): a 38-line `.modelhike` model (Flight + Station, #blueprint(api-springboot-monorepo)) compiles into 37 files / 1,418 lines — 20 Java classes, a GraphQL schema, Gradle config, Docker files, HTTP request files, PlantUML docs.
+Annotations on the real model: `#blueprint(…)` target tag · `**`/`*` required · `-` optional · `Reference@Station` typed relationship.
 
-`$ npx modelhike demo` · `▶ Watch it work`
+## Portability
+The model stays. The technology can change. Same model. Different blueprint.
+NestJS/TypeScript (REST · CQRS · MongoDB) and Spring Boot/Java (GraphQL · WebFlux · MongoDB) today. More coming soon…
+Own your business logic. Not just your codebase.
 
-**Hero terminal (live demo stream):**
-
-```
-$ npx modelhike demo
-→ reading booking.modelhike   ·  18 lines
-→ resolving types             ·  Booking, User, Reservation
-→ compiling intent            ·  blueprint = nestjs
-✓ emitted 142 files           ·  deterministic hash 7af3·c910·ee01
-✓ bootstrapping api on :3000
-ready in 0.84s              
-```
-
----
-
-## 2. The Law — Rethink the workflow
-
-> Rethink the workflow
-
-### Stop staring at the source code.
-
-Code is abundant now. Human attention isn't. Shrink the review surface.
-
-**Source code is evidence, not the decision.**
-The generated source only proves a decision was made. The decision itself — the intent — is what matters and what should be reviewed.
-
-**Clear thinking matters more.**
-Faster agents don't remove the need for thinking — they raise the cost of unclear thinking. Vague intent compounds into broken code at scale.
-
-**Move the source of truth up.**
-Declare the why. Let the compiler emit the what. Code stays where it belongs — underneath.
-
-> Human attention is the scarce resource now.
-> **Code is downstream now.**
-
----
-
-## 3. The Move — How it works
-
-> How it works
-
-### Diff the why. Not the what.
-
-You write twenty lines. ModelHike compiles five hundred files, within a second. You diff why you wrote — not what fell out.
-
-**Source — `booking.modelhike` (declaration, 18 lines · the why):**
+## Your move
+Your spec was a prompt. Make it a Source Model.
+Clone it. Build it. Validate your first model.
+Open source. Real code. No code cage.
 
 ```
-Booking
-==========
-** id      : ID
-*  user    : Reference@User
--  status  : String
-*  total   : Decimal
-
-~ cancel(id: Int) : String
-|> DB Booking WHERE b -> b.id == id
-|> IF b.status == "confirmed"
-|   UPDATE b.status = "cancelled"
-|   return "cancelled"
-
-@ apis:: create, cancel, list
+git clone https://github.com/modelhike/modelhike
+cd modelhike && swift build
+printf '===\nAPIs\n====\n+ Billing\n\n=== Billing ===\n\nSubscription\n============\n* _id: String\n* name: String\n' \
+  | .build/debug/modelhike validate --input -
 ```
 
-**Output — `booking-service/` (file tree, 142 files · the what · 0.84s · deterministic · reproducible):**
+Swift 6 · macOS, Linux, Windows · MIT
 
-A NestJS monorepo with `apps/api/src/{booking,user}/…`, DTOs, guards, pipes, `libs/database/`, migrations, e2e tests, and config. The `booking/` subtree (module, controller, service, repository, entity) is tagged **+ from intent**.
-
-The why is yours. The what is automatic.
-
----
-
-## 4. The spec-driven trap
-
-> The spec-driven trap
-
-### Spec-driven has the right intent and the wrong implementation.
-
-Every other AI coding tool is intent-guessed. Prose in. LLM guess out. Different every time. **Three flaws, compounding.**
-
-**The spec is English. English is ambiguous.**
-Natural language leaves room for interpretation. If implementation details are still debatable, the foundation is already weak.
-
-**The AI is non-deterministic. The output drifts every run.**
-Same prompt, same spec, same model. Two different code. Two different bugs.
-
-**The human is in the loop. The loop is the bottleneck.**
-Spec-driven puts a human in front of every generated diff. Five hundred files of AI output, reviewed line by line, by an exhausted senior at 4:47pm Friday.
-
-*[Visual: confused robot beside broken generated documents — `assets/images/problem.png`]*
-
----
-
-## 5. The Answer — Intent-Native Development
-
-> The Answer
-
-### Intent-Native Development
-
-ModelHike fixes all three, by moving up from source code to source intent.<br />
-**Built for AI Agents:** 100% deterministic, zero hallucinations.
-
-**Declaration, not prose.**
-Stop describing your app in English and hoping AI interprets it correctly. Define your system architecture, APIs, and data models precisely in a unified DSL.
-
-**Compilation, not generation.**
-Same declaration twice produces the same code. Forever. Auditable. Reproducible. Shippable. No drift, no surprises.
-
-**Review at source intent.**
-You diff 20 lines of why, not 500 files of what. The loop tightens to where review is cheap.
-
-**AI in the Loop.**
-AI in your editor authors and refines the declaration. The transpiler handles the rest — grounded, repeatable, and reviewable.
-
-*[Visual: deterministic compiler producing structured outputs — `assets/images/solution_punchy.png`]*
-
-> **ModelHike is Intent-native. Not prompt-guessed.**
-
----
-
-## 6. Intent-native — Prompts guess. Compilers don't.
-
-> Intent-native
-
-### Prompts guess. Compilers don't.
-
-```diff
-- Prompt the same AI twice.
-  Get two different codebases. Ship both. Get two different bugs.
-
-+ Compile the same intent twice.
-  Get the same code. Forever.
-```
-
-That's not a tooling preference. It's the line between *hoping* and *shipping*.
-
-> **ModelHike is Intent-native. Not prompt-guessed.**
-
----
-
-## 7. Still the developer
-
-> You stay a developer
-
-### Still the developer. Just not the typist.
-
-The craft doesn't go away. The keystrokes do. Here's the shift.
-
-**What you keep**
-
-- You still **design**.
-- You still **hit flow**.
-- You still **ship at 4pm**.
-- You own the **source intent**, not just the source code.
-
-**What you stop**
-
-- You stop **typing** what the machine can type.
-- You stop **reviewing** generated code line by line.
-- You stop **losing** intent into source code.
-
-> **Source intent is the new source code.**
-
----
-
-## 8. The output is yours
-
-> No lock-in
-
-### The output is yours. Always.
-
-ModelHike creates a codebase, not a cage. Engineers stay in full control.
-
-**Edit the output directly.**
-The output is clean, idiomatic source code — not a generated artifact you're afraid to touch.
-
-**Let AI close the loop.**
-Use the ModelHike MCP or Skill in your editor to reverse-engineer changes back into the declaration — so the next transpile reflects your intent.
-
-**Evolve the system over time.**
-Declaration, blueprint, and output stay in sync — not by locking you in, but by giving you the tools to keep them aligned.
-
-```bash
-# 1. Transpile the declaration
-modelhike generate --input app.modelhike \
-  --blueprint api-nestjs-monorepo \
-  --output ./src
-
-# 2. Edit the output directly
-code ./src/orders/orders.service.ts
-
-# 3. In your AI editor, prompt:
-> "Update the ModelHike declaration and blueprint
-   (if needed) to reflect the changes I made in
-   orders.service.ts"
-```
-
----
-
-## 9. Get started
-
-> Get started
-
-### Command to running backend.
-### Thirty seconds. Fully Local.
-
-```
-$ npx modelhike demo
-```
-
-`[ GitHub ]` `[ Docs ]`
-
----
-
-## 10. FAQ — Questions developers ask
-
-> FAQ
-
-### Questions developers ask.
-
-**Isn't this just MDA / UML repackaged?**
-
-UML and MDA promised something similar — declare a model, generate the code. It failed because humans had to author the model by hand, and that was slower than just writing the code. The overhead killed adoption.
-
-ModelHike flips that: AI authors the declaration for you. The labor problem is gone. What remains is determinism — same input, same output, every time — and that's the part that actually ships.
-
-**How is this different from spec-driven dev?**
-
-Specs describe. Declarations compile. Same input twice in spec-driven gets you two codebases. Same input twice in ModelHike gets you the same code. Forever.
-
-**What about agent frameworks like LangGraph?**
-
-Different layer. Agent frameworks help the AI act. ModelHike makes the AI's output deterministic. Use both.
-
-**What if I want to edit the generated code?**
-
-Edit it. Then tell your AI editor to pull the change back into the declaration through the MCP. The declaration stays the source of truth. The code stays editable. Both stay in sync.
-
-**Is the DSL hard to learn?**
-
-If you've written a schema or a route definition, you know 80% of it. Most developers are fluent in an afternoon.
-
-**What languages and frameworks does it support?**
-
-NestJS and Spring Boot monorepos today. More blueprints shipping. The DSL is target-agnostic by design.
-
-
----
-
-## 11. Closing CTA
-
-### Ready to escape code review hell?
-
-Declare the app once. Let ModelHike transpile clean, pro-grade source code.
-
-`[ View on GitHub ]`
-
----
-
-## 12. Footer
-
-**ModelHike**
-*Diff the Intent, not the Code.*
-The intent compiler.
-
-**Product** — How it works · vs. spec-driven · Install · Docs
-**Resources** — GitHub · llms.txt · llms-full.txt
-**Project** — Manifesto
-
-© 2026 ModelHike · *compiled, not guessed.*
-
----
-
-## Changelog
-
-- **v1** — Baseline: faithful mirror of `index.html`. Companion file uses the same basename (`index.md`). Includes Intent-Native Development (four fixes), spec-driven trap, hero terminal, CTA band, footer nav, and six FAQ items.
+Links: [GitHub](https://github.com/modelhike/modelhike) · [Language](/language.html) · [FAQ](/faq.html)

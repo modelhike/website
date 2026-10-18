@@ -1,13 +1,14 @@
 # ModelHike — marketing site
 
-Static, dependency-free marketing site for **ModelHike**, the intent compiler.
-Built for senior developers and optimized for AI agents.
+Static, dependency-free marketing site for **ModelHike** — a typed application modeling language and compiler.
+Own the WHAT. Automate the HOW. Built for senior developers and optimized for AI agents.
 
 ## Stack
 
-- Plain `index.html` at repo root; everything else static lives under `assets/` (`styles.css`, `app.js`, icons, OG image, manifest, section images). No bundler, no framework.
-- Inter + Geist Mono via Google Fonts, plus locally-loaded **Wremena** for editorial serif headings (with system-font fallback throughout).
-- Vanilla `IntersectionObserver` for reveals, counters, and the file-tree compile animation.
+- Plain HTML at repo root; everything else static lives under `assets/`. No bundler, no framework.
+- **Wremena** (public domain, by The Temporary State) self-hosted in `assets/fonts/` for editorial serif headings — the previous jsDelivr CDN source went 404, so the font is now shipped with the site.
+- Inter + Geist Mono via Google Fonts.
+- Vanilla `IntersectionObserver` for reveals, the story rail, and the code-avalanche player; players are state machines with Step/Replay controls and full reduced-motion fallbacks. No JS is required to read any page.
 
 ## Run locally
 
@@ -23,43 +24,35 @@ npx serve -l 4000 .
 
 Then open http://localhost:4000.
 
-## Files
+## Pages
 
-| File                       | Purpose                                                                 |
-|----------------------------|-------------------------------------------------------------------------|
-| `index.html`               | Single-page site. Semantic HTML5 + JSON-LD (Organization, SoftwareApp, FAQPage). |
-| `assets/styles.css`        | Design system. Light warm, editorial. CSS variables.                   |
-| `assets/app.js`            | Hero terminal, file-tree compile animation, counters, copy button.      |
-| `assets/favicon.svg`       | SVG favicon (mountains-as-letter mark).                                 |
-| `assets/og.svg`            | Open Graph / Twitter card image.                                        |
-| `assets/site.webmanifest`  | PWA manifest.                                                           |
-| `assets/images/`           | Section illustrations (`rethink.png`, `problem.png`, `solution_punchy.png`). |
-| `llms.txt`                 | Concise machine-readable summary for LLMs ([llmstxt.org](https://llmstxt.org)). |
-| `llms-full.txt`            | Full marketing copy for LLM ingestion.                                  |
-| `robots.txt`               | Welcomes major AI crawlers explicitly.                                  |
-| `sitemap.xml`              | Sitemap.                                                                |
-| `index.md`                 | Markdown companion to `index.html` (same basename; full copy for humans + AI). | each `*.html` has a same-basename `*.md` with the full copy mirror for humans and AI (e.g. `index.html` + `index.md`). Add a new `.md` whenever you add a new HTML page.
+| File             | Purpose                                                                 |
+|------------------|-------------------------------------------------------------------------|
+| `index.html`     | Homepage: 9-screen narrative (problem → answer → why not specs → proof → how it works → portability → Model-Native → your move). |
+| `language.html`  | Language + compiler reference: annotated DSL, workflow, pipeline, CLI examples, MCP tools, blueprints, change story, agent loop, roadmap. |
+| `faq.html`       | 20-question FAQ with straight answers. JSON-LD FAQPage.                 |
+| `index.md` etc.  | Per-page markdown mirrors for humans + AI (same basename convention).   |
+
+## Assets
+
+| Path                          | Purpose                                                                 |
+|-------------------------------|-------------------------------------------------------------------------|
+| `assets/styles.css`           | Design system: warm paper, aubergine technical surfaces, olive accent, Wremena/Inter/Geist Mono. |
+| `assets/app.js`               | Hero transformation + terminal typing, story rail, vs-spec toggle, code avalanche, blueprint switch, tabs/steppers, FAQ, copy buttons, mobile nav. |
+| `assets/demo/airport-manifest.json` | Measured demo data: 38-line model → 37 files / 1,418 lines (build artifacts excluded). Drives the avalanche player. |
+| `assets/demo/airport/*`       | Recorded model + generated-file excerpts used in snippets.              |
+| `assets/fonts/`               | Self-hosted Wremena.                                                    |
+| `llms.txt`, `llms-full.txt`   | Machine-readable summary and full copy ([llmstxt.org](https://llmstxt.org)). |
+| `robots.txt`, `sitemap.xml`   | Crawler config + sitemap.                                               |
 
 ## AI-agent optimization
 
-This site is intentionally legible to AI crawlers and assistants:
+Semantic HTML5, JSON-LD (Organization, SoftwareApplication, FAQPage), `llms.txt`/`llms-full.txt`, per-page `*.md` companions, permissive `robots.txt`, and full rendering without JavaScript.
 
-- **Semantic HTML5**: `<header>`, `<main>`, `<section>`, `<article>`, `<nav>`, `<footer>`, single `<h1>`, descending headings.
-- **Structured data**: JSON-LD for `Organization`, `SoftwareApplication`, and `FAQPage` so the FAQ can surface as rich results.
-- **`llms.txt` + `llms-full.txt`**: concise + full content in the proposed [llms.txt](https://llmstxt.org/) format, linked from the `<head>` via `<link rel="alternate">` and from `robots.txt`.
-- **Per-page `*.md` companions**: same basename as each HTML page (e.g. `index.md` for `index.html`), linked from `<head>` as `alternate` markdown for crawlers and editors.
-- **Open Graph + Twitter cards** with a 1200×630 image.
-- **Permissive `robots.txt`** with explicit allows for `GPTBot`, `ClaudeBot`, `PerplexityBot`, `Google-Extended`, `Applebot-Extended`, `CCBot`, and friends.
-- **No JS required to read**: the entire copy renders without scripts; animations are progressive enhancement only.
+## Claims policy
 
-## Design notes
-
-- Palette: warm-paper canvas (`#ffffff` with cream alts `#f8f5f0` / `#f0ece5`), deep navy ink (`#0A1128`), green diff-add (`#4ade80`) and red diff-remove (`#f87171`) used semantically — matching the slogan *Diff the why, not the what*.
-- Typography: **Wremena** (serif) for editorial headings, **Inter** (sans) for UI prose, **Geist Mono** for code, declaration, terminal, and badges.
-- Motion: 600ms ease-out reveal on intersection. Honors `prefers-reduced-motion`.
-- Layout: 1180px max container, 760px narrow track for prose, generous whitespace.
+Every quantitative claim on the site is measured or labeled. The avalanche numbers come from a recorded compiler run (see `assets/demo/`); illustrative interactions are labeled as such. There is no npm package — install is `git clone` + `swift build` (Swift 6).
 
 ## Deploying
 
-Drop the folder on any static host: Vercel, Netlify, Cloudflare Pages, S3, GitHub Pages.
-No build step required.
+Drop the folder on any static host: Vercel, Netlify, Cloudflare Pages, S3, GitHub Pages. No build step required.

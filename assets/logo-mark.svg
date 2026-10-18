@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 88">
+  <!-- simplified ModelHike mark — same silhouette/trail feel as logo.png, fewer details -->
+  <path d="M47.5 3 C50.2 3 52.8 5.2 55.5 8.8 L80 39 C82.5 42.4 83.5 46.5 83.5 51 L83.5 68 C83.5 79.5 77 85 66.5 85 L29.5 85 C19 85 12.5 79.5 12.5 68 L12.5 51 C12.5 46.5 13.5 42.4 16 39 L40.5 8.8 C43.2 5.2 44.8 3 47.5 3 Z" fill="#0478F3"/>
+  <path d="M50 14.5 L57 22 L66 33 L74 28.5 L83.5 46 L83.5 85 L12.5 85 L12.5 46 L24 31 L31 36 L41 19 L46 15 Z" fill="#0A52B8"/>
+  <path d="M47.5 3.5 L47.5 15.5" stroke="#162B49" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M47.5 4 C51.5 4.8 54.5 6 58.5 6.8 L47.5 10.5 Z" fill="#FDFDFD"/>
+  <path d="M26 80 C40 77 52 73 47 64 C43 57 53 54 55 47 C57 40 47 38 47 31 C47 26 53 24 52 18" fill="none" stroke="#FDFDFD" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="47" cy="64" r="3.4" fill="#FDFDFD"/>
+  <circle cx="55" cy="47" r="3.4" fill="#FDFDFD"/>
+  <circle cx="47" cy="31" r="3.4" fill="#FDFDFD"/>
+</svg>

@@ -1,99 +1,97 @@
 /* =============================================================
- * ModelHike — site behaviors
+ * ModelHike — site behaviors v3
  *
  * Progressive enhancement contract:
- *   - All meaningful content is in HTML (visible to crawlers/AI/screen readers).
- *   - This script ENHANCES with motion. If it never runs, the page is complete.
- *   - When JS does run, we first reset elements to a "start" state, then animate
- *     them to the state already present in HTML.
- *
- * Vanilla JS. Zero deps. Honors prefers-reduced-motion.
+ *   - All meaningful content is in HTML (final states render w/o JS).
+ *   - JS adds motion and wires controls. If it never runs, the page
+ *     is complete.
+ *   - Vanilla JS. Zero deps. Honors prefers-reduced-motion:
+ *     no pinning, no motion, final states shown.
  * ============================================================= */
 
 (() => {
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const animated = document.documentElement.classList.contains('js-anim');
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
   const wait = (ms) => new Promise(r => setTimeout(r, ms));
+  const clamp01 = (v) => Math.min(1, Math.max(0, v));
+  const seg = (p, a, b) => clamp01((p - a) / (b - a));
+  const ease = (t) => 1 - Math.pow(1 - t, 3);
+
+  const TIMING = {
+    hero: { proseChar: 26, modelLine: 240, file: 160, hold: 1400 },
+    avalanche: { chip: 1400, counter: 1600, beat: 900 },
+    type: 30,
+  };
 
   /* ---------- year ---------- */
-  const yearEl = $('#year');
-  if (yearEl) yearEl.textContent = new Date().getFullYear();
+  $$('#year').forEach(el => { el.textContent = new Date().getFullYear(); });
 
-  /* ---------- nav scrolled state ---------- */
+  /* ---------- mobile nav ---------- */
   const nav = $('.nav');
-  const onScroll = () => {
-    if (!nav) return;
-    nav.classList.toggle('is-scrolled', window.scrollY > 8);
+  const navToggle = $('#nav-toggle');
+  if (nav && navToggle) {
+    const setNav = (open) => {
+      nav.classList.toggle('is-open', open);
+      navToggle.setAttribute('aria-expanded', String(open));
+    };
+    navToggle.addEventListener('click', () => setNav(!nav.classList.contains('is-open')));
+    $$('.nav__links a', nav).forEach(a => a.addEventListener('click', () => setNav(false)));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && nav.classList.contains('is-open')) {
+        setNav(false);
+        navToggle.focus();
+      }
+    });
+    document.addEventListener('click', (e) => {
+      if (nav.classList.contains('is-open') && !nav.contains(e.target)) setNav(false);
+    });
+    /* if the viewport grows back to desktop, drop the open menu state */
+    try {
+      matchMedia('(min-width: 1024px)').addEventListener('change', (e) => { if (e.matches) setNav(false); });
+    } catch (e) { /* older Safari */ }
+  }
+
+  /* ---------- word wrapping for heading reveals + scrub ---------- */
+  const wrapWords = (el) => {
+    let i = 0;
+    const walk = (node) => {
+      Array.from(node.childNodes).forEach(child => {
+        if (child.nodeType === Node.TEXT_NODE) {
+          const frag = document.createDocumentFragment();
+          child.textContent.split(/(\s+)/).forEach(part => {
+            if (!part) return;
+            if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(' ')); return; }
+            const s = document.createElement('span');
+            s.className = 'w';
+            s.style.setProperty('--i', i++);
+            s.textContent = part;
+            frag.appendChild(s);
+          });
+          node.replaceChild(frag, child);
+        } else if (child.nodeType === Node.ELEMENT_NODE && child.tagName !== 'BR') {
+          walk(child);
+        }
+      });
+    };
+    walk(el);
+    return i;
   };
-  onScroll();
-  addEventListener('scroll', onScroll, { passive: true });
+  if (animated) $$('[data-words]').forEach(el => wrapWords(el));
+  $$('[data-scrub]').forEach(el => { if (animated) wrapWords(el); });
 
-  /* If reduced motion, leave the HTML as-is and only wire interactivity below. */
-  if (reduceMotion) {
-    setupCopyButton();
-    setupShortcut();
-    return;
-  }
-
-  /* =====================================================================
-   * Pre-paint reset: snapshot the final state from the DOM, then reset
-   * elements to a "start" state so animations have somewhere to begin.
-   *
-   * This runs BEFORE any animation observer, ideally before the user can
-   * see anything (script is loaded with `defer`, runs after DOM parse).
-   * ===================================================================== */
-
-  // Counters: textContent currently holds the final value. Snapshot it
-  // (data-counter attr already has it), then reset to "0" / "0h".
-  const counters = $$('[data-counter]');
-  counters.forEach(el => {
-    const isHours = el.classList.contains('receipt__hours');
-    el.textContent = isHours ? '0h' : '0';
-  });
-
-  // File count + compile timer: snapshot via data-final, reset visible text.
-  const fileCount = $('#file-count');
-  if (fileCount) {
-    fileCount.dataset.final = fileCount.textContent.trim();
-    fileCount.textContent = '0';
-  }
-  const compileTimer = $('#compile-timer');
-  if (compileTimer) {
-    compileTimer.dataset.final = compileTimer.textContent.trim();
-    compileTimer.textContent = '0.00s';
-  }
-
-  // File tree: mark as animating so CSS hides the lis. We'll add `.in`
-  // to each one in sequence when the section enters view.
-  const tree = $('#file-tree');
-  if (tree) tree.classList.add('is-animating');
-
-  // Hero terminal: snapshot final HTML, replace with a typing prompt.
-  const stream = $('#terminal-stream');
-  let terminalFinalHTML = '';
-  if (stream) {
-    terminalFinalHTML = stream.innerHTML;
-    stream.innerHTML = '$ <span class="t-cmd"></span><span class="t-cursor" aria-hidden="true">▍</span>';
-  }
-
-  /* =====================================================================
-   * Reveal-on-scroll
-   * ===================================================================== */
-  const revealEls = $$('[data-reveal]');
-  if ('IntersectionObserver' in window) {
+  /* ---------- reveal on scroll ---------- */
+  const revealEls = $$('[data-reveal], [data-words]');
+  if (animated && 'IntersectionObserver' in window) {
     const io = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          const parent = entry.target.parentElement;
-          const siblings = parent
-            ? Array.from(parent.children).filter(c => c.hasAttribute('data-reveal'))
-            : [];
-          const idx = siblings.indexOf(entry.target);
-          entry.target.style.transitionDelay = `${Math.min(idx, 6) * 60}ms`;
-          entry.target.classList.add('is-in');
-          io.unobserve(entry.target);
-        }
+        if (!entry.isIntersecting) return;
+        const parent = entry.target.parentElement;
+        const siblings = parent ? Array.from(parent.children).filter(c => c.hasAttribute('data-reveal')) : [];
+        entry.target.style.transitionDelay = `${Math.min(siblings.indexOf(entry.target), 6) * 60}ms`;
+        entry.target.classList.add('is-in');
+        io.unobserve(entry.target);
       });
     }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
     revealEls.forEach(el => io.observe(el));
@@ -101,204 +99,565 @@
     revealEls.forEach(el => el.classList.add('is-in'));
   }
 
-  /* =====================================================================
-   * Counter animation
-   * ===================================================================== */
-  const animateCounter = (el) => {
-    const target = parseFloat(el.dataset.counter);
-    const isHours = el.classList.contains('receipt__hours');
-    const duration = 1200;
-    const start = performance.now();
-    const tick = (now) => {
-      const t = Math.min(1, (now - start) / duration);
-      const eased = 1 - Math.pow(1 - t, 3);
-      const v = Math.round(target * eased);
-      el.textContent = isHours ? `${v}h` : v.toString();
-      if (t < 1) requestAnimationFrame(tick);
+  /* ---------- story rail + progress bar removed ---------- */
+
+  /* ---------- cursor-follow glow ---------- */
+  const glowEls = $$('.spot, .codeframe, .qa, .card-glow, .rule-card');
+  if (glowEls.length) {
+    addEventListener('pointermove', (e) => {
+      glowEls.forEach(el => {
+        const r = el.getBoundingClientRect();
+        if (e.clientX < r.left - 80 || e.clientX > r.right + 80 ||
+            e.clientY < r.top - 80 || e.clientY > r.bottom + 80) return;
+        el.style.setProperty('--mx', `${e.clientX - r.left}px`);
+        el.style.setProperty('--my', `${e.clientY - r.top}px`);
+      });
+    }, { passive: true });
+  }
+
+  /* ---------- copy buttons ---------- */
+  $$('.copy').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      const text = btn.dataset.copy || '';
+      try { await navigator.clipboard.writeText(text); }
+      catch {
+        const ta = document.createElement('textarea');
+        ta.value = text; document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); } catch { /* old browsers */ }
+        ta.remove();
+      }
+      btn.classList.add('is-copied');
+      btn.textContent = 'Copied';
+      setTimeout(() => { btn.classList.remove('is-copied'); btn.textContent = 'Copy'; }, 1600);
+    });
+  });
+
+  const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+
+  /* =============================================================
+   * Hero isometric scene — staged entrance + cursor parallax.
+   * Final state lives in markup; JS just reveals the layers in order.
+   * ============================================================= */
+  const hiso = $('#hiso');
+  if (hiso && animated) {
+    requestAnimationFrame(() => requestAnimationFrame(() => hiso.classList.add('is-live')));
+    const scene = hiso.closest('.hero');
+    let hisoHover = false;
+    $$('.hiso__item', hiso).forEach(it => {
+      it.addEventListener('pointerenter', () => { hisoHover = true; });
+      it.addEventListener('pointerleave', () => { hisoHover = false; });
+      it.addEventListener('focusin', () => { hisoHover = true; });
+      it.addEventListener('focusout', () => { hisoHover = false; });
+    });
+    scene.addEventListener('pointermove', (e) => {
+      if (hisoHover) return;
+      const r = scene.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - 0.5;
+      const y = (e.clientY - r.top) / r.height - 0.5;
+      hiso.style.setProperty('--hpy', `${x * 7}deg`);
+      hiso.style.setProperty('--hpx', `${y * -5}deg`);
+    });
+    scene.addEventListener('pointerleave', () => {
+      hiso.style.setProperty('--hpy', '0deg');
+      hiso.style.setProperty('--hpx', '0deg');
+    });
+  }
+  /* =============================================================
+   * #hidden — pinned scatter → fuse scroll sequence (≥900px, motion)
+   * ============================================================= */
+  const hviz = $('#hviz');
+  if (hviz && animated) {
+    const mq = matchMedia('(min-width: 900px)');
+    const section = hviz.closest('section');
+    const stage = $('#hviz-stage');
+    const cards = $$('.tcard', stage);
+    const svg = $('#hviz-svg');
+    const beatLine = $('#hbeat-line');
+    const BEATS = [
+      'When can a subscription be cancelled? Ask five files.',
+      'The decision is buried.',
+      'And AI makes it worse. Code got cheaper. Your attention didn\'t.',
+    ];
+    let beatIdx = 2;
+    let beatTimer = 0;
+    const setBeat = (i) => {
+      if (!beatLine || i === beatIdx) return;
+      beatIdx = i;
+      beatLine.classList.add('is-out');
+      clearTimeout(beatTimer);
+      beatTimer = setTimeout(() => {
+        beatLine.textContent = BEATS[i];
+        beatLine.classList.remove('is-out');
+      }, 200);
     };
-    requestAnimationFrame(tick);
-  };
-  if ('IntersectionObserver' in window) {
-    const cio = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          animateCounter(entry.target);
-          cio.unobserve(entry.target);
+
+    const qcard = $('#hviz-q');
+    const frags = $$('#hviz-frags li');
+    let geo = null;
+    const measure = () => {
+      const sr = stage.getBoundingClientRect();
+      const qr = qcard.getBoundingClientRect();
+      const qx = qr.left - sr.left + qr.width / 2;
+      const qy = qr.top - sr.top + qr.height;
+      geo = cards.map(c => {
+        const r = c.getBoundingClientRect();
+        return {
+          el: c,
+          tx: r.left - sr.left + r.width / 2,
+          ty: r.top - sr.top,
+          qx, qy,
+        };
+      });
+      svg.setAttribute('viewBox', `0 0 ${sr.width} ${sr.height}`);
+      svg.innerHTML = geo.map(g =>
+        `<line x1="${g.qx}" y1="${g.qy}" x2="${g.tx}" y2="${g.ty}" pathLength="1"/>`).join('');
+    };
+    const lines = () => Array.from(svg.querySelectorAll('line'));
+
+    /* 5 visits evenly across 0→0.9 progress */
+    const drive = () => {
+      if (!mq.matches) return;
+      if (!geo) measure();
+      const sec = section.getBoundingClientRect();
+      const total = sec.height - innerHeight;
+      const p = clamp01(-sec.top / Math.max(total, 1));
+      const ls = lines();
+      geo.forEach((g, i) => {
+        const vp = seg(p, 0.05 + i * 0.165, 0.05 + i * 0.165 + 0.12);
+        if (ls[i]) {
+          // draw a solid segment while tracing, then settle into dashes
+          if (vp >= 1) { ls[i].style.strokeDasharray = '4 5'; ls[i].style.strokeDashoffset = '0'; }
+          else { ls[i].style.strokeDasharray = `${vp} 1`; ls[i].style.strokeDashoffset = '0'; }
+        }
+        const lit = vp > 0.55;
+        g.el.classList.toggle('is-visited', lit);
+        if (frags[i]) frags[i].classList.toggle('is-in', lit);
+      });
+      qcard.classList.toggle('is-stamped', p > 0.9);
+      // crossfading beat line
+      setBeat(p < 0.35 ? 0 : p < 0.75 ? 1 : 2);
+    };
+    /* enter/leave pinned mode when the 900px boundary is crossed (e.g. tablet rotate) */
+    const applyMode = () => {
+      if (mq.matches) {
+        section.classList.add('is-pin');
+        geo = null;
+        drive();
+      } else {
+        section.classList.remove('is-pin');
+        svg.innerHTML = '';
+        geo = null;
+        cards.forEach(c => c.classList.remove('is-visited'));
+        frags.forEach(f => f.classList.remove('is-in'));
+        if (qcard) qcard.classList.remove('is-stamped');
+        beatIdx = 2;
+        if (beatLine) {
+          clearTimeout(beatTimer);
+          beatLine.textContent = BEATS[2];
+          beatLine.classList.remove('is-out');
+        }
+      }
+    };
+
+    let raf = 0;
+    const onScroll = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; drive(); }); };
+    addEventListener('scroll', onScroll, { passive: true });
+    addEventListener('resize', () => { geo = null; onScroll(); });
+    if (mq.addEventListener) mq.addEventListener('change', applyMode);
+    applyMode();
+  }
+
+  /* ---------- #source-model — file chips absorb into WHAT layer ---------- */
+  const triadScene = $('#triad-scene');
+  const tlayerWhat = $('#tlayer-what');
+  if (triadScene && animated && 'IntersectionObserver' in window) {
+    const tio = new IntersectionObserver((es) => {
+      es.forEach(e => {
+        if (!e.isIntersecting) return;
+        tio.disconnect();
+        triadScene.classList.add('is-live');
+        setTimeout(() => {
+          if (tlayerWhat) { tlayerWhat.classList.add('is-boost'); setTimeout(() => tlayerWhat.classList.remove('is-boost'), 1100); }
+        }, 1350);
+      });
+    }, { threshold: 0.4 });
+    tio.observe(triadScene);
+  }
+
+  /* =============================================================
+   * #vs-spec — segmented toggle + hash loop
+   * ============================================================= */
+  const hashA = $('#hash-a');
+  if (hashA && animated) {
+    const hex = () => Math.floor(Math.random() * 0xffff).toString(16).padStart(4, '0');
+    setInterval(() => { hashA.textContent = `${hex()}…${hex().slice(0, 2)}`; }, 1500);
+  }
+
+  /* =============================================================
+   * #blueprints — routing visual: model → active world
+   * ============================================================= */
+  const route = $('#route');
+  const bpSeg = $('#bp-seg');
+  if (route && bpSeg) {
+    const beams = { a: $('#beam-a'), b: $('#beam-b') };
+    const worlds = { a: $('#world-a'), b: $('#world-b') };
+    const modelCard = $('#route-model');
+    const tag = $('#bp-tag');
+    const btns = $$('[data-bp]', bpSeg);
+    let autoTimer = 0;
+    let userLocked = false;
+
+    const TAGS = {
+      a: '#blueprint(api-nestjs-monorepo)',
+      b: '#blueprint(api-springboot-monorepo)',
+    };
+
+    const dots = { a: $('#dot-a'), b: $('#dot-b') };
+
+    const drawBeam = (side) => {
+      const beam = beams[side];
+      const world = worlds[side];
+      const dot = dots[side];
+      if (!beam || !world || !modelCard) return;
+      const wrap = route.getBoundingClientRect();
+      const m = modelCard.getBoundingClientRect();
+      const w = world.getBoundingClientRect();
+      const tagRect = tag ? tag.getBoundingClientRect() : m;
+      // from model card's side edge at the #blueprint line, to the world's near edge — gutter only
+      const x1 = (side === 'a' ? m.left : m.right) - wrap.left;
+      const y1 = tagRect.top + tagRect.height / 2 - wrap.top;
+      const x2 = (side === 'a' ? w.right : w.left) - wrap.left;
+      const y2 = w.top - wrap.top + w.height * 0.32;
+      const dx = x2 - x1;
+      beam.setAttribute('d', `M ${x1} ${y1} C ${x1 + dx * 0.45} ${y1}, ${x2 - dx * 0.45} ${y2}, ${x2} ${y2}`);
+      if (dot) { dot.setAttribute('cx', x2); dot.setAttribute('cy', y2); }
+      beam.classList.remove('is-flow');
+      if (animated) {
+        const len = beam.getTotalLength();
+        beam.style.strokeDasharray = `${len}`;
+        beam.style.strokeDashoffset = `${len}`;
+        beam.style.transition = 'none';
+        beam.classList.add('is-active');
+        requestAnimationFrame(() => {
+          beam.style.transition = 'stroke-dashoffset 550ms var(--ease-out)';
+          beam.style.strokeDashoffset = '0';
+        });
+        beam.addEventListener('transitionend', () => {
+          beam.style.strokeDasharray = '';
+          beam.style.strokeDashoffset = '';
+          beam.style.transition = '';
+          beam.classList.add('is-flow');
+          if (dot) dot.classList.add('is-active');
+        }, { once: true });
+      } else {
+        beam.classList.add('is-active', 'is-flow');
+        if (dot) dot.classList.add('is-active');
+      }
+    };
+
+    /* size the sliding pill to the pressed button's real box */
+    const sizePill = () => {
+      const on = btns.find(b => b.getAttribute('aria-pressed') === 'true');
+      if (!on) return;
+      bpSeg.style.setProperty('--pill-x', `${on.offsetLeft}px`);
+      bpSeg.style.setProperty('--pill-w', `${on.offsetWidth}px`);
+    };
+
+    const setSide = (side, byUser = false) => {
+      route.dataset.side = side;
+      bpSeg.dataset.mode = side;
+      btns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.bp === side)));
+      Object.entries(worlds).forEach(([k, w]) => w.classList.toggle('is-active', k === side));
+      Object.entries(beams).forEach(([k, b]) => { if (k !== side && b) { b.classList.remove('is-active', 'is-flow'); if (dots[k]) dots[k].classList.remove('is-active'); } });
+      sizePill();
+      if (tag) {
+        tag.textContent = TAGS[side];
+        tag.classList.add('is-swap');
+        setTimeout(() => tag.classList.remove('is-swap'), 350);
+      }
+      drawBeam(side);
+      if (byUser) { userLocked = true; clearInterval(autoTimer); }
+    };
+
+    btns.forEach(b => b.addEventListener('click', () => setSide(b.dataset.bp, true)));
+
+    const startAuto = () => {
+      if (userLocked || !animated) return;
+      autoTimer = setInterval(() => setSide(route.dataset.side === 'a' ? 'b' : 'a'), 4500);
+    };
+    const initBeam = () => drawBeam(route.dataset.side);
+    if ('IntersectionObserver' in window) {
+      const rio = new IntersectionObserver((es) => {
+        es.forEach(e => { if (e.isIntersecting) { initBeam(); startAuto(); rio.disconnect(); } });
+      }, { threshold: 0.35 });
+      rio.observe(route);
+    } else { initBeam(); startAuto(); }
+    sizePill();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(sizePill);
+    addEventListener('resize', () => {
+      sizePill();
+      const side = route.dataset.side;
+      const beam = beams[side];
+      if (beam && beam.classList.contains('is-active')) drawBeam(side);
+    });
+  }
+
+  /* =============================================================
+   * #proof — code avalanche
+   * ============================================================= */
+  const aval = $('#aval');
+  if (aval) {
+    const tilesEl = $('#aval-tiles');
+    const filesEl = $('#aval-files');
+    const linesEl = $('#aval-lines');
+    const javaEl = $('#aval-java');
+    const statusEl = $('#aval-status');
+    let tiles = $$('.tile', tilesEl);
+    let playing = false;
+
+    const STATUS = {
+      model: 'The model — 38 lines · Flight, Station, their relationship, their APIs.',
+      compiling: 'Compiling through blueprint templates…',
+      avalanche: 'Recorded output · 37 files · 1,418 lines · api-springboot-monorepo',
+      collapse: 'Recorded output · 37 files · 1,418 lines.',
+    };
+    const setStatus = (k) => { if (statusEl) statusEl.textContent = STATUS[k]; };
+    const applyState = (s) => { aval.dataset.state = s; setStatus(s); };
+    setStatus('collapse');
+
+    /* enrich tiles from the manifest (line counts, java badges) */
+    fetch('assets/demo/airport-manifest.json').then(r => r.ok ? r.json() : null).then(m => {
+      if (!m) return;
+      tilesEl.innerHTML = '';
+      const all = m.groups.flatMap(g => g.files);
+      all.forEach((f, i) => {
+        const t = document.createElement('span');
+        t.className = 'tile';
+        t.style.setProperty('--d', `${i * (TIMING.avalanche.chip / all.length)}ms`);
+        const nm = document.createElement('span');
+        nm.className = 't-name';
+        nm.textContent = f.path.split('/').pop();
+        t.title = f.path;
+        t.appendChild(nm);
+        const lc = document.createElement('span');
+        lc.className = 't-lines';
+        lc.textContent = `${f.lines}`;
+        t.appendChild(lc);
+        if (f.path.endsWith('.java')) {
+          const b = document.createElement('span');
+          b.className = 't-badge';
+          b.title = 'Java';
+          t.appendChild(b);
+        }
+        if (f.path.startsWith(m.changeDemo.impactDir)) t.dataset.hot = '1';
+        tilesEl.appendChild(t);
+      });
+      tiles = $$('.tile', tilesEl);
+    }).catch(() => { /* static tiles already in markup */ });
+
+    /* position callouts at their target model lines */
+    const annotwrap = aval.querySelector('.annot-gutter')?.parentElement || aval;
+    const modelPre = document.getElementById('ln-bp')?.closest('pre');
+    const positionAnnots = () => {
+      if (!annotwrap || !modelPre) return;
+      const wrapTop = annotwrap.getBoundingClientRect().top;
+      const preR = modelPre.getBoundingClientRect();
+      $$('.annot', annotwrap).forEach(a => {
+        const ln = document.getElementById(a.dataset.ln);
+        if (!ln) return;
+        const t = ln.getBoundingClientRect();
+        a.style.top = `${t.top - wrapTop + t.height / 2 - 11}px`;
+        a.classList.toggle('is-off', t.bottom < preR.top + 8 || t.top > preR.bottom - 8);
+      });
+    };
+    positionAnnots();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(positionAnnots);
+    addEventListener('resize', positionAnnots);
+    modelPre?.addEventListener('scroll', positionAnnots, { passive: true });
+
+    const animateCounters = (dur) => {
+      const t0 = performance.now();
+      const tick = (now) => {
+        const t = Math.min(1, (now - t0) / dur);
+        const e = 1 - Math.pow(1 - t, 3);
+        filesEl.textContent = String(Math.round(37 * e));
+        linesEl.textContent = Math.round(1418 * e).toLocaleString('en-US');
+        javaEl.textContent = String(Math.round(20 * e));
+        if (t < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    };
+
+    async function runSequence() {
+      if (playing) return;
+      playing = true;
+      if (!animated) { applyState('collapse'); playing = false; return; }
+      filesEl.textContent = '0';
+      linesEl.textContent = '0';
+      javaEl.textContent = '0';
+      tiles.forEach(t => t.classList.remove('is-hot'));
+      applyState('model');
+      await wait(TIMING.avalanche.beat);
+      applyState('compiling');
+      await wait(TIMING.avalanche.beat);
+      applyState('avalanche');
+      animateCounters(TIMING.avalanche.counter);
+      await wait(TIMING.avalanche.counter + 400);
+      applyState('collapse');
+      playing = false;
+    }
+
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((es) => {
+        es.forEach(e => { if (e.isIntersecting) { if (animated) runSequence(); io.unobserve(e.target); } });
+      }, { threshold: 0.2 });
+      io.observe(aval);
+    } else if (animated) runSequence();
+
+    $('#aval-replay')?.addEventListener('click', () => { if (animated) runSequence(); });
+  }
+
+  /* =============================================================
+   * #model-native — lifecycle timeline (≥900px, motion)
+   * ============================================================= */
+  const mntl = $('#mntl');
+  if (mntl && animated) {
+    const mq = matchMedia('(min-width: 900px)');
+    const section = mntl.closest('section');
+    const model = $('#mn-model');
+    const mnTag = $('#mn-tag');
+    const regen = $('#mn-regen');
+    let retargeted = true;
+    const driveMn = () => {
+      if (!mq.matches) return;
+      const sec = section.getBoundingClientRect();
+      const p = clamp01(-sec.top / Math.max(sec.height - innerHeight, 1));
+      // model card rides milestone 1 → 4 across the pin
+      const xp = clamp01((p - 0.03) / 0.9);
+      const mx = 12 + xp * 76;                    // milestone units
+      const maxL = 96 - (model.offsetWidth / 2) / mntl.offsetWidth * 100;
+      model.style.left = Math.min(4 + mx * 0.92, maxL).toFixed(2) + '%';
+      const fill = $('#mn-fill');
+      if (fill) fill.style.width = mx + '%';
+      $$('.mntl__ms', mntl).forEach((el, i) => {
+        el.classList.toggle('is-lit', mx >= [12, 40, 63, 88][i] - 1);
+      });
+      mntl.classList.toggle('is-discard', p > 0.2);
+      mntl.classList.toggle('is-gen', p > 0.42);
+      mntl.classList.toggle('is-change', p > 0.66);
+      const ret = p > 0.9;
+      mntl.classList.toggle('is-retarget', ret);
+      if (regen) regen.textContent = p > 0.66 ? 'regenerated' : 'generated';
+      if (ret !== retargeted) {
+        retargeted = ret;
+        mnTag.textContent = ret ? '#blueprint(api-springboot-monorepo)' : '#blueprint(api-nestjs-monorepo)';
+        mnTag.classList.remove('is-swap');
+        void mnTag.offsetWidth;
+        mnTag.classList.add('is-swap');
+      }
+    };
+    /* enter/leave pinned mode across the 900px boundary */
+    const applyMnMode = () => {
+      if (mq.matches) {
+        section.classList.add('is-mnpin');
+        driveMn();
+      } else {
+        section.classList.remove('is-mnpin');
+        if (model) model.style.left = '';
+        const fill = $('#mn-fill');
+        if (fill) fill.style.width = '';
+        $$('.mntl__ms', mntl).forEach(el => el.classList.remove('is-lit'));
+        mntl.classList.remove('is-discard', 'is-gen', 'is-change', 'is-retarget');
+        if (regen) regen.textContent = 'generated';
+        if (mnTag) { mnTag.textContent = '#blueprint(api-springboot-monorepo)'; mnTag.classList.remove('is-swap'); }
+        retargeted = true;
+      }
+    };
+    let rafMn = 0;
+    const onScrollMn = () => {
+      if (rafMn) return;
+      rafMn = requestAnimationFrame(() => { rafMn = 0; driveMn(); });
+    };
+    addEventListener('scroll', onScrollMn, { passive: true });
+    addEventListener('resize', onScrollMn);
+    if (mq.addEventListener) mq.addEventListener('change', applyMnMode);
+    applyMnMode();
+  }
+
+  /* ---------- #model-native — scroll-scrubbed manifesto words ---------- */
+  const scrubEls = $$('[data-scrub]');
+  if (scrubEls.length && animated) {
+    const words = scrubEls.map(el => ({ el, ws: $$('.w', el) }));
+    const onScrub = () => {
+      const vh = innerHeight;
+      words.forEach(({ el, ws }) => {
+        const r = el.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > vh) return;
+        // progress: 0 when element enters bottom, 1 when its middle hits 45% vh
+        const p = clamp01((vh * 0.9 - r.top) / (vh * 0.5));
+        const lit = Math.floor(p * ws.length);
+        ws.forEach((w, i) => { w.style.opacity = i <= lit ? '1' : '0.2'; });
+      });
+    };
+    addEventListener('scroll', onScrub, { passive: true });
+    onScrub();
+  }
+
+  /* ---------- #start command bar — typed once in view ---------- */
+  const cmdbar = $('#cmdbar-text');
+  if (cmdbar && animated && 'IntersectionObserver' in window) {
+    const full = cmdbar.textContent;
+    const cio = new IntersectionObserver((es) => {
+      es.forEach(async (e) => {
+        if (!e.isIntersecting) return;
+        cio.disconnect();
+        cmdbar.innerHTML = '<span class="t-cursor">▍</span>';
+        for (let i = 0; i <= full.length; i++) {
+          cmdbar.innerHTML = `${esc(full.slice(0, i))}<span class="t-cursor">▍</span>`;
+          await wait(26);
         }
       });
     }, { threshold: 0.5 });
-    counters.forEach(c => cio.observe(c));
-  } else {
-    counters.forEach(c => {
-      const v = parseFloat(c.dataset.counter);
-      c.textContent = c.classList.contains('receipt__hours') ? `${v}h` : v;
-    });
+    cio.observe(cmdbar);
   }
 
-  /* =====================================================================
-   * Hero terminal — type the command, then reveal pre-rendered output
-   * ===================================================================== */
-  const typeInto = (el, text, speed = 38) =>
-    new Promise(resolve => {
-      let i = 0;
-      const step = () => {
-        if (i <= text.length) {
-          el.textContent = text.slice(0, i++);
-          setTimeout(step, speed + Math.random() * 30);
-        } else resolve();
-      };
-      step();
-    });
-
-  const runHeroTerminal = async () => {
-    if (!stream) return;
-    const cmdEl = $('.t-cmd', stream);
-    const cursor = $('.t-cursor', stream);
-    if (!cmdEl) return;
-
-    await wait(700);
-    await typeInto(cmdEl, 'npx modelhike demo', 42);
-    await wait(450);
-    if (cursor) cursor.remove();
-
-    // Restore the pre-rendered final HTML, then animate each line in.
-    stream.innerHTML = terminalFinalHTML;
-    const lines = $$('.t-line', stream);
-    lines.forEach((line, i) => {
-      if (i === 0) return; // first line is the command we just typed
-      line.style.opacity = '0';
-      line.style.transform = 'translateY(2px)';
-      line.style.transition = 'opacity 220ms ease, transform 220ms ease';
-    });
-    for (let i = 1; i < lines.length; i++) {
-      await wait(i === 1 ? 80 : 220);
-      lines[i].style.opacity = '1';
-      lines[i].style.transform = 'none';
-    }
-  };
-  runHeroTerminal();
-
-  /* =====================================================================
-   * File-tree compile animation — reveal pre-rendered <li>s in sequence
-   * ===================================================================== */
-  const animateTree = async () => {
-    if (!tree) return;
-    const items = Array.from(tree.children);
-    const total = items.length;
-    const finalCount = parseInt(fileCount?.dataset.final || '142', 10);
-    const finalTimer = parseFloat(compileTimer?.dataset.final || '0.84');
-
-    // Animate the timer in parallel.
-    const timerDur = total * 38 + 220;
-    const t0 = performance.now();
-    const tickTimer = (now) => {
-      const t = Math.min(1, (now - t0) / timerDur);
-      const v = (t * finalTimer).toFixed(2);
-      if (compileTimer) compileTimer.textContent = `${v}s`;
-      if (t < 1) requestAnimationFrame(tickTimer);
-      else if (compileTimer) compileTimer.textContent = `${finalTimer.toFixed(2)}s`;
-    };
-    requestAnimationFrame(tickTimer);
-
-    for (let i = 0; i < total; i++) {
-      items[i].classList.add('in');
-      const climb = Math.round(((i + 1) / total) * finalCount);
-      if (fileCount) fileCount.textContent = String(climb);
-      await wait(38);
-    }
-    if (fileCount) fileCount.textContent = String(finalCount);
-  };
-
-  if ('IntersectionObserver' in window) {
-    const moveSection = $('#move');
-    if (moveSection) {
-      const mio = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            animateTree();
-            mio.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.25 });
-      mio.observe(moveSection);
-    } else {
-      // Fallback: run immediately
-      animateTree();
-    }
-  } else {
-    // No IO support: just reveal all instantly
-    if (tree) tree.classList.remove('is-animating');
-    if (fileCount) fileCount.textContent = fileCount.dataset.final || '142';
-    if (compileTimer) compileTimer.textContent = compileTimer.dataset.final || '0.84s';
-  }
-
-  /* =====================================================================
-   * Interactive bits
-   * ===================================================================== */
-  setupCopyButton();
-  setupShortcut();
-
-  function setupCopyButton() {
-    const copyBtn = $('.install__copy');
-    if (!copyBtn) return;
-    copyBtn.addEventListener('click', async () => {
-      const text = copyBtn.dataset.copy || copyBtn.textContent.trim();
-      try {
-        await navigator.clipboard.writeText(text);
-      } catch {
-        const ta = document.createElement('textarea');
-        ta.value = text;
-        document.body.appendChild(ta);
-        ta.select();
-        try { document.execCommand('copy'); } catch {}
-        ta.remove();
-      }
-      copyBtn.classList.add('is-copied');
-      setTimeout(() => copyBtn.classList.remove('is-copied'), 1600);
-    });
-  }
-
-  function setupFaq() {
-    const list   = $('#faq-list');
-    const toggle = $('#faq-toggle');
-    if (!list || !toggle) return;
-
-    const items = () => Array.from(list.querySelectorAll('details'));
-
-    const setAll = (open) => {
-      items().forEach(d => { d.open = open; });
-      toggle.textContent = open ? 'Collapse all' : 'Expand all';
-    };
-
-    // Intercept summary clicks — prevent the browser from toggling just
-    // one item; instead open/close all together.
-    list.addEventListener('click', (e) => {
-      const summary = e.target.closest('summary');
-      if (!summary) return;
+  /* ---------- tab groups (CLI panel, change-story stepper) ---------- */
+  $$('[role="tablist"]').forEach(list => {
+    const tabs = $$('[role="tab"]', list);
+    tabs.forEach(tab => tab.addEventListener('click', () => selectTab(list, tab)));
+    list.addEventListener('keydown', (e) => {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      const idx = tabs.indexOf(document.activeElement);
+      if (idx < 0) return;
       e.preventDefault();
-      const wasOpen = summary.closest('details').open;
-      setAll(!wasOpen);
+      const next = tabs[(idx + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length];
+      next.focus();
+      selectTab(list, next);
     });
-
-    // Button toggles all.
-    toggle.addEventListener('click', () => {
-      setAll(!items().every(d => d.open));
+  });
+  function selectTab(list, tab) {
+    const scope = list.closest('[data-player], .cli-panel')?.parentElement ?? list.parentElement;
+    $$('[role="tab"]', list).forEach(t => {
+      const on = t === tab;
+      t.setAttribute('aria-selected', String(on));
+      t.setAttribute('aria-current', String(on));
+      t.tabIndex = on ? 0 : -1;
+      const panelId = t.getAttribute('aria-controls') || t.dataset.panel;
+      let panel = panelId ? document.getElementById(panelId) : null;
+      if (!panel && t.dataset.step) panel = scope.querySelector(`.stepper__panel[data-panel="${t.dataset.step}"]`);
+      if (panel) { panel.hidden = !on; panel.classList.toggle('is-active', on); }
     });
   }
-  setupFaq();
 
-  function setupShortcut() {
-    let lastKey = '';
-    let lastKeyTime = 0;
-    addEventListener('keydown', (e) => {
-      if (e.target.matches('input, textarea')) return;
-      const now = performance.now();
-      if (lastKey === 'g' && e.key === 'i' && now - lastKeyTime < 800) {
-        const start = $('#start');
-        if (start) start.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' });
-      }
-      lastKey = e.key;
-      lastKeyTime = now;
+  /* ---------- FAQ expand/collapse all ---------- */
+  const faqList = $('#faq-list');
+  const faqToggle = $('#faq-toggle');
+  if (faqList && faqToggle) {
+    faqToggle.addEventListener('click', () => {
+      const items = Array.from(faqList.querySelectorAll('details'));
+      const open = !items.every(d => d.open);
+      items.forEach(d => { d.open = open; });
+      faqToggle.textContent = open ? 'Collapse all' : 'Expand all';
     });
   }
 })();

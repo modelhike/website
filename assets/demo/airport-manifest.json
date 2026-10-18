@@ -1,0 +1,232 @@
+{
+  "model": {
+    "name": "app.modelhike",
+    "lines": 38,
+    "blueprint": "api-springboot-monorepo"
+  },
+  "totals": {
+    "files": 37,
+    "lines": 1418,
+    "javaFiles": 20
+  },
+  "groups": [
+    {
+      "dir": "APIs",
+      "files": [
+        {
+          "path": "APIs/.dockerignore",
+          "lines": 30
+        },
+        {
+          "path": "APIs/.gitignore",
+          "lines": 42
+        },
+        {
+          "path": "APIs/Dockerfile",
+          "lines": 36
+        },
+        {
+          "path": "APIs/README.md",
+          "lines": 13
+        },
+        {
+          "path": "APIs/docker-compose-apps.yml",
+          "lines": 23
+        },
+        {
+          "path": "APIs/docker-compose-base-services.yml",
+          "lines": 24
+        },
+        {
+          "path": "APIs/gradlew",
+          "lines": 240
+        },
+        {
+          "path": "APIs/gradlew.bat",
+          "lines": 91
+        },
+        {
+          "path": "APIs/settings.gradle",
+          "lines": 2
+        }
+      ]
+    },
+    {
+      "dir": "APIs/base-services/flightmodule",
+      "files": [
+        {
+          "path": "APIs/base-services/flightmodule/build.gradle",
+          "lines": 62
+        },
+        {
+          "path": "APIs/base-services/flightmodule/settings.gradle",
+          "lines": 1
+        }
+      ]
+    },
+    {
+      "dir": "APIs/base-services/flightmodule/resources",
+      "files": [
+        {
+          "path": "APIs/base-services/flightmodule/resources/application.yml",
+          "lines": 23
+        }
+      ]
+    },
+    {
+      "dir": "APIs/base-services/flightmodule/resources/graphql",
+      "files": [
+        {
+          "path": "APIs/base-services/flightmodule/resources/graphql/flightmodule.graphqls",
+          "lines": 16
+        }
+      ]
+    },
+    {
+      "dir": "APIs/base-services/flightmodule/src/com/example/flightmodule",
+      "files": [
+        {
+          "path": "APIs/base-services/flightmodule/src/com/example/flightmodule/App.java",
+          "lines": 30
+        },
+        {
+          "path": "APIs/base-services/flightmodule/src/com/example/flightmodule/AppConfig.java",
+          "lines": 43
+        }
+      ]
+    },
+    {
+      "dir": "APIs/base-services/flightmodule/src/com/example/flightmodule/flight",
+      "files": [
+        {
+          "path": "APIs/base-services/flightmodule/src/com/example/flightmodule/flight/Apis.http",
+          "lines": 104
+        },
+        {
+          "path": "APIs/base-services/flightmodule/src/com/example/flightmodule/flight/FlightController.java",
+          "lines": 63
+        }
+      ]
+    },
+    {
+      "dir": "APIs/base-services/flightmodule/src/com/example/flightmodule/flight/crud",
+      "files": [
+        {
+          "path": "APIs/base-services/flightmodule/src/com/example/flightmodule/flight/crud/CreateFlightCommand.java",
+          "lines": 29
+        },
+        {
+          "path": "APIs/base-services/flightmodule/src/com/example/flightmodule/flight/crud/DeleteFlightCommand.java",
+          "lines": 31
+        },
+        {
+          "path": "APIs/base-services/flightmodule/src/com/example/flightmodule/flight/crud/GetFlightByIdQuery.java",
+          "lines": 32
+        },
+        {
+          "path": "APIs/base-services/flightmodule/src/com/example/flightmodule/flight/crud/ListFlightsQuery.java",
+          "lines": 31
+        },
+        {
+          "path": "APIs/base-services/flightmodule/src/com/example/flightmodule/flight/crud/listFlightsByArrivalStationQuery.java",
+          "lines": 31
+        }
+      ]
+    },
+    {
+      "dir": "APIs/base-services/flightmodule/src/com/example/flightmodule/flight/model",
+      "files": [
+        {
+          "path": "APIs/base-services/flightmodule/src/com/example/flightmodule/flight/model/Flight.java",
+          "lines": 39
+        },
+        {
+          "path": "APIs/base-services/flightmodule/src/com/example/flightmodule/flight/model/FlightInput.java",
+          "lines": 14
+        },
+        {
+          "path": "APIs/base-services/flightmodule/src/com/example/flightmodule/flight/model/FlightRepository.java",
+          "lines": 13
+        }
+      ]
+    },
+    {
+      "dir": "APIs/base-services/flightmodule/src/com/example/flightmodule/station",
+      "files": [
+        {
+          "path": "APIs/base-services/flightmodule/src/com/example/flightmodule/station/Apis.http",
+          "lines": 73
+        },
+        {
+          "path": "APIs/base-services/flightmodule/src/com/example/flightmodule/station/StationController.java",
+          "lines": 64
+        }
+      ]
+    },
+    {
+      "dir": "APIs/base-services/flightmodule/src/com/example/flightmodule/station/crud",
+      "files": [
+        {
+          "path": "APIs/base-services/flightmodule/src/com/example/flightmodule/station/crud/CreateStationCommand.java",
+          "lines": 29
+        },
+        {
+          "path": "APIs/base-services/flightmodule/src/com/example/flightmodule/station/crud/DeleteStationCommand.java",
+          "lines": 31
+        },
+        {
+          "path": "APIs/base-services/flightmodule/src/com/example/flightmodule/station/crud/GetStationByIdQuery.java",
+          "lines": 32
+        },
+        {
+          "path": "APIs/base-services/flightmodule/src/com/example/flightmodule/station/crud/ListStationsQuery.java",
+          "lines": 31
+        },
+        {
+          "path": "APIs/base-services/flightmodule/src/com/example/flightmodule/station/crud/UpdateStationCommand.java",
+          "lines": 29
+        }
+      ]
+    },
+    {
+      "dir": "APIs/base-services/flightmodule/src/com/example/flightmodule/station/model",
+      "files": [
+        {
+          "path": "APIs/base-services/flightmodule/src/com/example/flightmodule/station/model/Station.java",
+          "lines": 15
+        },
+        {
+          "path": "APIs/base-services/flightmodule/src/com/example/flightmodule/station/model/StationInput.java",
+          "lines": 11
+        },
+        {
+          "path": "APIs/base-services/flightmodule/src/com/example/flightmodule/station/model/StationRepository.java",
+          "lines": 12
+        }
+      ]
+    },
+    {
+      "dir": "APIs/docs/class-diag",
+      "files": [
+        {
+          "path": "APIs/docs/class-diag/flightmodule.puml",
+          "lines": 23
+        }
+      ]
+    },
+    {
+      "dir": "APIs/gradle/wrapper",
+      "files": [
+        {
+          "path": "APIs/gradle/wrapper/gradle-wrapper.properties",
+          "lines": 5
+        }
+      ]
+    }
+  ],
+  "changeDemo": {
+    "entity": "Flight",
+    "impactDir": "APIs/base-services/flightmodule/src/com/example/flightmodule/flight/",
+    "addedLine": "- gate : String"
+  }
+}

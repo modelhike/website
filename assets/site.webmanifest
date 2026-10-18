@@ -1,7 +1,7 @@
 {
   "name": "ModelHike",
   "short_name": "ModelHike",
-  "description": "The intent compiler. Diff the why, not the what.",
+  "description": "Own the WHAT. Automate the HOW.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#0a0a0a",
