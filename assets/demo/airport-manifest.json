@@ -4,10 +4,11 @@
     "lines": 38,
     "blueprint": "api-springboot-monorepo"
   },
+  "countingRule": "Include UTF-8 text/source files; exclude binary files and build outputs. Line counts use newline terminators (wc -l semantics).",
   "totals": {
-    "files": 37,
-    "lines": 1418,
-    "javaFiles": 20
+    "files": 38,
+    "lines": 1458,
+    "javaFiles": 21
   },
   "groups": [
     {
@@ -78,7 +79,7 @@
       "files": [
         {
           "path": "APIs/base-services/flightmodule/resources/graphql/flightmodule.graphqls",
-          "lines": 16
+          "lines": 56
         }
       ]
     },
@@ -87,7 +88,7 @@
       "files": [
         {
           "path": "APIs/base-services/flightmodule/src/com/example/flightmodule/App.java",
-          "lines": 30
+          "lines": 26
         },
         {
           "path": "APIs/base-services/flightmodule/src/com/example/flightmodule/AppConfig.java",
@@ -104,7 +105,7 @@
         },
         {
           "path": "APIs/base-services/flightmodule/src/com/example/flightmodule/flight/FlightController.java",
-          "lines": 63
+          "lines": 62
         }
       ]
     },
@@ -129,7 +130,7 @@
         },
         {
           "path": "APIs/base-services/flightmodule/src/com/example/flightmodule/flight/crud/listFlightsByArrivalStationQuery.java",
-          "lines": 31
+          "lines": 22
         }
       ]
     },
@@ -138,11 +139,11 @@
       "files": [
         {
           "path": "APIs/base-services/flightmodule/src/com/example/flightmodule/flight/model/Flight.java",
-          "lines": 39
+          "lines": 41
         },
         {
           "path": "APIs/base-services/flightmodule/src/com/example/flightmodule/flight/model/FlightInput.java",
-          "lines": 14
+          "lines": 15
         },
         {
           "path": "APIs/base-services/flightmodule/src/com/example/flightmodule/flight/model/FlightRepository.java",
@@ -159,7 +160,7 @@
         },
         {
           "path": "APIs/base-services/flightmodule/src/com/example/flightmodule/station/StationController.java",
-          "lines": 64
+          "lines": 63
         }
       ]
     },
@@ -193,15 +194,24 @@
       "files": [
         {
           "path": "APIs/base-services/flightmodule/src/com/example/flightmodule/station/model/Station.java",
-          "lines": 15
+          "lines": 18
         },
         {
           "path": "APIs/base-services/flightmodule/src/com/example/flightmodule/station/model/StationInput.java",
-          "lines": 11
+          "lines": 12
         },
         {
           "path": "APIs/base-services/flightmodule/src/com/example/flightmodule/station/model/StationRepository.java",
           "lines": 12
+        }
+      ]
+    },
+    {
+      "dir": "APIs/base-services/flightmodule/src/com/example/flightmodule/types",
+      "files": [
+        {
+          "path": "APIs/base-services/flightmodule/src/com/example/flightmodule/types/Reference.java",
+          "lines": 8
         }
       ]
     },

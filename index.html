@@ -73,9 +73,9 @@
         "@id": "https://modelhike.com/#software",
         "name": "ModelHike",
         "applicationCategory": "DeveloperApplication",
-        "operatingSystem": "macOS, Linux, Windows",
+        "operatingSystem": "macOS 15+ on Apple Silicon; Linux x86-64 and arm64 via Homebrew on Linux; Windows via WSL",
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-        "description": "A typed application modeling language and deterministic compiler. Source Models in, conventional source code out — through framework-specific blueprints (NestJS/TypeScript, Spring Boot/Java). CLI and MCP interfaces for developers and AI agents.",
+        "description": "A typed application modeling language and deterministic compiler with a Homebrew-installed CLI and browser-based Live Lab. Generates React, NestJS, and Spring Boot projects from Source Models.",
         "url": "https://modelhike.com/",
         "codeRepository": "https://github.com/modelhike/modelhike",
         "author": { "@id": "https://modelhike.com/#org" }
@@ -102,7 +102,7 @@
       <nav class="nav__links" id="nav-links" aria-label="Primary">
         <a href="#vs-spec">vs Spec-Driven</a>
         <a href="https://github.com/modelhike/modelhike" rel="noopener">GitHub</a>
-        <a href="#start" class="btn btn--nav">Get Started</a>
+        <a href="https://docs.modelhike.com/quickstart/" class="btn btn--nav">Get Started</a>
       </nav>
     </div>
   </header>
@@ -118,6 +118,10 @@
           <p class="hero__kicker" data-reveal>AI is stealing your time.</p>
           <h1 id="hero-title" data-words>Your spec is <span class="mh-highlight">still a prompt.</span></h1>
           <p class="hero__line" data-reveal>Every run, AI interprets it again — a different guess each time. Source shouldn't be prompt-guessed. <strong>Make it compiled.</strong></p>
+          <div class="hero__actions" data-reveal>
+            <a class="cta-button cta-button--primary" href="https://docs.modelhike.com/lab/">Try Live Lab <span class="cta-button__arrow" aria-hidden="true">→</span></a>
+            <a class="hero-install-link" href="https://docs.modelhike.com/quickstart/">Install with Homebrew</a>
+          </div>
         </div>
 
         <div class="hero__scene" data-reveal>
@@ -413,7 +417,7 @@
             <li class="card-glow mnfix" data-reveal>
               <span class="mnfix__tag">keeps AI where it helps</span>
               <b>AI in the loop.</b>
-              <p>AI in your editor drafts and refines the model through MCP. The compiler handles the rest: grounded, repeatable, reviewable.</p>
+              <p>AI in your editor drafts and refines the model. The non-interactive CLI returns structured JSON; the compiler handles the rest: grounded, repeatable, reviewable.</p>
             </li>
           </ul>
         </div>
@@ -458,7 +462,7 @@
             </div>
             <div class="mart mart--stack mart--nestjs" style="--mx:40.8%">
               <p class="mart__name">output</p>
-              <p class="mart__body"><b>NestJS · 37 files</b></p>
+              <p class="mart__body"><b>NestJS · API output</b></p>
               <span class="mart__tag mart__tag--ok" id="mn-regen">generated</span>
             </div>
             <div class="mart mart--diagram" style="--mx:62%">
@@ -507,7 +511,7 @@
           <span class="chapter-tag" data-reveal>Meet ModelHike</span>
           <h2 id="aval-title" class="h-display" data-words>Own the WHAT. Automate the HOW.</h2>
           <p class="aval__intro" data-reveal>ModelHike is the markdown-like language for application modelling.<br>You write the Source Model. Blueprints compile it into real, readable code.</p>
-          <p class="punch" data-reveal>38 lines in. <em>1,418 lines out.</em></p>
+          <p class="punch" data-reveal>38 lines in. <em>1,458 lines out.</em></p>
         </div>
 
         <div class="aval" id="aval" data-state="collapse" data-reveal>
@@ -563,12 +567,13 @@ getPilotLevel(empId: Int) : String
 
             <div class="aval__right">
               <div class="aval__stats">
-                <div class="aval__stat"><b id="aval-files">37</b><span>files generated</span></div>
-                <div class="aval__stat"><b id="aval-lines">1,418</b><span>lines of output</span></div>
-                <div class="aval__stat"><b id="aval-java">20</b><span>Java files</span></div>
+                <div class="aval__stat"><b id="aval-files">38</b><span>text files generated</span></div>
+                <div class="aval__stat"><b id="aval-lines">1,458</b><span>lines of output</span></div>
+                <div class="aval__stat"><b id="aval-java">21</b><span>Java files</span></div>
               </div>
-              <div class="aval__tiles" id="aval-tiles"><span class="tile"><span class="t-name">.dockerignore</span></span><span class="tile"><span class="t-name">.gitignore</span></span><span class="tile"><span class="t-name">Dockerfile</span></span><span class="tile"><span class="t-name">README.md</span></span><span class="tile"><span class="t-name">docker-compose-apps.yml</span></span><span class="tile"><span class="t-name">docker-compose-base-services.yml</span></span><span class="tile"><span class="t-name">gradlew</span></span><span class="tile"><span class="t-name">gradlew.bat</span></span><span class="tile"><span class="t-name">settings.gradle</span></span><span class="tile"><span class="t-name">build.gradle</span></span><span class="tile"><span class="t-name">settings.gradle</span></span><span class="tile"><span class="t-name">application.yml</span></span><span class="tile"><span class="t-name">flightmodule.graphqls</span></span><span class="tile"><span class="t-name">App.java</span></span><span class="tile"><span class="t-name">AppConfig.java</span></span><span class="tile"><span class="t-name">Apis.http</span></span><span class="tile"><span class="t-name">FlightController.java</span></span><span class="tile"><span class="t-name">CreateFlightCommand.java</span></span><span class="tile"><span class="t-name">DeleteFlightCommand.java</span></span><span class="tile"><span class="t-name">GetFlightByIdQuery.java</span></span><span class="tile"><span class="t-name">ListFlightsQuery.java</span></span><span class="tile"><span class="t-name">listFlightsByArrivalStationQuery.java</span></span><span class="tile"><span class="t-name">Flight.java</span></span><span class="tile"><span class="t-name">FlightInput.java</span></span><span class="tile"><span class="t-name">FlightRepository.java</span></span><span class="tile"><span class="t-name">Apis.http</span></span><span class="tile"><span class="t-name">StationController.java</span></span><span class="tile"><span class="t-name">CreateStationCommand.java</span></span><span class="tile"><span class="t-name">DeleteStationCommand.java</span></span><span class="tile"><span class="t-name">GetStationByIdQuery.java</span></span><span class="tile"><span class="t-name">ListStationsQuery.java</span></span><span class="tile"><span class="t-name">UpdateStationCommand.java</span></span><span class="tile"><span class="t-name">Station.java</span></span><span class="tile"><span class="t-name">StationInput.java</span></span><span class="tile"><span class="t-name">StationRepository.java</span></span><span class="tile"><span class="t-name">flightmodule.puml</span></span><span class="tile"><span class="t-name">gradle-wrapper.properties</span></span></div>
-              <p class="player__status" id="aval-status" aria-live="polite">Recorded output · 37 files · 1,418 lines.</p>
+              <div class="aval__tiles" id="aval-tiles"><span class="tile"><span class="t-name">.dockerignore</span></span><span class="tile"><span class="t-name">.gitignore</span></span><span class="tile"><span class="t-name">Dockerfile</span></span><span class="tile"><span class="t-name">README.md</span></span><span class="tile"><span class="t-name">docker-compose-apps.yml</span></span><span class="tile"><span class="t-name">docker-compose-base-services.yml</span></span><span class="tile"><span class="t-name">gradlew</span></span><span class="tile"><span class="t-name">gradlew.bat</span></span><span class="tile"><span class="t-name">settings.gradle</span></span><span class="tile"><span class="t-name">build.gradle</span></span><span class="tile"><span class="t-name">settings.gradle</span></span><span class="tile"><span class="t-name">application.yml</span></span><span class="tile"><span class="t-name">flightmodule.graphqls</span></span><span class="tile"><span class="t-name">App.java</span></span><span class="tile"><span class="t-name">AppConfig.java</span></span><span class="tile"><span class="t-name">Reference.java</span></span><span class="tile"><span class="t-name">Apis.http</span></span><span class="tile"><span class="t-name">FlightController.java</span></span><span class="tile"><span class="t-name">CreateFlightCommand.java</span></span><span class="tile"><span class="t-name">DeleteFlightCommand.java</span></span><span class="tile"><span class="t-name">GetFlightByIdQuery.java</span></span><span class="tile"><span class="t-name">ListFlightsQuery.java</span></span><span class="tile"><span class="t-name">listFlightsByArrivalStationQuery.java</span></span><span class="tile"><span class="t-name">Flight.java</span></span><span class="tile"><span class="t-name">FlightInput.java</span></span><span class="tile"><span class="t-name">FlightRepository.java</span></span><span class="tile"><span class="t-name">Apis.http</span></span><span class="tile"><span class="t-name">StationController.java</span></span><span class="tile"><span class="t-name">CreateStationCommand.java</span></span><span class="tile"><span class="t-name">DeleteStationCommand.java</span></span><span class="tile"><span class="t-name">GetStationByIdQuery.java</span></span><span class="tile"><span class="t-name">ListStationsQuery.java</span></span><span class="tile"><span class="t-name">UpdateStationCommand.java</span></span><span class="tile"><span class="t-name">Station.java</span></span><span class="tile"><span class="t-name">StationInput.java</span></span><span class="tile"><span class="t-name">StationRepository.java</span></span><span class="tile"><span class="t-name">flightmodule.puml</span></span><span class="tile"><span class="t-name">gradle-wrapper.properties</span></span></div>
+              <p class="player__status" id="aval-status" aria-live="polite">Recorded output · 38 text files · 1,458 lines.</p>
+              <p class="caption caption--dark" style="margin-top:8px">Counts include UTF-8 text/source files; the binary Gradle wrapper and build outputs are excluded.</p>
             </div>
           </div>
         </div>
@@ -653,11 +658,34 @@ APIs <span class="mh-tag" id="bp-tag">#blueprint(api-springboot-monorepo)</span>
         </div>
 
         <p class="line" data-reveal style="margin:34px auto 0;text-align:center">Own your business logic. Not just your codebase.</p>
-        <p class="caption" data-reveal style="margin-top:10px;text-align:center">NestJS and Spring Boot today. More coming soon…</p>
+        <p class="caption" data-reveal style="margin-top:10px;text-align:center">API targets: NestJS and Spring Boot. React is available as a separate frontend target.</p>
 
         <div class="bridge" data-reveal>
           <a href="#start">So where do you start?</a>
           <svg class="bridge__arrow" width="16" height="20" viewBox="0 0 16 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 1v16M2 12l6 6 6-6"/></svg>
+        </div>
+      </div>
+    </section>
+
+    <section class="subsection live-lab-promo" aria-labelledby="live-lab-title">
+      <div class="container live-lab-promo__grid">
+        <div>
+          <span class="eyebrow" data-reveal>Labs · no install required</span>
+          <h2 id="live-lab-title" data-reveal>Meet the model in motion.</h2>
+          <p class="lead" data-reveal>Live Lab runs the real ModelHike engine as WebAssembly in your browser. Edit HelpDesk, run verification, inspect evidence, simulate a lifecycle, and preview generated files.</p>
+          <div class="live-lab-promo__actions" data-reveal>
+            <a class="cta-button cta-button--primary" href="https://docs.modelhike.com/lab/">Try Live Lab <span class="cta-button__arrow" aria-hidden="true">→</span></a>
+            <a class="cta-button cta-button--secondary" href="labs.html">Explore Labs <span class="cta-button__arrow" aria-hidden="true">→</span></a>
+          </div>
+        </div>
+        <div class="live-lab-card" data-reveal aria-label="Live Lab capabilities">
+          <div class="live-lab-card__top"><span>LIVE LAB</span><span>WASM · IN BROWSER</span></div>
+          <div class="live-lab-card__model"><b>HelpDesk</b><code>Ticket → OPEN → IN_PROGRESS → RESOLVED</code></div>
+          <div class="live-lab-card__evidence">
+            <span><i></i> Diagnostics</span>
+            <span><i></i> Verification evidence</span>
+            <span><i></i> Generated files</span>
+          </div>
         </div>
       </div>
     </section>
@@ -667,16 +695,17 @@ APIs <span class="mh-tag" id="bp-tag">#blueprint(api-springboot-monorepo)</span>
       <div class="container">
         <span class="chapter-tag">Your move</span>
         <h2 id="start-title" data-words>Your spec was a prompt.<br /><span class="mh-highlight">Make it a Source Model.</span></h2>
-        <p class="finale__sub" data-reveal>Clone it. Build it. Validate your first model.</p>
+        <p class="finale__sub" data-reveal>Install the CLI. Validate your first model.</p>
         <div class="startrow" data-reveal>
           <div class="cmdbar">
             <span class="cmdbar__prompt" aria-hidden="true">$</span>
-            <code class="cmdbar__text" id="cmdbar-text">git clone https://github.com/modelhike/modelhike</code>
-            <button class="copy" type="button" data-copy="git clone https://github.com/modelhike/modelhike">Copy</button>
+            <code class="cmdbar__text" id="cmdbar-text">brew install modelhike/tap/modelhike</code>
+            <button class="copy" type="button" data-copy="brew install modelhike/tap/modelhike">Copy</button>
           </div>
-          <a class="btn btn--accent btn--lg" href="https://github.com/modelhike/modelhike" rel="noopener">Explore on GitHub</a>
+          <a class="cta-button cta-button--primary" href="https://docs.modelhike.com/quickstart/">Install with Homebrew <span class="cta-button__arrow" aria-hidden="true">→</span></a>
         </div>
-        <p class="startlinks" data-reveal><a href="language.html">Explore the DSL</a><i aria-hidden="true">·</i><a href="faq.html">Read the FAQ</a></p>
+        <p class="install-note" data-reveal>Requires Homebrew and Blood 0.0.25 to build the CLI during installation; the installed binary does not need Blood at runtime. Supported on macOS 15+ Apple Silicon and Linux x86-64/arm64; use WSL on Windows. <a href="https://docs.modelhike.com/quickstart/">Installation guide</a></p>
+        <p class="startlinks" data-reveal><a href="language.html">Explore the DSL</a><i aria-hidden="true">·</i><a href="faq.html">Read the FAQ</a><i aria-hidden="true">·</i><a href="https://github.com/modelhike/modelhike" rel="noopener">GitHub</a></p>
         <ul class="finale__beats" data-reveal>
           <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M4 12.5l5 5L20 7"/></svg>Open source.</li>
           <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M4 12.5l5 5L20 7"/></svg>Real code.</li>
@@ -701,6 +730,7 @@ APIs <span class="mh-tag" id="bp-tag">#blueprint(api-springboot-monorepo)</span>
         <h4>Product</h4>
         <nav aria-label="Product">
           <a href="#model-native">Model-Native</a>
+          <a href="labs.html">Labs</a>
           <a href="language.html">Language</a>
           <a href="faq.html">FAQ</a>
         </nav>
@@ -709,7 +739,7 @@ APIs <span class="mh-tag" id="bp-tag">#blueprint(api-springboot-monorepo)</span>
         <h4>Resources</h4>
         <nav aria-label="Resources">
           <a href="https://github.com/modelhike/modelhike" rel="noopener">GitHub</a>
-          <a href="https://github.com/modelhike/modelhike/tree/main/docs" rel="noopener">Docs</a>
+          <a href="https://docs.modelhike.com/">Docs</a>
           <a href="llms-full.txt">llms-full.txt</a>
         </nav>
       </div>

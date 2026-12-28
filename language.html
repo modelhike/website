@@ -9,7 +9,7 @@
 
   <title>Language &amp; Compiler — ModelHike</title>
   <meta name="description"
-    content="The ModelHike modeling language: typed, Markdown-inspired Source Models — validated, inspected, and compiled through deterministic blueprints. CLI and MCP included." />
+    content="The ModelHike modeling language: typed, Markdown-inspired Source Models — validated, inspected, and compiled through deterministic blueprints. Includes a JSON-native CLI for people and automation." />
 
   <link rel="canonical" href="https://modelhike.com/language.html" />
   <link rel="icon" href="assets/logo-mark.svg" type="image/svg+xml" />
@@ -64,7 +64,7 @@
       <nav class="nav__links" id="nav-links" aria-label="Primary">
         <a href="index.html#vs-spec">vs Spec-Driven</a>
         <a href="https://github.com/modelhike/modelhike" rel="noopener">GitHub</a>
-        <a href="index.html#start" class="btn btn--nav">Get Started</a>
+        <a href="https://docs.modelhike.com/quickstart/" class="btn btn--nav">Get Started</a>
       </nav>
     </div>
   </header>
@@ -180,7 +180,7 @@ Billing APIs   <span class="mh-tag">#blueprint(api-nestjs-monorepo)</span>
               <span class="badge">Documented example — diagnosing an unresolved type</span>
               <pre><code><span class="c-cmt"># the model references CustomerProfile, which is never defined</span>
 $ printf '===\nAPIs\n====\n+ Billing\n\n=== Billing ===\n\nSubscription\n============\n* _id: String\n* owner: CustomerProfile\n' \
-    | .build/debug/modelhike validate --input -
+    | modelhike validate --input -
 
 <span class="c-cmt">→ W301  Type 'CustomerProfile' referenced by property 'owner' in 'Subscription' not found.</span>
 <span class="c-cmt"># fix the model, or let `modelhike fix` attempt supported corrections first</span></code></pre>
@@ -227,42 +227,30 @@ $ printf '===\nAPIs\n====\n+ Billing\n\n=== Billing ===\n\nSubscription\n=======
         </div>
 
         <p class="caption" data-reveal style="margin-top:20px">Exit codes: 0 success · 1 warnings · 2 errors · 3 parse failure · 4 generation failure.</p>
-        <p class="caption" data-reveal style="margin-top:8px">Run it yourself: clone <a href="https://github.com/modelhike/modelhike" rel="noopener" style="text-decoration:underline">github.com/modelhike/modelhike</a> and <code>swift build</code>. Outputs shown here are transcribed from the reference docs unless labeled recorded.</p>
+        <p class="caption" data-reveal style="margin-top:8px">Install the CLI with <a href="https://brew.sh/" rel="noopener" style="text-decoration:underline">Homebrew</a> and follow the <a href="https://docs.modelhike.com/quickstart/">installation guide</a>. Outputs shown here are transcribed from the reference docs unless labeled recorded.</p>
       </div>
     </section>
 
-    <!-- (f) MCP -->
-    <section class="subsection" aria-labelledby="mcp-title">
+    <!-- (f) CLI automation -->
+    <section class="subsection" aria-labelledby="automation-title">
       <div class="container">
-        <h2 id="mcp-title" data-reveal>MCP tools for AI agents</h2>
-        <p class="lead" data-reveal>The MCP server runs over stdio — no HTTP, no networking config. Agents in Cursor, Windsurf, or Claude Code call structured JSON tools directly.</p>
+        <h2 id="automation-title" data-reveal>One CLI for people and automation</h2>
+        <p class="lead" data-reveal>The non-interactive <code>modelhike</code> CLI returns human-readable output by default and structured JSON with <code>--format json</code>. Agents and CI can validate, preview, generate, and inspect models without a separate server.</p>
         <div class="tooltable-wrap" data-reveal>
           <table class="tooltable">
-            <thead><tr><th scope="col">Tool</th><th scope="col">What it does</th></tr></thead>
+            <thead><tr><th scope="col">Command</th><th scope="col">What it does</th></tr></thead>
             <tbody>
-              <tr><td><code>modelhike/validate</code></td><td>Parse and validate a model. Structured diagnostics with codes like W301.</td></tr>
-              <tr><td><code>modelhike/generate</code></td><td>Compile the model and persist generated output. Returns the file manifest.</td></tr>
-              <tr><td><code>modelhike/dry-run</code></td><td>Preview generated files and the output tree without writing anything.</td></tr>
-              <tr><td><code>modelhike/inline-generate</code></td><td>Generate from inline model content and an inline blueprint JSON object.</td></tr>
-              <tr><td><code>modelhike/explain</code></td><td>Summarize containers, entities, APIs, relationships.</td></tr>
-              <tr><td><code>modelhike/inspect</code></td><td>Drill into one entity: properties, references, generated artifacts.</td></tr>
-              <tr><td><code>modelhike/what-depends-on</code></td><td>Reverse dependencies, with rename/remove impact analysis.</td></tr>
-              <tr><td><code>modelhike/list-types</code></td><td>List declared model types so agents can resolve unfound-type diagnostics.</td></tr>
-              <tr><td><code>modelhike/fix</code></td><td>Attempt supported auto-fixes; returns corrected text plus an audit trail.</td></tr>
-              <tr><td><code>modelhike/preflight</code></td><td>Generation-readiness checklist across validation, module references, blueprint assignment.</td></tr>
-              <tr><td><code>modelhike/list-blueprints</code></td><td>Show available code-generation blueprints.</td></tr>
-              <tr><td><code>modelhike/dsl-schema-in-markdown</code></td><td>The canonical DSL specification as markdown.</td></tr>
+              <tr><td><code>modelhike validate --input model.modelhike --format json</code></td><td>Check the model and return structured diagnostics with stable codes and source locations.</td></tr>
+              <tr><td><code>modelhike preflight --input model.modelhike --format json</code></td><td>Check generation readiness, module references, and blueprint assignment.</td></tr>
+              <tr><td><code>modelhike dry-run --input model.modelhike --container APIs --format json</code></td><td>Preview generated files and the output tree without writing anything.</td></tr>
+              <tr><td><code>modelhike generate --input model.modelhike --container APIs --format json</code></td><td>Generate files and return a JSON manifest of the output.</td></tr>
+              <tr><td><code>modelhike what-depends-on Payment --input model.modelhike --format json</code></td><td>Report reverse dependencies and rename/remove impact.</td></tr>
             </tbody>
           </table>
         </div>
-        <div class="cmd cmd--light" data-reveal style="margin-top:20px" role="group" aria-label="MCP configuration">
-          <pre><code><span class="c-cmt">"mcpServers": {</span>
-  "modelhike": {
-    "command": "/path/to/.build/debug/modelhike-mcp",
-    "transportType": "stdio"
-  }
-<span class="c-cmt">}</span></code></pre>
-          <button class="copy" type="button" data-copy='{"command":"/path/to/.build/debug/modelhike-mcp","transportType":"stdio"}'>Copy</button>
+        <div class="cmd cmd--light" data-reveal style="margin-top:20px" role="group" aria-label="JSON CLI example">
+          <pre><code>modelhike validate --input model.modelhike --format json</code></pre>
+          <button class="copy" type="button" data-copy="modelhike validate --input model.modelhike --format json">Copy</button>
         </div>
       </div>
     </section>
@@ -276,12 +264,13 @@ $ printf '===\nAPIs\n====\n+ Billing\n\n=== Billing ===\n\nSubscription\n=======
           <table class="tooltable">
             <thead><tr><th scope="col">Blueprint</th><th scope="col">Stack</th><th scope="col">Surface</th></tr></thead>
             <tbody>
-              <tr><td><code>api-nestjs-monorepo</code></td><td>NestJS + TypeScript monorepo</td><td>REST APIs, CQRS (<code>@nestjs/cqrs</code>), MongoDB, Yup validation, soft delete + audit, pagination, PlantUML docs</td></tr>
-              <tr><td><code>api-springboot-monorepo</code></td><td>Spring Boot 3.x + Java</td><td>GraphQL APIs, reactive WebFlux, MongoDB</td></tr>
+              <tr><td><code>web-react-app</code></td><td>React + Vite + TypeScript</td><td>Frontend types, mock data, model-driven services and views</td></tr>
+              <tr><td><code>api-nestjs-monorepo</code></td><td>NestJS + TypeScript</td><td>REST APIs, CQRS, MongoDB, validation and tests</td></tr>
+              <tr><td><code>api-springboot-monorepo</code></td><td>Spring Boot + Java</td><td>GraphQL APIs, reactive WebFlux, MongoDB and Gradle</td></tr>
             </tbody>
           </table>
         </div>
-        <p class="caption" data-reveal style="margin-top:14px">Blueprints have different capabilities and surfaces. A model preserves your definitions; it does not make frameworks identical.</p>
+        <p class="caption" data-reveal style="margin-top:14px">These are the three public project blueprints. Live Lab uses additional internal WASM runtime targets that are not standalone project blueprints. A model preserves your definitions; it does not make frameworks identical.</p>
       </div>
     </section>
 
@@ -397,7 +386,7 @@ $ printf '===\nAPIs\n====\n+ Billing\n\n=== Billing ===\n\nSubscription\n=======
         <h2 id="agents-title" data-reveal>Prompts propose. Compilers enforce their rules.</h2>
         <p class="lead" data-reveal>AI is good at exploration, interpretation, and proposing solutions. A compiler is good at applying rules that have already been defined. ModelHike brings both into one development workflow.</p>
         <p class="lead" data-reveal>Agents drive the loop: draft → validate → diagnose → fix → explain → approve → generate.</p>
-        <p class="lead" data-reveal>Every MCP call returns structured JSON. Every diagnostic carries a stable code and a source location. The agent drives validation and error-correction; a developer approves the important decisions.</p>
+        <p class="lead" data-reveal>The CLI returns structured JSON with <code>--format json</code>. Every diagnostic carries a stable code and a source location. An agent can drive validation and error-correction while a developer approves the important decisions.</p>
         <p class="pull" data-reveal>Use intelligence where judgment is needed. Use determinism where the rules are known.</p>
         <p class="caption" data-reveal style="margin-top:14px">Deterministic means repeatable output from fixed model, blueprint, toolchain, and configuration inputs. It does not make an incorrect specification correct.</p>
       </div>
@@ -411,7 +400,7 @@ $ printf '===\nAPIs\n====\n+ Billing\n\n=== Billing ===\n\nSubscription\n=======
         <p class="lead" data-reveal>Application types and relationships are a foundation. But business software ultimately exists to produce meaningful outcomes. A payment is authorized. An order is fulfilled. A reservation is cancelled. A refund respects its limits.</p>
         <p class="lead" data-reveal>ModelHike is evolving toward richer outcome and constraint modeling — business behavior expressed more directly, without the model prescribing every implementation algorithm.</p>
         <p class="pull" data-reveal>Not simply more code from fewer lines. <em>More application meaning, expressed before implementation.</em></p>
-        <p class="caption" data-reveal style="margin-top:14px">Roadmap: outcome/constraint modeling, packaged CLI distribution, VS Code extension, plugin system.</p>
+        <p class="caption" data-reveal style="margin-top:14px">Roadmap: outcome/constraint modeling, VS Code extension, plugin system.</p>
       </div>
     </section>
 
@@ -420,7 +409,7 @@ $ printf '===\nAPIs\n====\n+ Billing\n\n=== Billing ===\n\nSubscription\n=======
         <h2>Compile the WHAT. Automate the HOW.</h2>
         <p>ModelHike — Own the WHAT. Automate the HOW.</p>
         <div class="finale__cta">
-          <a class="btn btn--accent btn--lg" href="https://github.com/modelhike/modelhike" rel="noopener">Try ModelHike</a>
+          <a class="cta-button cta-button--primary" href="https://docs.modelhike.com/quickstart/">Install the CLI <span class="cta-button__arrow" aria-hidden="true">→</span></a>
           <a class="btn btn--on-dark btn--lg" href="index.html">Back to the story</a>
         </div>
       </div>
@@ -442,6 +431,7 @@ $ printf '===\nAPIs\n====\n+ Billing\n\n=== Billing ===\n\nSubscription\n=======
         <h4>Product</h4>
         <nav aria-label="Product">
           <a href="index.html#model-native">Model-Native</a>
+          <a href="labs.html">Labs</a>
           <a href="language.html">Language</a>
           <a href="faq.html">FAQ</a>
         </nav>
@@ -450,7 +440,7 @@ $ printf '===\nAPIs\n====\n+ Billing\n\n=== Billing ===\n\nSubscription\n=======
         <h4>Resources</h4>
         <nav aria-label="Resources">
           <a href="https://github.com/modelhike/modelhike" rel="noopener">GitHub</a>
-          <a href="https://github.com/modelhike/modelhike/tree/main/docs" rel="noopener">Docs</a>
+          <a href="https://docs.modelhike.com/">Docs</a>
           <a href="llms-full.txt">llms-full.txt</a>
         </nav>
       </div>

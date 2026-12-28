@@ -1,4 +1,6 @@
-# FAQ — ModelHike
+# Questions engineers actually ask.
+
+**FAQ · Direct answers. No hedging.**
 
 **Isn't this just spec-driven development?**
 Same intent, different implementation. It shares the idea of defining requirements before implementation. Specifications can already be formal or executable. ModelHike's distinction is a typed, versioned Source Model with tooling for validation, inspection, dependency analysis, and blueprint-based generation. The model stays useful after the first generation.
@@ -10,7 +12,7 @@ For behavior outside the model's coverage, you should; AI is excellent at explor
 Yes, for what the implementation actually does. But understanding one business decision may require tracing several files and framework conventions. A Source Model makes supported definitions explicit and reviewable alongside the code, not a replacement for checking it.
 
 **How is ModelHike different from UML and Model Driven Architecture?**
-It builds on model-driven ideas rather than claiming to have invented them. Its approach is a Markdown-inspired text language, versioned in your repository, with CLI/MCP tooling and framework-specific blueprints. The important tradeoff is scope: model what becomes clearer, and leave implementation complexity in code.
+It builds on model-driven ideas rather than claiming to have invented them. Its approach is a Markdown-inspired text language, versioned in your repository, with a JSON-native CLI and framework-specific blueprints. The important tradeoff is scope: model what becomes clearer, and leave implementation complexity in code.
 
 **How is ModelHike different from a business rules engine?**
 Rules engines evaluate or execute specific kinds of rules at runtime. ModelHike models broader application structure — entities, relationships, APIs, supported behavior — and compiles it into application source code. It's a generator of applications, not a runtime evaluator of rules.
@@ -37,13 +39,13 @@ Validation catches some structural and semantic errors. A valid model can still 
 Yes. No code cage: it's conventional source you can inspect, test, and customize. Direct edits aren't guaranteed to survive regeneration. Preserve recurring changes through the model or blueprint where supported; AI can assist that work, but reconciliation is not automatic.
 
 **Can I switch implementation frameworks?**
-That's the architecture's purpose: models are separate from blueprints, and two blueprints exist today. Frameworks have different capabilities; a model preserves supported application definitions — it doesn't eliminate migration work.
+That's the architecture's purpose: models are separate from blueprints. Targets have different capabilities; a model preserves supported application definitions, but it does not eliminate migration work.
 
-**What frameworks are supported today?**
-`api-nestjs-monorepo` (NestJS + TypeScript: REST APIs, CQRS, MongoDB) and `api-springboot-monorepo` (Spring Boot 3.x + Java: GraphQL, reactive WebFlux, MongoDB). The DSL is target-agnostic; new blueprints are folders of templates.
+**What public project blueprints are available?**
+Three public project blueprints are available: `web-react-app` for a React/Vite frontend, `api-nestjs-monorepo` for a NestJS API, and `api-springboot-monorepo` for a Spring Boot API. NestJS and Spring Boot are the supported API frameworks. Live Lab uses additional internal WASM runtime targets, not standalone project blueprints.
 
 **How does ModelHike work with AI agents?**
-Via an MCP server over stdio and a JSON-native Smart CLI. Agents draft models, then validate → diagnose → fix → explain autonomously with structured diagnostics; humans step in to approve. Twelve MCP tools cover the loop.
+The non-interactive `modelhike` CLI supports `--format json` for structured results. Agents can draft a model, validate it, inspect diagnostics, preview changes, and generate files; a developer reviews important decisions.
 
 **Is ModelHike open source?**
 Yes — MIT licensed, developed in the open on GitHub.
@@ -59,3 +61,15 @@ Business knowledge in versioned, reviewable artifacts instead of buried in imple
 
 **What's next for ModelHike?**
 Richer outcome and constraint modeling: describing what the business promises — a payment authorized, a refund within limits — without prescribing every algorithm. This is the direction of the project, not a shipped feature.
+
+**How do I install the CLI?**
+Install Blood 0.0.25, then run `brew install modelhike/tap/modelhike`. Blood is needed to build the CLI during installation, not to run the installed binary. Homebrew supports macOS 15+ on Apple Silicon and Linux x86-64/arm64 through Homebrew on Linux; use WSL on Windows. See the [Quickstart](https://docs.modelhike.com/quickstart/) for setup steps.
+
+**Can I try ModelHike without installing it?**
+Yes. [Live Lab](https://docs.modelhike.com/lab/) runs the real ModelHike engine as WebAssembly in your browser. Edit HelpDesk, inspect diagnostics and verification evidence, simulate behavior, and preview generated files.
+
+## Your spec was a prompt. Make it source.
+
+ModelHike — Own the WHAT. Automate the HOW.
+
+[Install the CLI](https://docs.modelhike.com/quickstart/) · [Back to the story](index.html)

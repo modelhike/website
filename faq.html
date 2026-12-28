@@ -9,7 +9,7 @@
 
   <title>FAQ — ModelHike</title>
   <meta name="description"
-    content="Honest answers about ModelHike: vs spec-driven development, MDA and rules engines, correctness, editing generated code, frameworks, AI agents, and when a Source Model is not worth it." />
+    content="Honest answers about ModelHike installation, supported platforms, Live Lab, blueprints, AI automation, and when a Source Model is useful." />
 
   <link rel="canonical" href="https://modelhike.com/faq.html" />
   <link rel="icon" href="assets/logo-mark.svg" type="image/svg+xml" />
@@ -58,7 +58,7 @@
       <nav class="nav__links" id="nav-links" aria-label="Primary">
         <a href="index.html#vs-spec">vs Spec-Driven</a>
         <a href="https://github.com/modelhike/modelhike" rel="noopener">GitHub</a>
-        <a href="index.html#start" class="btn btn--nav">Get Started</a>
+        <a href="https://docs.modelhike.com/quickstart/" class="btn btn--nav">Get Started</a>
       </nav>
     </div>
   </header>
@@ -96,7 +96,7 @@
 
         <details class="qa" id="q4" data-reveal>
           <summary>How is ModelHike different from UML and Model Driven Architecture?</summary>
-          <div class="qa__body"><p>It builds on model-driven ideas rather than claiming to have invented them. Its approach is a Markdown-inspired text language, versioned in your repository, with CLI/MCP tooling and framework-specific blueprints. The important tradeoff is scope: model what becomes clearer, and leave implementation complexity in code.</p></div>
+          <div class="qa__body"><p>It builds on model-driven ideas rather than claiming to have invented them. Its approach is a Markdown-inspired text language, versioned in your repository, with a JSON-native CLI and framework-specific blueprints. The important tradeoff is scope: model what becomes clearer, and leave implementation complexity in code.</p></div>
         </details>
 
         <details class="qa" id="q5" data-reveal>
@@ -141,17 +141,17 @@
 
         <details class="qa" id="q13" data-reveal>
           <summary>Can I switch implementation frameworks?</summary>
-          <div class="qa__body"><p>That's the architecture's purpose: models are separate from blueprints, and two blueprints exist today. Frameworks have different capabilities; a model preserves supported application definitions — it doesn't eliminate migration work.</p></div>
+          <div class="qa__body"><p>That's the architecture's purpose: models are separate from blueprints. Targets have different capabilities; a model preserves supported application definitions, but it does not eliminate migration work.</p></div>
         </details>
 
         <details class="qa" id="q14" data-reveal>
-          <summary>What frameworks are supported today?</summary>
-          <div class="qa__body"><p><code>api-nestjs-monorepo</code> (NestJS + TypeScript: REST APIs, CQRS, MongoDB) and <code>api-springboot-monorepo</code> (Spring Boot 3.x + Java: GraphQL, reactive WebFlux, MongoDB). The DSL is target-agnostic; new blueprints are folders of templates.</p></div>
+          <summary>What public project blueprints are available?</summary>
+          <div class="qa__body"><p>Three public project blueprints are available: <code>web-react-app</code> for a React/Vite frontend, <code>api-nestjs-monorepo</code> for a NestJS API, and <code>api-springboot-monorepo</code> for a Spring Boot API. NestJS and Spring Boot are the supported API frameworks. Live Lab uses additional internal WASM runtime targets, not standalone project blueprints.</p></div>
         </details>
 
         <details class="qa" id="q15" data-reveal>
           <summary>How does ModelHike work with AI agents?</summary>
-          <div class="qa__body"><p>Via an MCP server over stdio and a JSON-native Smart CLI. Agents draft models, then validate → diagnose → fix → explain autonomously with structured diagnostics; humans step in to approve. Twelve MCP tools cover the loop: validate, generate, dry-run, inline-generate, explain, inspect, what-depends-on, list-types, fix, preflight, list-blueprints, dsl-schema-in-markdown.</p></div>
+          <div class="qa__body"><p>The non-interactive <code>modelhike</code> CLI supports <code>--format json</code> for structured results. Agents can draft a model, validate it, inspect diagnostics, preview changes, and generate files; a developer reviews important decisions.</p></div>
         </details>
 
         <details class="qa" id="q16" data-reveal>
@@ -179,6 +179,16 @@
           <div class="qa__body"><p>Richer outcome and constraint modeling: describing what the business promises — a payment authorized, a refund within limits — without prescribing every algorithm. This is the direction of the project, not a shipped feature.</p></div>
         </details>
 
+        <details class="qa" id="q21" data-reveal>
+          <summary>How do I install the CLI?</summary>
+          <div class="qa__body"><p>Install Blood 0.0.25, then run <code>brew install modelhike/tap/modelhike</code>. Blood is needed to build the CLI during installation, not to run the installed binary. Homebrew supports macOS 15+ on Apple Silicon and Linux x86-64/arm64 through Homebrew on Linux; use WSL on Windows. See the <a href="https://docs.modelhike.com/quickstart/">Quickstart</a> for setup steps.</p></div>
+        </details>
+
+        <details class="qa" id="q22" data-reveal>
+          <summary>Can I try ModelHike without installing it?</summary>
+          <div class="qa__body"><p>Yes. <a href="https://docs.modelhike.com/lab/">Live Lab</a> runs the real ModelHike engine as WebAssembly in your browser. Edit HelpDesk, inspect diagnostics and verification evidence, simulate behavior, and preview generated files.</p></div>
+        </details>
+
       </div>
     </section>
 
@@ -187,7 +197,7 @@
         <h2>Your spec was a prompt. Make it source.</h2>
         <p>ModelHike — Own the WHAT. Automate the HOW.</p>
         <div class="finale__cta">
-          <a class="btn btn--accent btn--lg" href="https://github.com/modelhike/modelhike" rel="noopener">Try ModelHike</a>
+          <a class="cta-button cta-button--primary" href="https://docs.modelhike.com/quickstart/">Install the CLI <span class="cta-button__arrow" aria-hidden="true">→</span></a>
           <a class="btn btn--on-dark btn--lg" href="index.html">Back to the story</a>
         </div>
       </div>
@@ -209,6 +219,7 @@
         <h4>Product</h4>
         <nav aria-label="Product">
           <a href="index.html#model-native">Model-Native</a>
+          <a href="labs.html">Labs</a>
           <a href="language.html">Language</a>
           <a href="faq.html">FAQ</a>
         </nav>
@@ -217,7 +228,7 @@
         <h4>Resources</h4>
         <nav aria-label="Resources">
           <a href="https://github.com/modelhike/modelhike" rel="noopener">GitHub</a>
-          <a href="https://github.com/modelhike/modelhike/tree/main/docs" rel="noopener">Docs</a>
+          <a href="https://docs.modelhike.com/">Docs</a>
           <a href="llms-full.txt">llms-full.txt</a>
         </nav>
       </div>

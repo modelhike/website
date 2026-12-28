@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="light" />
+  <meta name="theme-color" content="#0A1128" />
+  <title>Live Lab — ModelHike</title>
+  <meta name="description" content="Explore Live Lab, the browser-based ModelHike experience powered by the real WebAssembly engine. Edit HelpDesk, verify behavior, and inspect generated files." />
+  <link rel="canonical" href="https://modelhike.com/labs.html" />
+  <link rel="icon" href="assets/logo-mark.svg" type="image/svg+xml" />
+  <link rel="manifest" href="assets/site.webmanifest" />
+  <link rel="alternate" type="text/markdown" href="labs.md" title="Page copy (markdown)" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://modelhike.com/labs.html" />
+  <meta property="og:title" content="Live Lab — ModelHike" />
+  <meta property="og:description" content="Run the real ModelHike engine in your browser. No CLI installation required." />
+  <meta property="og:image" content="https://modelhike.com/assets/og.svg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preload" href="assets/fonts/Wremena%20Bold.woff" as="font" type="font/woff" crossorigin />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="assets/styles.css" />
+  <script>
+    (function () {
+      try {
+        if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('js-anim');
+      } catch (e) { /* no-op */ }
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="grid-bg" aria-hidden="true"></div>
+  <header class="nav" id="nav">
+    <div class="container nav__inner">
+      <a href="index.html" class="brand" aria-label="ModelHike home">
+        <img src="assets/logo-mark.svg" class="brand__mark" width="24" height="24" alt="" aria-hidden="true" />
+        <span class="brand__name">ModelHike</span>
+        <span class="brand__tag">/ labs</span>
+      </a>
+      <button class="nav__toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="nav__links" id="nav-links" aria-label="Primary">
+        <a href="index.html#vs-spec">vs Spec-Driven</a>
+        <a href="https://github.com/modelhike/modelhike" rel="noopener">GitHub</a>
+        <a href="https://docs.modelhike.com/quickstart/" class="btn btn--nav">Get Started</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <div class="pagehead">
+      <div class="container">
+        <span class="eyebrow" data-reveal>Labs · in your browser</span>
+        <h1 data-reveal>Make the model move.</h1>
+        <p class="punch" data-reveal>Live Lab runs the real ModelHike engine as WebAssembly in your browser. Try it without installing the CLI.</p>
+        <div class="hero__actions" data-reveal>
+          <a class="cta-button cta-button--primary" href="https://docs.modelhike.com/lab/">Try Live Lab <span class="cta-button__arrow" aria-hidden="true">→</span></a>
+          <a class="cta-button cta-button--secondary" href="https://docs.modelhike.com/quickstart/">Install the CLI <span class="cta-button__arrow" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </div>
+
+    <section class="subsection" aria-labelledby="lab-what-title">
+      <div class="container live-lab-promo__grid">
+        <div>
+          <span class="eyebrow" data-reveal>A working engine, not a mockup</span>
+          <h2 id="lab-what-title" data-reveal>Edit HelpDesk. Inspect the evidence.</h2>
+          <p class="lead" data-reveal>Change the model source and run it. Live Lab shows ModelHike diagnostics, bounded verification, simulation traces, the business specification, and files produced by the official blueprints.</p>
+          <ol class="steps">
+            <li data-reveal><span class="n">01</span><div><b>Edit</b><p>Start with HelpDesk or choose another example model.</p></div></li>
+            <li data-reveal><span class="n">02</span><div><b>Run</b><p>Execute the WASM engine in the browser and inspect the model results.</p></div></li>
+            <li data-reveal><span class="n">03</span><div><b>Explore</b><p>Simulate a ticket lifecycle and browse generated React, NestJS, or Spring Boot files.</p></div></li>
+          </ol>
+        </div>
+        <div class="live-lab-card" data-reveal aria-label="Live Lab activities">
+          <div class="live-lab-card__top"><span>LIVE LAB</span><span>REAL ENGINE · WASM</span></div>
+          <div class="live-lab-card__model"><b>HelpDesk</b><code>Ticket → OPEN → IN_PROGRESS → RESOLVED</code></div>
+          <div class="live-lab-card__evidence">
+            <span><i></i> Diagnostics and source locations</span>
+            <span><i></i> Verification and counterexamples</span>
+            <span><i></i> Simulation and evidence</span>
+            <span><i></i> Generated files and previews</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="subsection live-lab-promo" aria-labelledby="lab-next-title">
+      <div class="container">
+        <span class="eyebrow" data-reveal>Continue with your own model</span>
+        <h2 id="lab-next-title" data-reveal>Take the workflow to your terminal.</h2>
+        <p class="lead" data-reveal>Install the self-contained CLI with Homebrew. Blood 0.0.25 is required while Homebrew builds it; Blood is not needed at runtime.</p>
+        <div class="live-lab-promo__actions" data-reveal>
+          <a class="cta-button cta-button--primary" href="https://docs.modelhike.com/quickstart/">Homebrew installation guide <span class="cta-button__arrow" aria-hidden="true">→</span></a>
+          <a class="cta-button cta-button--secondary" href="https://docs.modelhike.com/guides/model/">Write your first model <span class="cta-button__arrow" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" role="contentinfo">
+    <div class="container footer__inner">
+      <div>
+        <a href="index.html" class="brand" aria-label="ModelHike home">
+          <img src="assets/logo-mark.svg" class="brand__mark" width="24" height="24" alt="" aria-hidden="true" />
+          <span class="brand__name">ModelHike</span>
+        </a>
+        <p class="footer__motto">Own the WHAT. Automate the HOW.</p>
+        <p class="footer__sub">The Source Model Compiler.</p>
+      </div>
+      <div>
+        <h4>Product</h4>
+        <nav aria-label="Product">
+          <a href="index.html#model-native">Model-Native</a>
+          <a href="labs.html" aria-current="page">Labs</a>
+          <a href="language.html">Language</a>
+          <a href="faq.html">FAQ</a>
+        </nav>
+      </div>
+      <div>
+        <h4>Resources</h4>
+        <nav aria-label="Resources">
+          <a href="https://github.com/modelhike/modelhike" rel="noopener">GitHub</a>
+          <a href="https://docs.modelhike.com/">Docs</a>
+          <a href="llms-full.txt">llms-full.txt</a>
+        </nav>
+      </div>
+    </div>
+    <div class="container footer__bottom">
+      <span>© <span id="year">2026</span> ModelHike · MIT License</span>
+      <span>compiled, not guessed.</span>
+    </div>
+  </footer>
+  <script src="assets/app.js" defer></script>
+</body>
+</html>

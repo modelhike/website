@@ -1,47 +1,64 @@
 # ModelHike
 
-> ModelHike is a typed application modeling language and compiler — a typed Spec DSL and deterministic compiler that turns Source Models into real, conventional source code through framework-specific blueprints. Own the WHAT. Automate the HOW.
+> ModelHike is a typed application modeling language and deterministic compiler. Source Models define application structures and supported behavior; blueprints compile them into conventional source code.
+
+## Product
+
+- The `modelhike` CLI validates models, reports diagnostics, previews generated files, analyzes dependencies, and generates project files.
+- The CLI is non-interactive. Use `--format json` for structured output in scripts and AI-assisted workflows.
+- [Live Lab](https://docs.modelhike.com/lab/) runs the real ModelHike engine as WebAssembly in the browser. It supports editing, diagnostics, verification evidence, simulation, and generated-file previews.
 
 ## Terminology
 
-- Source Model: the primary artifact — typed, versioned, machine-readable domain and behavior definitions
-- Source Code: the implementation that realizes those definitions
-- Intent (the WHY): the purpose and outcomes behind the application
-- Model-Native Development: the engineering movement of treating application models as first-class artifacts
-- Spec as Code: the familiar entry point — a bridge from spec-driven development
-- Blueprint: a folder of templates and scripts that compiles a model into a specific stack
-
-Intent defines purpose. The model defines behavior. The code realizes behavior.
+- **Source Model**: the typed, version-controlled `.modelhike` file that defines application structure and supported behavior.
+- **Source Code**: conventional implementation files generated from the Source Model by a selected blueprint.
+- **Intent (the WHY)**: the product outcome an application should serve; the Source Model describes the structures and behavior needed to realize it.
+- **Blueprint**: templates and scripts that map a Source Model to a project stack. The public project targets are listed below.
+- **Model-Native Development**: a workflow that treats the Source Model as an inspectable, reviewable artifact alongside generated code.
+- **Live Lab**: the documentation site's browser-based WASM experience. It is distinct from the CLI-served playground used in manual local workflows.
 
 ## Verified capabilities
 
-- Typed, Markdown-inspired `.modelhike` DSL: containers, modules, entities, properties (** **, * required, - optional), methods (~), references (Reference@X), blueprint tags (#blueprint(name))
-- 6-phase pipeline: Discover → Load → Hydrate → Validate → Render → Persist
-- Validation with structured diagnostics (e.g. W301 unresolved type), never halting
-- CLI: validate, dry-run, generate, explain, inspect, what-depends-on, fix, preflight, list-blueprints, list-types — no prompts, stdin via --input -, --format json, exit codes 0/1/2/3/4
-- MCP server over stdio with 12 tools (validate, generate, dry-run, inline-generate, explain, inspect, what-depends-on, list-types, fix, preflight, list-blueprints, dsl-schema-in-markdown)
-- Blueprints: api-nestjs-monorepo (NestJS + TypeScript, REST, CQRS, MongoDB) and api-springboot-monorepo (Spring Boot 3.x + Java, GraphQL, reactive WebFlux, MongoDB)
-- Deterministic: same model + blueprint + toolchain → same output (not a correctness guarantee)
-- MIT licensed, open source
+- A typed `.modelhike` DSL for containers, modules, entities, properties, references, methods, flows, rules, and generation configuration.
+- A non-interactive CLI for validation, readiness checks, previews, generation, explanations, dependency inspection, fixes, and blueprint metadata.
+- Structured diagnostics and JSON output with `--format json`; `--input -` supports stdin-based automation.
+- Bounded verification of supported model behavior, with evidence and counterexamples where applicable.
+- Deterministic generation: the same model, blueprint, and toolchain produce the same output; this does not by itself guarantee application correctness.
+- Three public project-generation targets: a React/Vite frontend, a NestJS API, and a Spring Boot API.
+- Live Lab runs the real engine in the browser for model editing, diagnostics, verification, simulation, specification, and generated-file previews.
 
 ## Install
 
-git clone https://github.com/modelhike/modelhike
-cd modelhike && swift build
-# binaries at .build/debug/: modelhike (CLI) and modelhike-mcp (MCP server)
+Install Blood 0.0.25, then run:
 
-Requires Swift 6.x. macOS, Linux, Windows.
+```sh
+brew install modelhike/tap/modelhike
+eval "$(brew shellenv)"
+modelhike --help
+```
+
+Blood is needed to build the CLI during Homebrew installation, not at runtime. See the [Quickstart](https://docs.modelhike.com/quickstart/) for the official Blood installer steps and platform support.
+
+## Supported platforms
+
+- macOS 15+ on Apple Silicon
+- Linux x86-64 and arm64 through Homebrew on Linux
+- Windows through WSL and Homebrew on Linux
+
+Native Windows and Intel macOS are not supported.
+
+## Blueprints
+
+Three public project blueprints ship today: `web-react-app` (React/Vite/TypeScript frontend), `api-nestjs-monorepo` (NestJS/TypeScript API), and `api-springboot-monorepo` (Spring Boot/Java API). NestJS and Spring Boot are the two API frameworks; React is a separate frontend target. Live Lab uses additional internal WASM runtime targets that are not standalone project blueprints.
 
 ## Links
 
-- Repo: https://github.com/modelhike/modelhike
-- Docs: https://github.com/modelhike/modelhike/tree/main/docs
-- Language reference: https://modelhike.com/language.html
-- FAQ: https://modelhike.com/faq.html
-- Full copy: https://modelhike.com/llms-full.txt
-
-## Notes
-
-- No npm package exists; there is no `npx` command.
-- Richer outcome/constraint modeling is a roadmap direction, not a shipped feature.
-- Direct edits to generated code are not guaranteed to survive regeneration; reconcile via the model or blueprint.
+- [Documentation](https://docs.modelhike.com/)
+- [Quickstart](https://docs.modelhike.com/quickstart/)
+- [Live Lab](https://docs.modelhike.com/lab/)
+- [Labs explainer](https://modelhike.com/labs.html)
+- [Language page](https://modelhike.com/language.html)
+- [FAQ](https://modelhike.com/faq.html)
+- [Labs page Markdown](https://modelhike.com/labs.md)
+- [GitHub repository](https://github.com/modelhike/modelhike)
+- [Homebrew tap](https://github.com/modelhike/homebrew-tap)

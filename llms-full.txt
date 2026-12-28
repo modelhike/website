@@ -74,11 +74,11 @@ ModelHike fixes all three — by moving up from source code to the Source Model.
 - Declaration, not prose. (fixes: ambiguity) Stop describing your app in English and hoping AI reads it right. Define entities, APIs, relationships, and rules precisely in one typed DSL.
 - Compilation, not generation. (fixes: drift) Same model + blueprint → same output. Auditable. Reproducible. Shippable.
 - Review at the source. (fixes: the bottleneck) Review a few lines of model change, not hundreds of generated files.
-- AI in the loop. (keeps AI where it helps) AI in your editor drafts and refines the model through MCP. The compiler handles the rest: grounded, repeatable, reviewable.
+- AI in the loop. (keeps AI where it helps) AI in your editor drafts and refines the model through the JSON-native CLI. The compiler handles the rest: grounded, repeatable, reviewable.
 
 A lifecycle timeline the model card rides end to end:
 - Day 1 · drafted with AI: planning.md and the chat prompt are struck through, tagged "discarded" — Not a planning doc. Not a discarded prompt.
-- Week 2 · generated: a NestJS · 37 files output card appears.
+- Week 2 · generated: a NestJS API output card appears.
 - Month 6 · rule changed: a green "+1 rule" badge lands on the model; the architecture diagram is tagged "stale" — Not a stale diagram.
 - Year 2 · re-targeted: #blueprint flips NestJS → Spring Boot; the output card becomes Spring Boot · Java.
 
@@ -90,30 +90,30 @@ No code cage. Output is real source code you can read, test, and change.
 Meet ModelHike. Own the WHAT. Automate the HOW.
 ModelHike is the markdown-like language for application modelling. You write the Source Model. Blueprints compile it into real, readable code.
 
-38 lines in. 1,418 lines out.
+38 lines in. 1,458 lines out.
 
-Recorded output (build artifacts excluded): a 38-line .modelhike model (Flight + Station, #blueprint(api-springboot-monorepo)) compiles into 37 files / 1,418 lines — 20 Java classes, a GraphQL schema, Gradle config, Docker files, HTTP request files, a PlantUML class diagram.
+Recorded output: the 38-line Flight/Station model targeting `api-springboot-monorepo` generated 38 UTF-8 text/source files, 1,458 newline-terminated lines, and 21 Java files. The count excludes the binary Gradle wrapper and build outputs.
 
 The real model is annotated with margin callouts: #blueprint(…) swappable target tag · ** identity / * required · Reference@Station typed relationship · - optional. A single `modelhike generate` arrow joins it to the raining file tiles.
 
 ### 8 · Portability
 The model stays. The technology can change. Same model. Different blueprint.
 
-A routing visual: the model card centered (#blueprint value swaps on switch), a green beam routes to the active output world — NestJS/TypeScript (REST · CQRS · MongoDB) left, Spring Boot/Java (GraphQL · WebFlux · MongoDB) right — while the inactive world recedes.
+A routing visual compares the two API targets: NestJS/TypeScript (REST · CQRS · MongoDB) and Spring Boot/Java (GraphQL · WebFlux · MongoDB). React/Vite/TypeScript is a separate frontend target.
 
-NestJS and Spring Boot today. More coming soon…
+NestJS and Spring Boot are the API frameworks. React is available as a frontend target.
 Own your business logic. Not just your codebase.
 
 ### 9 · Your move
 Your spec was a prompt. Make it a Source Model.
-Clone it. Build it. Validate your first model.
+Install the CLI. Validate your first model.
 Open source. Real code. No code cage.
 
-git clone https://github.com/modelhike/modelhike
-cd modelhike && swift build
-printf '===\nAPIs\n====\n+ Billing\n\n=== Billing ===\n\nSubscription\n============\n* _id: String\n* name: String\n' | .build/debug/modelhike validate --input -
+brew install modelhike/tap/modelhike
+eval "$(brew shellenv)"
+modelhike --help
 
-Swift 6 · macOS, Linux, Windows · MIT
+Blood 0.0.25 is required to build the CLI during Homebrew installation; the installed binary does not need Blood at runtime. Supported platforms: macOS 15+ Apple Silicon, Linux x86-64/arm64 through Homebrew on Linux, and Windows through WSL.
 
 ## Language page (language.html)
 
@@ -147,11 +147,12 @@ CLI (non-interactive; human default; --format json; stdin via --input -):
 - Diagnostic example (documented): W301 — Type 'CustomerProfile' referenced by property 'owner' in 'Subscription' not found.
 - With --blueprint, also pass a target: --container (or --system-view). Default output: ./modelhike-output
 
-MCP server (stdio): modelhike/validate · generate · dry-run · inline-generate · explain · inspect · what-depends-on · list-types · fix · preflight · list-blueprints · dsl-schema-in-markdown. Works with Cursor, Windsurf, Claude Code.
-
 Blueprints:
-- api-nestjs-monorepo — NestJS + TypeScript monorepo: REST, CQRS (@nestjs/cqrs), MongoDB, Yup, soft delete + audit, pagination, PlantUML
-- api-springboot-monorepo — Spring Boot 3.x + Java: GraphQL, reactive WebFlux, MongoDB
+- web-react-app — React + Vite + TypeScript frontend
+- api-nestjs-monorepo — NestJS + TypeScript API: REST, CQRS, MongoDB
+- api-springboot-monorepo — Spring Boot + Java API: GraphQL, reactive WebFlux, MongoDB
+
+These are the three public project blueprints. Live Lab uses additional internal WASM runtime targets that are not standalone project blueprints.
 
 Why compile a spec: spec-driven development is an important step forward, but a specification interpreted by an AI and a specification understood by a compiler are not the same thing.
 
@@ -159,14 +160,14 @@ Fix the source. Not the symptoms: Update spec → AI interpretation → Generate
 
 Prompts propose. Compilers enforce their rules: AI drafts the model → validate → diagnose → fix → explain → approve → generate. Use intelligence where judgment is needed. Use determinism where the rules are known.
 
-Roadmap (labeled direction, not shipped features): richer outcome and constraint modeling — a payment authorized, an order fulfilled, a refund within limits — without prescribing every algorithm. Not simply more code from fewer lines. More application meaning, expressed before implementation. Also: packaged CLI distribution, VS Code extension, plugin system.
+Roadmap (labeled direction, not shipped features): richer outcome and constraint modeling — a payment authorized, an order fulfilled, a refund within limits — without prescribing every algorithm. Not simply more code from fewer lines. More application meaning, expressed before implementation. Also: VS Code extension and plugin system.
 
-## FAQ (faq.html) — 20 questions
+## FAQ (faq.html) — 22 questions
 
 1. Isn't this just spec-driven development? — Same intent, different implementation: typed, versioned Source Model plus validation, inspection, dependency analysis, and blueprint generation; the model stays useful after first generation.
 2. Why not use AI to generate the implementation directly? — For behavior outside model coverage, you should. Settled decisions (API structure, DTOs, persistence, CRUD) don't benefit from probabilistic re-derivation each run.
 3. Isn't source code already the source of truth? — Yes for what the implementation does; but single decisions require tracing several files. A Source Model makes supported definitions explicit and reviewable alongside the code.
-4. vs UML/MDA? — Builds on model-driven ideas: Markdown-inspired text DSL, repo-native, CLI/MCP tooling, blueprints; deliberate scope (model what becomes clearer; leave implementation complexity in code).
+4. vs UML/MDA? — Builds on model-driven ideas: Markdown-inspired text DSL, repo-native, JSON-native CLI, blueprints; deliberate scope (model what becomes clearer; leave implementation complexity in code).
 5. vs a business rules engine? — Rules engines evaluate rules at runtime; ModelHike models application structure and compiles it into source code.
 6. Does it replace programming? — No; design choice, not a gap.
 7. Custom algorithms? — Yes, in conventional code; DSL method/logic support depends on the target blueprint.
@@ -175,11 +176,29 @@ Roadmap (labeled direction, not shipped features): richer outcome and constraint
 10. Eliminate code review? — No. Review the modeled decision, inspect the implementation, test behavior.
 11. Model is wrong? — A valid model can still describe the wrong application; generation won't correct that.
 12. Modify generated code? — Yes — no code cage — but edits aren't guaranteed to survive regeneration; preserve recurring changes in the model or blueprint.
-13. Switch frameworks? — The architecture's purpose; capabilities differ; migration isn't eliminated.
-14. Frameworks today? — api-nestjs-monorepo, api-springboot-monorepo.
-15. AI agents? — MCP over stdio + JSON-native Smart CLI; agent drives validate → fix → explain; human approves.
+13. Switch frameworks? — Models are separate from blueprints; capabilities differ, and migration work remains.
+14. Public project blueprints? — React frontend, NestJS API, and Spring Boot API. NestJS and Spring Boot are the supported API frameworks; Live Lab has additional internal WASM runtime targets.
+15. AI agents? — Use the JSON-native CLI to validate, inspect diagnostics, preview, and generate; a developer approves important decisions.
 16. Open source? — Yes, MIT.
 17. Model-Native Development? — The model as a first-class artifact across the lifecycle.
 18. When not worthwhile? — Throwaway prototypes, single-endpoint utilities, fast-moving unknown domains, purely algorithmic apps.
 19. Business value? — Knowledge in versioned artifacts; business-level reviews; automated repeatable structure; options kept open.
 20. What's next? — Outcome/constraint modeling (a payment authorized, a refund within limits). Direction, not shipped.
+21. Install? — Install Blood 0.0.25, then `brew install modelhike/tap/modelhike`; Blood is needed during Homebrew's build, not at runtime. macOS 15+ Apple Silicon, Linux x86-64/arm64 through Homebrew on Linux, or Windows through WSL.
+22. Try without installing? — Yes. Live Lab runs the real WASM engine in the browser. Edit HelpDesk, inspect diagnostics and verification evidence, simulate behavior, and preview generated files.
+
+## Labs page (labs.html)
+
+Live Lab is the embedded browser experience at `https://docs.modelhike.com/lab/`. It runs the real ModelHike engine as WebAssembly in the browser, with HelpDesk editing, diagnostics, bounded verification, simulation traces, business specification, and generated-file previews. No CLI installation is required to try it.
+
+The dedicated [Labs explainer](https://modelhike.com/labs.html) links directly to Live Lab and to the [Homebrew Quickstart](https://docs.modelhike.com/quickstart/).
+Markdown mirror: https://modelhike.com/labs.md
+
+## Product links
+
+- Docs: https://docs.modelhike.com/
+- Quickstart: https://docs.modelhike.com/quickstart/
+- Live Lab: https://docs.modelhike.com/lab/
+- Labs: https://modelhike.com/labs.html
+- GitHub repository: https://github.com/modelhike/modelhike
+- Homebrew tap: https://github.com/modelhike/homebrew-tap

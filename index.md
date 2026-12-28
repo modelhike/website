@@ -1,69 +1,117 @@
-# ModelHike — Own the WHAT. Automate the HOW.
+# Your spec is still a prompt.
 
-AI is stealing your time. Your spec is still a prompt. Every run, AI interprets it again — a different guess each time.
-Source shouldn't be prompt-guessed. **Make it compiled.**
+**AI is stealing your time.** Every run, AI interprets the spec again—a different guess each time. Source should not be prompt-guessed. Make it compiled.
 
-## The problem
-Your app's behavior is hidden in your code. One rule. Five files. No single place to read it.
-When can a subscription be cancelled? Ask five files. The decision is buried.
-And AI makes it worse. Code got cheaper. Your attention didn't.
+[Try Live Lab](https://docs.modelhike.com/lab/) · [Install with Homebrew](https://docs.modelhike.com/quickstart/)
 
-## The answer
-Source Code has a missing counterpart. Meet the Source Model.
-WHY is Intent (purpose). WHAT is the Source Model (domain, relationships, behavior). HOW is Source Code (implementation).
-Typed. Versioned. Validated. Compiled. Kept for the next change.
-The Subscription model even holds the Cancellation Rules block (@ input / @ output / rule → when / then) — the rule, in one place. One rule. One place. Readable and compilable.
+## Your app's behavior is hidden in your code.
 
-## Why not specs
-Spec-driven dev has the right intent. And the wrong implementation. It made the spec the source of truth, then asked AI to guess the code.
-Three flaws:
-1. **The spec is prose. Prose is ambiguous.** Natural language leaves the HOW open to interpretation. If implementation details are still debatable, the foundation is already weak.
-2. **The AI is non-deterministic.** Same spec, same model, two runs: two codebases, two different bugs.
-3. **The human is the bottleneck.** Every generated diff, reviewed line by line, by an exhausted senior at 4:47pm on a Friday.
-Prose in. LLM guess out. Different every time. Three flaws, compounding. So what fixes all three?
+One rule. Five files. No single place to read it. A subscription cancellation decision can be scattered across a route guard, service logic, schema, end-to-end test, and billing configuration. Code got cheaper; your attention did not.
 
-## The contrast
-Spec-driven vs Model-Native. Same goal. A better way for the AI-era.
-Spec-driven: Spec → AI interprets → Code. Interpreted. Regenerated. Re-reviewed.
-Model-Native: Source Model → Compiler + Blueprints → Code. Validated. Compiled. Reviewed once.
+## Source Code has a missing counterpart.
+
+### Meet the Source Model.
+
+Code says HOW. The Source Model says WHAT: typed, versioned, validated, compiled, and kept for the next change. Today, ModelHike models structure, relationships, and operations. Richer outcome and constraint modeling is a project direction, not a shipped feature.
+
+```modelhike
+Subscription
+============
+** id: ID
+* owner: Reference@Customer
+* status: String
+- cancelledAt: Date
+
+Cancellation Rules
+??????????????????
+@ input:: subscription: Subscription
+@ output:: canCancel: Boolean
+
+rule activeOnly
+| when: subscription.status == "ACTIVE"
+| then: canCancel = true
+
+rule notActive
+| when: otherwise
+| then: canCancel = false
+```
+
+One rule. One place. Readable and compilable.
+The page separates **Intent** (WHY), the **Source Model** (WHAT), and **Source Code** (HOW).
+
+## Spec-driven dev has the right intent. And the wrong implementation.
+
+Spec-driven development puts requirements before implementation, but a specification interpreted by an AI is not the same as one understood by a compiler. Interpretation leaves implementation decisions open; the same spec can produce different code and bugs.
+
+- Natural language leaves the HOW open to interpretation.
+- The same spec can lead to different implementations and bugs.
+- Reviewing every generated diff line-by-line makes people the bottleneck.
+
+## Spec-driven vs Model-Native.
+
+Same goal. A better way for the AI era.
+
+| Spec interpreted | Source Model compiled |
+| --- | --- |
+| Spec → AI interpretation → Source Code | Typed Source Model → Compiler + blueprints → Source Code |
+| Interpreted, regenerated, re-reviewed | Validated, compiled, reviewed at the source |
+
 Stop treating the spec as instructions for AI. Start treating it as source.
 
-## The idea
-Welcome to Model-Native Development.
-ModelHike fixes all three — by moving up from source code to the Source Model.
-- **Declaration, not prose.** (fixes: ambiguity) Stop describing your app in English and hoping AI reads it right. Define entities, APIs, relationships, and rules precisely in one typed DSL.
-- **Compilation, not generation.** (fixes: drift) Same model + blueprint → same output. Auditable. Reproducible. Shippable.
-- **Review at the source.** (fixes: the bottleneck) Review a few lines of model change, not hundreds of generated files.
-- **AI in the loop.** (keeps AI where it helps) AI in your editor drafts and refines the model through MCP. The compiler handles the rest: grounded, repeatable, reviewable.
-Not a planning doc. Not a stale diagram. Not a discarded prompt. The same model card rides a timeline: drafted → generated → rule changed → re-targeted.
-A model that outlives your code.
-Model what's meaningful. Code what's necessary. Automate what's repeatable.
-No code cage. Output is real source code you can read, test, and change.
+## Welcome to Model-Native Development.
 
-## Meet ModelHike — how it works
-ModelHike is the markdown-like language for application modelling. You write the Source Model. Blueprints compile it into real, readable code.
-Own the WHAT. Automate the HOW. 38 lines in. 1,418 lines out.
+ModelHike moves up from source code to the Source Model:
 
-Recorded output (build artifacts excluded): a 38-line `.modelhike` model (Flight + Station, #blueprint(api-springboot-monorepo)) compiles into 37 files / 1,418 lines — 20 Java classes, a GraphQL schema, Gradle config, Docker files, HTTP request files, PlantUML docs.
-Annotations on the real model: `#blueprint(…)` target tag · `**`/`*` required · `-` optional · `Reference@Station` typed relationship.
+- **Declaration, not prose:** define entities, APIs, relationships, and rules precisely in a typed DSL.
+- **Compilation, not guesswork:** the same model, blueprint, and toolchain produce repeatable output. Determinism does not make an incorrect specification correct.
+- **Review at the source:** review the modeled decision, then inspect and test the generated implementation.
+- **AI in the loop:** AI in your editor drafts and refines the model. The non-interactive CLI returns structured JSON; the compiler handles the rest.
 
-## Portability
-The model stays. The technology can change. Same model. Different blueprint.
-NestJS/TypeScript (REST · CQRS · MongoDB) and Spring Boot/Java (GraphQL · WebFlux · MongoDB) today. More coming soon…
-Own your business logic. Not just your codebase.
+The model can carry a decision forward: drafted with AI, generated, changed as a business rule evolves, then re-targeted as technology changes. It is not a planning document, discarded prompt, or stale architecture diagram.
 
-## Your move
-Your spec was a prompt. Make it a Source Model.
-Clone it. Build it. Validate your first model.
+Model what is meaningful. Code what is necessary. Automate what is repeatable. Generated output is real source code you can read, test, and change; direct edits may not survive regeneration.
+
+## Own the WHAT. Automate the HOW.
+
+ModelHike is a Markdown-like language for application modelling. You write the Source Model; blueprints compile it into real, readable code.
+
+The homepage's recorded Flight/Station example uses a 38-line model and `api-springboot-monorepo`. Fresh CLI output contains **38 UTF-8 text/source files, 1,458 newline-terminated lines, and 21 Java files**. Counts exclude the binary Gradle wrapper and build outputs.
+
+## The model stays. The technology can change.
+
+The interactive visual compares the two API targets:
+
+| API target | Stack and example output |
+| --- | --- |
+| `api-nestjs-monorepo` | NestJS, TypeScript, REST, CQRS, MongoDB |
+| `api-springboot-monorepo` | Spring Boot, Java, GraphQL, WebFlux, MongoDB |
+
+`web-react-app` is a separate React/Vite/TypeScript frontend target. These are the three public project blueprints.
+
+Own your business logic, not just your codebase.
+
+## Meet the model in motion.
+
+[Live Lab](https://docs.modelhike.com/lab/) runs the real ModelHike engine as WebAssembly in your browser. Edit HelpDesk, run verification, inspect evidence, simulate a lifecycle, and preview generated files—without installing the CLI.
+
+[Explore Labs](https://modelhike.com/labs.html)
+
+## Your spec was a prompt. Make it a Source Model.
+
+Install the CLI. Validate your first model.
+
+```sh
+brew install modelhike/tap/modelhike
+```
+
+Blood 0.0.25 is required to build the CLI during Homebrew installation; the installed binary does not need Blood at runtime. Supported platforms are macOS 15+ on Apple Silicon and Linux x86-64/arm64 through Homebrew on Linux. Use WSL on Windows.
+
+[Install with Homebrew](https://docs.modelhike.com/quickstart/) · [Explore the DSL](https://modelhike.com/language.html) · [Read the FAQ](https://modelhike.com/faq.html) · [GitHub](https://github.com/modelhike/modelhike)
+
 Open source. Real code. No code cage.
 
-```
-git clone https://github.com/modelhike/modelhike
-cd modelhike && swift build
-printf '===\nAPIs\n====\n+ Billing\n\n=== Billing ===\n\nSubscription\n============\n* _id: String\n* name: String\n' \
-  | .build/debug/modelhike validate --input -
-```
+## Links
 
-Swift 6 · macOS, Linux, Windows · MIT
-
-Links: [GitHub](https://github.com/modelhike/modelhike) · [Language](/language.html) · [FAQ](/faq.html)
+- [Documentation](https://docs.modelhike.com/)
+- [Quickstart](https://docs.modelhike.com/quickstart/)
+- [Homebrew tap](https://github.com/modelhike/homebrew-tap)

@@ -1,14 +1,12 @@
-# Language & Compiler — ModelHike
-
-A language for WHAT. Blueprints for HOW.
+# A language for WHAT. Blueprints for HOW.
 
 ModelHike is a typed application modeling language and compiler. Lightweight, Markdown-inspired syntax defines application structures and supported behavior. The compiler validates models and turns supported declarations into conventional source code through framework-specific blueprints.
 
 Readable enough to discuss. Precise enough to compile.
 
-## Syntax at a glance
+## The syntax at a glance
 
-```
+```modelhike
 ===
 Billing APIs   #blueprint(api-nestjs-monorepo)
 ====
@@ -27,65 +25,141 @@ Subscription
 ~  renew(months): Subscription
 ```
 
-- `**` identity · `*` required · `-` optional · `~` method signature
-- `===` containers and modules · `+` declares a module
-- `#blueprint(…)` assigns the generation target
+The syntax excerpt omits the `Plan` and `Customer` definitions; a runnable model defines every referenced type.
 
-(Syntax excerpt — Plan and Customer definitions omitted. A runnable model defines every referenced type.)
+- `**` marks the record identity.
+- `*` marks a required property; `-` marks an optional property.
+- `~` declares a method signature.
+- `===` declares containers and modules; `+` declares a module in a container.
+- `#blueprint(…)` assigns the generation target.
 
-## Workflow
-01 Define — describe application concepts and supported behaviors.
-02 Validate — structural and semantic rules with compiler diagnostics.
-03 Inspect — entities, operations, dependencies, generated artifacts.
-04 Compile — transform definitions into source via blueprints.
-05 Extend — conventional code for algorithms.
+## Define. Validate. Inspect. Compile. Extend.
 
-## Pipeline
-Discover → Load → Hydrate → Validate → Render → Persist
+1. **Define** application concepts and supported behaviors in the modeling language.
+2. **Validate** supported structural and semantic rules with compiler diagnostics.
+3. **Inspect** entities, operations, dependencies, and generated artifacts.
+4. **Compile** supported definitions into source code using implementation blueprints.
+5. **Extend** with conventional code for algorithms and behavior better expressed imperatively.
 
-## CLI
-Non-interactive Smart CLI: human-readable by default, `--format json` for structured output, stdin via `--input -`, no prompts.
+## The pipeline
 
+The model load path is shared by every command:
+
+1. **Discover** `.modelhike` files.
+2. **Load** them into the in-memory model.
+3. **Hydrate** post-load refinements and annotation cascades.
+4. **Validate** semantic rules and produce structured diagnostics.
+5. **Render** the blueprint's templates and scripts.
+6. **Persist** generated files to the output directory.
+
+## CLI examples
+
+The Smart CLI is non-interactive: human-readable by default, structured output with `--format json`, stdin via `--input -`, and no prompts.
+
+### Validate
+
+```sh
+printf '===\nAPIs\n====\n+ Billing\n\n=== Billing ===\n\nSubscription\n============\n* _id: String\n* owner: CustomerProfile\n' \
+  | modelhike validate --input -
 ```
-modelhike validate --input -
-modelhike dry-run --input model.modelhike --blueprint api-nestjs-monorepo --container APIs
-modelhike generate --input model.modelhike --blueprint api-nestjs-monorepo --container APIs --output ./generated
-modelhike explain --input model.modelhike --format human
+
+An unresolved `CustomerProfile` produces diagnostic `W301`. Fix the model, or let `modelhike fix` attempt supported corrections first.
+
+### Preview and generate
+
+```sh
+modelhike dry-run --input model.modelhike \
+  --blueprint api-nestjs-monorepo --container APIs
+modelhike generate --input model.modelhike \
+  --blueprint api-nestjs-monorepo --container APIs --output ./generated
+```
+
+`dry-run` previews the output tree without writing files. Without `--output`, generated files go to `./modelhike-output`. When using `--blueprint`, pass a target with `--container` or `--system-view`.
+
+### Explain and inspect
+
+```sh
+modelhike explain --input model.modelhike
 modelhike what-depends-on Payment --input model.modelhike
+modelhike inspect Subscription --input billing.modelhike
+```
+
+`explain` summarizes containers, entities, APIs, and relationships. `what-depends-on` reports reverse dependencies and rename/remove impact. `inspect` shows the selected model element.
+
+### Fix and preflight
+
+```sh
 modelhike fix --input model.modelhike --codes W301
-modelhike preflight --input model.modelhike --blueprint api-nestjs-monorepo
+modelhike preflight --input model.modelhike \
+  --blueprint api-nestjs-monorepo
 ```
 
-Exit codes: 0 success · 1 warnings · 2 errors · 3 parse failure · 4 generation failure.
-Diagnosing an unresolved type (documented example): `W301 — Type 'CustomerProfile' referenced by property 'owner' in 'Subscription' not found.`
-With `--blueprint`, also pass a target (`--container` or `--system-view`). Default output: `./modelhike-output`.
+`fix` attempts supported auto-fixes and returns corrected model text with an audit trail. `preflight` checks validation state, module references, and blueprint assignment.
 
-## MCP (stdio)
-`modelhike/validate` · `generate` · `dry-run` · `inline-generate` · `explain` · `inspect` · `what-depends-on` · `list-types` · `fix` · `preflight` · `list-blueprints` · `dsl-schema-in-markdown` — structured JSON tools for Cursor, Windsurf, Claude Code.
+Exit codes: `0` success, `1` warnings, `2` errors, `3` parse failure, `4` generation failure. Install the CLI with [Homebrew](https://brew.sh/) and follow the [installation guide](https://docs.modelhike.com/quickstart/). Outputs above are transcribed from reference docs unless marked as recorded.
 
-```json
-{ "mcpServers": { "modelhike": { "command": "/path/to/.build/debug/modelhike-mcp", "transportType": "stdio" } } }
-```
+## One CLI for people and automation
+
+The non-interactive `modelhike` CLI returns human-readable output by default and structured JSON with `--format json`. Agents and CI can validate, preview, generate, and inspect models without a separate server.
+
+| Command | What it does |
+| --- | --- |
+| `modelhike validate --input model.modelhike --format json` | Returns structured diagnostics with stable codes and source locations. |
+| `modelhike preflight --input model.modelhike --format json` | Checks generation readiness, module references, and blueprint assignment. |
+| `modelhike dry-run --input model.modelhike --container APIs --format json` | Previews generated files and the output tree without writing. |
+| `modelhike generate --input model.modelhike --container APIs --format json` | Generates files and returns a JSON manifest. |
+| `modelhike what-depends-on Payment --input model.modelhike --format json` | Reports reverse dependencies and rename/remove impact. |
 
 ## Blueprints
-- `api-nestjs-monorepo` — NestJS + TypeScript monorepo: REST, CQRS (`@nestjs/cqrs`), MongoDB, Yup, soft delete + audit, pagination, PlantUML
-- `api-springboot-monorepo` — Spring Boot 3.x + Java: GraphQL, reactive WebFlux, MongoDB
-- Custom blueprints: `--blueprints <path>` or `MODELHIKE_BLUEPRINTS`. Blueprints differ in capability and surface.
 
-## Why compile a spec
-Spec-driven development is an important step forward. But a specification interpreted by an AI and a specification understood by a compiler are not the same thing. Interpreted specs leave implementation open; probabilistic generation varies; every change re-opens review.
+A blueprint is a folder of templates and scripts that compiles a model into a specific stack. Add your own with `--blueprints <path>`.
+
+| Public project blueprint | Stack | Generated surface |
+| --- | --- | --- |
+| `web-react-app` | React, Vite, TypeScript | Frontend types, mock data, model-driven services and views |
+| `api-nestjs-monorepo` | NestJS, TypeScript | REST APIs, CQRS, MongoDB, validation and tests |
+| `api-springboot-monorepo` | Spring Boot, Java | GraphQL APIs, reactive WebFlux, MongoDB and Gradle |
+
+These are the three public project blueprints. Live Lab uses additional internal WASM runtime targets that are not standalone project blueprints. A model preserves your definitions; it does not make frameworks identical.
+
+## The spec became the source of truth. But the AI still has to guess.
+
+Spec-driven development puts requirements and design decisions before implementation. But a specification interpreted by AI is not the same as one understood by a compiler. Interpretation leaves implementation decisions open; probabilistic generation can produce different implementations from the same requirements.
+
+```text
+Spec interpreted: Specification → AI interpretation → Source Code
+Spec compiled:    Typed Source Model → Compiler + blueprints → Source Code
+```
 
 ## Fix the source. Not the symptoms.
-Spec-driven AI: Update spec → AI interpretation → Generated changes → Review and correct.
-ModelHike: Update supported Source Model → Validate → Compile → Verify.
-AI still finds the right change. Once a decision is in a blueprint, nobody reinvents it.
+
+When requirements change, update the supported Source Model, validate it, compile it, and verify the result rather than relying on repeated interpretation:
+
+1. **Model before:** the existing `Subscription` entity.
+2. **The change:** add one optional `pausedAt` date.
+3. **Validate:** run structural and semantic checks.
+4. **Compile:** generate with `api-nestjs-monorepo` for the `Billing APIs` container.
+5. **Inspect impact:** inspect the generated entity and validation definitions; exact output depends on the blueprint.
+6. **Still yours:** behavior, tests, and review remain engineering work.
+
+The richer rule “a refund never exceeds the original charge” is a roadmap direction, not an executable feature today; such rules currently live in code and tests.
 
 ## Prompts propose. Compilers enforce their rules.
-AI drafts → validate → diagnose → fix → explain → approve → generate.
-Deterministic = repeatable output from fixed model, blueprint, toolchain, configuration. Not a correctness guarantee.
-Use intelligence where judgment is needed. Use determinism where the rules are known.
 
-## Roadmap (direction, not shipped)
-From modeling structure to modeling outcomes: a payment authorized, an order fulfilled, a refund within limits — without prescribing every algorithm. Also: packaged CLI, VS Code extension, plugin system.
+AI is useful for exploration and proposing solutions; a compiler applies rules that have already been defined. Agents can drive the loop: draft → validate → diagnose → fix → explain → approve → generate. Structured JSON diagnostics carry stable codes and source locations; developers approve important decisions.
 
-Links: [GitHub](https://github.com/modelhike/modelhike) · [Docs](https://github.com/modelhike/modelhike/tree/main/docs) · [FAQ](/faq.html)
+Deterministic means repeatable output from fixed model, blueprint, toolchain, and configuration inputs. It does not make an incorrect specification correct.
+
+## From modeling structure to modeling outcomes.
+
+Application types and relationships are a foundation; business software exists to produce outcomes such as authorizing a payment, fulfilling an order, cancelling a reservation, or respecting refund limits. ModelHike is evolving toward richer outcome and constraint modeling without prescribing every implementation algorithm.
+
+Roadmap: outcome/constraint modeling, a VS Code extension, and a plugin system.
+
+## Compile the WHAT. Automate the HOW.
+
+ModelHike — Own the WHAT. Automate the HOW.
+
+[Install the CLI](https://docs.modelhike.com/quickstart/) · [Open Live Lab](https://docs.modelhike.com/lab/) · [Read the FAQ](https://modelhike.com/faq.html) · [GitHub](https://github.com/modelhike/modelhike)
+
+[Documentation](https://docs.modelhike.com/) · [Labs](https://modelhike.com/labs.html) · [Homebrew tap](https://github.com/modelhike/homebrew-tap)

@@ -418,8 +418,8 @@
     const STATUS = {
       model: 'The model — 38 lines · Flight, Station, their relationship, their APIs.',
       compiling: 'Compiling through blueprint templates…',
-      avalanche: 'Recorded output · 37 files · 1,418 lines · api-springboot-monorepo',
-      collapse: 'Recorded output · 37 files · 1,418 lines.',
+      avalanche: 'Recorded output · 38 text files · 1,458 lines · api-springboot-monorepo',
+      collapse: 'Recorded output · 38 text files · 1,458 lines.',
     };
     const setStatus = (k) => { if (statusEl) statusEl.textContent = STATUS[k]; };
     const applyState = (s) => { aval.dataset.state = s; setStatus(s); };
@@ -480,9 +480,9 @@
       const tick = (now) => {
         const t = Math.min(1, (now - t0) / dur);
         const e = 1 - Math.pow(1 - t, 3);
-        filesEl.textContent = String(Math.round(37 * e));
-        linesEl.textContent = Math.round(1418 * e).toLocaleString('en-US');
-        javaEl.textContent = String(Math.round(20 * e));
+        filesEl.textContent = String(Math.round(38 * e));
+        linesEl.textContent = Math.round(1458 * e).toLocaleString('en-US');
+        javaEl.textContent = String(Math.round(21 * e));
         if (t < 1) requestAnimationFrame(tick);
       };
       requestAnimationFrame(tick);
