@@ -74,7 +74,7 @@ ModelHike fixes all three — by moving up from source code to the Source Model.
 - Declaration, not prose. (fixes: ambiguity) Stop describing your app in English and hoping AI reads it right. Define entities, APIs, relationships, and rules precisely in one typed DSL.
 - Compilation, not generation. (fixes: drift) Same model + blueprint → same output. Auditable. Reproducible. Shippable.
 - Review at the source. (fixes: the bottleneck) Review a few lines of model change, not hundreds of generated files.
-- AI in the loop. (keeps AI where it helps) AI in your editor drafts and refines the model through the JSON-native CLI. The compiler handles the rest: grounded, repeatable, reviewable.
+- AI in the loop. (keeps AI where it helps) AI in your editor drafts and refines the model. The non-interactive CLI returns structured JSON; the compiler handles the rest: grounded, repeatable, reviewable.
 
 A lifecycle timeline the model card rides end to end:
 - Day 1 · drafted with AI: planning.md and the chat prompt are struck through, tagged "discarded" — Not a planning doc. Not a discarded prompt.
@@ -113,7 +113,7 @@ brew install modelhike/tap/modelhike
 eval "$(brew shellenv)"
 modelhike --help
 
-Blood 0.0.25 is required to build the CLI during Homebrew installation; the installed binary does not need Blood at runtime. Supported platforms: macOS 15+ Apple Silicon, Linux x86-64/arm64 through Homebrew on Linux, and Windows through WSL.
+Homebrew uses Blood 0.0.25 to build the CLI; once installed, ModelHike runs without it. Supported on macOS 15+ (Apple Silicon) and Linux x86-64/arm64; on Windows, use WSL. See the Quickstart for setup.
 
 ## Language page (language.html)
 

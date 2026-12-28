@@ -102,7 +102,7 @@
       <nav class="nav__links" id="nav-links" aria-label="Primary">
         <a href="#vs-spec">vs Spec-Driven</a>
         <a href="https://github.com/modelhike/modelhike" rel="noopener">GitHub</a>
-        <a href="https://docs.modelhike.com/quickstart/" class="btn btn--nav">Get Started</a>
+        <a href="https://docs.modelhike.com/quickstart/">Get Started</a>
       </nav>
     </div>
   </header>
@@ -186,31 +186,31 @@
                 <span class="qstamp">No single place to read it.</span>
               </div>
               <div class="hviz__cards" id="hviz-cards">
-                <div class="tcard" style="--x:0%;--y:240px;--r:-1.5deg">
+                <div class="tcard" style="--x:0%;--y:280px;--r:-1.5deg">
                   <p class="tcard__name">subscription.controller.ts</p>
                   <p class="tline"><span class="c-cmt">import { Controller, Post } from '@nestjs/common';</span></p>
                   <p class="tline tline--rule"><mark>@UseGuards(ActiveSubscriptionGuard)</mark></p>
                   <p class="tline"><span class="c-cmt">@Post(':id/cancel')</span></p>
                 </div>
-                <div class="tcard" style="--x:36%;--y:240px;--r:1deg">
+                <div class="tcard" style="--x:36%;--y:280px;--r:1deg">
                   <p class="tcard__name">subscription.service.ts</p>
                   <p class="tline"><span class="c-cmt">async cancel(id: string) {</span></p>
                   <p class="tline tline--rule"><mark>if (sub.status !== 'ACTIVE') throw new ConflictException()</mark></p>
                   <p class="tline"><span class="c-cmt">await this.repo.save(sub)</span></p>
                 </div>
-                <div class="tcard" style="--x:70%;--y:240px;--r:-1deg">
+                <div class="tcard" style="--x:70%;--y:280px;--r:-1deg">
                   <p class="tcard__name">subscription.schema.ts</p>
                   <p class="tline"><span class="c-cmt">export const Subscription = z.object({</span></p>
                   <p class="tline tline--rule"><mark>cancelledAt?: Date</mark></p>
                   <p class="tline"><span class="c-cmt">})</span></p>
                 </div>
-                <div class="tcard" style="--x:16%;--y:396px;--r:1.5deg">
+                <div class="tcard" style="--x:16%;--y:436px;--r:1.5deg">
                   <p class="tcard__name">cancel.e2e-spec.ts</p>
                   <p class="tline"><span class="c-cmt">describe('cancel subscription', () => {</span></p>
                   <p class="tline tline--rule"><mark>it('keeps access until period end', …)</mark></p>
                   <p class="tline"><span class="c-cmt">expect(res.status).toBe(200)</span></p>
                 </div>
-                <div class="tcard" style="--x:54%;--y:396px;--r:-1.5deg">
+                <div class="tcard" style="--x:54%;--y:436px;--r:-1.5deg">
                   <p class="tcard__name">billing.config.ts</p>
                   <p class="tline"><span class="c-cmt">export default {</span></p>
                   <p class="tline tline--rule"><mark>allowMidCycleCancel: false</mark></p>
@@ -399,22 +399,22 @@
         <div class="mnfixes">
           <p class="mnfixes__lead" data-reveal>ModelHike fixes all three — by moving up from source code to the Source Model.</p>
           <ul class="mnfixes__grid">
-            <li class="card-glow mnfix" data-reveal>
+            <li class="mnfix" data-reveal>
               <span class="mnfix__tag">fixes: ambiguity</span>
               <b>Declaration, not prose.</b>
               <p>Stop describing your app in English and hoping AI reads it right. Define entities, APIs, relationships, and rules precisely in one typed DSL.</p>
             </li>
-            <li class="card-glow mnfix" data-reveal>
+            <li class="mnfix" data-reveal>
               <span class="mnfix__tag">fixes: drift</span>
               <b>Compilation, not generation.</b>
               <p>Same model + blueprint → same output. Auditable. Reproducible. Shippable.</p>
             </li>
-            <li class="card-glow mnfix" data-reveal>
+            <li class="mnfix" data-reveal>
               <span class="mnfix__tag">fixes: the bottleneck</span>
               <b>Review at the source.</b>
               <p>Review a few lines of model change, not hundreds of generated files.</p>
             </li>
-            <li class="card-glow mnfix" data-reveal>
+            <li class="mnfix" data-reveal>
               <span class="mnfix__tag">keeps AI where it helps</span>
               <b>AI in the loop.</b>
               <p>AI in your editor drafts and refines the model. The non-interactive CLI returns structured JSON; the compiler handles the rest: grounded, repeatable, reviewable.</p>
@@ -702,9 +702,9 @@ APIs <span class="mh-tag" id="bp-tag">#blueprint(api-springboot-monorepo)</span>
             <code class="cmdbar__text" id="cmdbar-text">brew install modelhike/tap/modelhike</code>
             <button class="copy" type="button" data-copy="brew install modelhike/tap/modelhike">Copy</button>
           </div>
-          <a class="cta-button cta-button--primary" href="https://docs.modelhike.com/quickstart/">Install with Homebrew <span class="cta-button__arrow" aria-hidden="true">→</span></a>
+          <a class="cta-button cta-button--primary cta-button--compact" href="https://docs.modelhike.com/quickstart/">Install with Homebrew <span class="cta-button__arrow" aria-hidden="true">→</span></a>
         </div>
-        <p class="install-note" data-reveal>Requires Homebrew and Blood 0.0.25 to build the CLI during installation; the installed binary does not need Blood at runtime. Supported on macOS 15+ Apple Silicon and Linux x86-64/arm64; use WSL on Windows. <a href="https://docs.modelhike.com/quickstart/">Installation guide</a></p>
+        <p class="install-note" data-reveal>Homebrew uses Blood 0.0.25 to build the CLI; once installed, ModelHike runs without it. Supported on macOS 15+ (Apple Silicon) and Linux x86-64/arm64; on Windows, use WSL. <a href="https://docs.modelhike.com/quickstart/">See setup</a></p>
         <p class="startlinks" data-reveal><a href="language.html">Explore the DSL</a><i aria-hidden="true">·</i><a href="faq.html">Read the FAQ</a><i aria-hidden="true">·</i><a href="https://github.com/modelhike/modelhike" rel="noopener">GitHub</a></p>
         <ul class="finale__beats" data-reveal>
           <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M4 12.5l5 5L20 7"/></svg>Open source.</li>
@@ -727,8 +727,8 @@ APIs <span class="mh-tag" id="bp-tag">#blueprint(api-springboot-monorepo)</span>
         <p class="footer__sub">The Source Model Compiler.</p>
       </div>
       <div>
-        <h4>Product</h4>
-        <nav aria-label="Product">
+        <h4>Explore</h4>
+        <nav aria-label="Explore">
           <a href="#model-native">Model-Native</a>
           <a href="labs.html">Labs</a>
           <a href="language.html">Language</a>

@@ -62,10 +62,10 @@ Stop treating the spec as instructions for AI. Start treating it as source.
 
 ModelHike moves up from source code to the Source Model:
 
-- **Declaration, not prose:** define entities, APIs, relationships, and rules precisely in a typed DSL.
-- **Compilation, not guesswork:** the same model, blueprint, and toolchain produce repeatable output. Determinism does not make an incorrect specification correct.
-- **Review at the source:** review the modeled decision, then inspect and test the generated implementation.
-- **AI in the loop:** AI in your editor drafts and refines the model. The non-interactive CLI returns structured JSON; the compiler handles the rest.
+- **Declaration, not prose:** Stop describing your app in English and hoping AI reads it right. Define entities, APIs, relationships, and rules precisely in one typed DSL.
+- **Compilation, not generation:** Same model + blueprint → same output. Auditable. Reproducible. Shippable.
+- **Review at the source:** Review a few lines of model change, not hundreds of generated files.
+- **AI in the loop:** AI in your editor drafts and refines the model. The non-interactive CLI returns structured JSON; the compiler handles the rest: grounded, repeatable, reviewable.
 
 The model can carry a decision forward: drafted with AI, generated, changed as a business rule evolves, then re-targeted as technology changes. It is not a planning document, discarded prompt, or stale architecture diagram.
 
@@ -104,7 +104,7 @@ Install the CLI. Validate your first model.
 brew install modelhike/tap/modelhike
 ```
 
-Blood 0.0.25 is required to build the CLI during Homebrew installation; the installed binary does not need Blood at runtime. Supported platforms are macOS 15+ on Apple Silicon and Linux x86-64/arm64 through Homebrew on Linux. Use WSL on Windows.
+Homebrew uses Blood 0.0.25 to build the CLI; once installed, ModelHike runs without it. Supported on macOS 15+ (Apple Silicon) and Linux x86-64/arm64; on Windows, use WSL. [See setup](https://docs.modelhike.com/quickstart/).
 
 [Install with Homebrew](https://docs.modelhike.com/quickstart/) · [Explore the DSL](https://modelhike.com/language.html) · [Read the FAQ](https://modelhike.com/faq.html) · [GitHub](https://github.com/modelhike/modelhike)
 
