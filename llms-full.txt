@@ -13,16 +13,16 @@ Your spec is still a prompt. Every run, AI interprets it again — a different g
 ### 2 · The problem
 Your app's behavior is hidden in your code.
 
-One rule. Five files. No single place to read it. When can a subscription be cancelled? Ask five files. The decision is buried. And AI makes it worse. Code got cheaper. Your attention didn't.
+One rule. Five files. No single place to read it. When can a subscription be cancelled? Ask five files. The decision is buried. And AI makes it worse. Code got cheaper. Your attention didn’t.
 
 The trace animation visits five files — controller guard, service status check, schema optional field, a test carrying the real rule, a billing feature flag — each collecting a fragment of the answer. End stamp: No single place to read it.
 
 ### 3 · The answer
-Source Code has a missing counterpart. Meet the Source Model.
+Source code has a missing counterpart. Meet the Source Model.
 
 WHY · Intent — the purpose.
 WHAT · Source Model — the domain, relationships, and behavior.
-HOW · Source Code — the implementation.
+HOW · source code — the implementation.
 
 The five file chips from the problem fly in and absorb into the WHAT layer. Beside it, subscription.modelhike shows the Subscription entity plus a Cancellation Rules block:
 
@@ -59,13 +59,13 @@ Three flaws:
 Section payoff: "Prose in. LLM guess out. Different every time. Three flaws, compounding." then bridge → "So what fixes all three?"
 
 ### 5 · The contrast
-Spec-driven vs Model-Native. Same goal. A better way for the AI-era.
+Spec-driven vs Model-Native. Same goal: make application decisions explicit and repeatable.
 
 Two lanes, always visible:
-- Spec-driven (Spec → AI interprets → Code, hash changes every run): Interpreted. Regenerated. Re-reviewed.
+- AI interpretation (Requirements → AI interprets → Code, hash changes every run): Interpreted. Regenerated. Re-reviewed.
 - Model-Native (Source Model → Compiler + Blueprints → Code, constant hash): Validated. Compiled. Reviewed once.
 
-Stop treating the spec as instructions for AI. Start treating it as source.
+Stop treating the spec as instructions for AI.
 
 ### 6 · The idea
 Welcome to Model-Native Development.
@@ -84,11 +84,11 @@ A lifecycle timeline the model card rides end to end:
 
 "A model that outlives your code." sits inside the pinned stage, visible while the timeline plays.
 Model what's meaningful. Code what's necessary. Automate what's repeatable.
-No code cage. Output is real source code you can read, test, and change.
+No code cage. Output is conventional source code you can read, test, and change.
 
 ### 7 · Meet ModelHike — how it works
-Meet ModelHike. Own the WHAT. Automate the HOW.
-ModelHike is the markdown-like language for application modelling. You write the Source Model. Blueprints compile it into real, readable code.
+Meet ModelHike.
+ModelHike is the markdown-like language for application modelling. You write the Source Model. Blueprints compile it into conventional, readable code.
 
 38 lines in. 1,458 lines out.
 
@@ -104,16 +104,19 @@ A routing visual compares the two API targets: NestJS/TypeScript (REST · CQRS �
 NestJS and Spring Boot are the API frameworks. React is available as a frontend target.
 Own your business logic. Not just your codebase.
 
+### Live Lab
+Meet the model in motion. Live Lab puts the ModelHike engine in your browser through WebAssembly—no install required. Open HelpDesk, check verification evidence, simulate a lifecycle, and preview generated files. The lab lives at https://docs.modelhike.com/lab/.
+
 ### 9 · Your move
-Your spec was a prompt. Make it a Source Model.
-Install the CLI. Validate your first model.
+Start with a Source Model.
+Install, then validate your first model.
 Open source. Real code. No code cage.
 
 brew install modelhike/tap/modelhike
 eval "$(brew shellenv)"
 modelhike --help
 
-Homebrew uses Blood 0.0.25 to build the CLI; once installed, ModelHike runs without it. Supported on macOS 15+ (Apple Silicon) and Linux x86-64/arm64; on Windows, use WSL. See the Quickstart for setup.
+Homebrew uses Blood 0.0.25 to build the CLI; once installed, ModelHike runs without it. Available for macOS 15+ (Apple Silicon) and Linux x86-64/arm64; on Windows, use WSL.
 
 ## Language page (language.html)
 
@@ -138,7 +141,7 @@ Subscription
 ~  cancel(): void
 ~  renew(months): Subscription
 
-Workflow: 01 Define · 02 Validate · 03 Inspect · 04 Compile · 05 Extend
+Workflow: 01 Define · 02 Validate · 03 Explore · 04 Compile · 05 Extend
 Pipeline: Discover → Load → Hydrate → Validate → Render → Persist
 
 CLI (non-interactive; human default; --format json; stdin via --input -):
@@ -156,7 +159,7 @@ These are the three public project blueprints. Live Lab uses additional internal
 
 Why compile a spec: spec-driven development is an important step forward, but a specification interpreted by an AI and a specification understood by a compiler are not the same thing.
 
-Fix the source. Not the symptoms: Update spec → AI interpretation → Generated changes → Review and correct versus Update supported Source Model → Validate → Compile → Verify. AI still finds the right change. Once a decision is in a blueprint, nobody reinvents it.
+Fix the source. Not the symptoms: Update the model → Validate → Compile → Verify. AI still finds the right change. Once a decision is in a blueprint, nobody reinvents it.
 
 Prompts propose. Compilers enforce their rules: AI drafts the model → validate → diagnose → fix → explain → approve → generate. Use intelligence where judgment is needed. Use determinism where the rules are known.
 
@@ -164,41 +167,33 @@ Roadmap (labeled direction, not shipped features): richer outcome and constraint
 
 ## FAQ (faq.html) — 22 questions
 
-1. Isn't this just spec-driven development? — Same intent, different implementation: typed, versioned Source Model plus validation, inspection, dependency analysis, and blueprint generation; the model stays useful after first generation.
-2. Why not use AI to generate the implementation directly? — For behavior outside model coverage, you should. Settled decisions (API structure, DTOs, persistence, CRUD) don't benefit from probabilistic re-derivation each run.
-3. Isn't source code already the source of truth? — Yes for what the implementation does; but single decisions require tracing several files. A Source Model makes supported definitions explicit and reviewable alongside the code.
-4. vs UML/MDA? — Builds on model-driven ideas: Markdown-inspired text DSL, repo-native, JSON-native CLI, blueprints; deliberate scope (model what becomes clearer; leave implementation complexity in code).
+1. Isn't this just spec-driven development? — Same goal, a stricter contract: typed, versioned Source Model plus validation, model exploration, dependency analysis, and blueprint generation; the model stays useful after first generation.
+2. Why not use AI to generate the code directly? — For behavior outside model coverage, you should. Settled decisions (API structure, DTOs, persistence, CRUD) don't benefit from probabilistic re-derivation each run.
+3. Isn't source code already the source of truth? — Yes for what the code does; but single decisions require tracing several files. A Source Model makes modeled definitions explicit and reviewable alongside the code.
+4. vs UML/MDA? — Builds on model-driven ideas: Markdown-inspired text DSL, repo-native, JSON-native CLI, blueprints; deliberate scope (model what becomes clearer; leave complexity in code).
 5. vs a business rules engine? — Rules engines evaluate rules at runtime; ModelHike models application structure and compiles it into source code.
 6. Does it replace programming? — No; design choice, not a gap.
 7. Custom algorithms? — Yes, in conventional code; DSL method/logic support depends on the target blueprint.
-8. How much can it model? — Containers, modules, entities, properties, references, methods, API declarations; unsupported stays in code.
+8. How much can it model? — Containers, modules, entities, properties, references, methods, API declarations; anything outside coverage stays in code.
 9. Guarantee correctness? — No. Validation catches structural/semantic errors; tests and review remain essential.
-10. Eliminate code review? — No. Review the modeled decision, inspect the implementation, test behavior.
+10. Eliminate code review? — No. Review the modeled decision, check the generated code, test behavior.
 11. Model is wrong? — A valid model can still describe the wrong application; generation won't correct that.
-12. Modify generated code? — Yes — no code cage — but edits aren't guaranteed to survive regeneration; preserve recurring changes in the model or blueprint.
+12. Modify generated code? — Yes — no code cage — but edits aren't guaranteed to survive regeneration; preserve recurring changes in the model or blueprint where available.
 13. Switch frameworks? — Models are separate from blueprints; capabilities differ, and migration work remains.
-14. Public project blueprints? — React frontend, NestJS API, and Spring Boot API. NestJS and Spring Boot are the supported API frameworks; Live Lab has additional internal WASM runtime targets.
-15. AI agents? — Use the JSON-native CLI to validate, inspect diagnostics, preview, and generate; a developer approves important decisions.
+14. Public project blueprints? — React frontend, NestJS API, and Spring Boot API. NestJS and Spring Boot are the API targets; Live Lab has additional internal WASM runtime targets.
+15. AI agents? — Use the JSON-native CLI to validate, review diagnostics, preview, and generate; a developer approves important decisions.
 16. Open source? — Yes, MIT.
 17. Model-Native Development? — The model as a first-class artifact across the lifecycle.
 18. When not worthwhile? — Throwaway prototypes, single-endpoint utilities, fast-moving unknown domains, purely algorithmic apps.
 19. Business value? — Knowledge in versioned artifacts; business-level reviews; automated repeatable structure; options kept open.
 20. What's next? — Outcome/constraint modeling (a payment authorized, a refund within limits). Direction, not shipped.
 21. Install? — Install Blood 0.0.25, then `brew install modelhike/tap/modelhike`; Blood is needed during Homebrew's build, not at runtime. macOS 15+ Apple Silicon, Linux x86-64/arm64 through Homebrew on Linux, or Windows through WSL.
-22. Try without installing? — Yes. Live Lab runs the real WASM engine in the browser. Edit HelpDesk, inspect diagnostics and verification evidence, simulate behavior, and preview generated files.
-
-## Labs page (labs.html)
-
-Live Lab is the embedded browser experience at `https://docs.modelhike.com/lab/`. It runs the real ModelHike engine as WebAssembly in the browser, with HelpDesk editing, diagnostics, bounded verification, simulation traces, business specification, and generated-file previews. No CLI installation is required to try it.
-
-The dedicated [Labs explainer](https://modelhike.com/labs.html) links directly to Live Lab and to the [Homebrew Quickstart](https://docs.modelhike.com/quickstart/).
-Markdown mirror: https://modelhike.com/labs.md
+22. Try without installing? — Yes. The documentation site's WebAssembly lab lets you edit HelpDesk, review diagnostics and verification evidence, simulate behavior, and preview generated files in your browser.
 
 ## Product links
 
 - Docs: https://docs.modelhike.com/
-- Quickstart: https://docs.modelhike.com/quickstart/
+- Install with Homebrew: https://modelhike.com/#start
 - Live Lab: https://docs.modelhike.com/lab/
-- Labs: https://modelhike.com/labs.html
 - GitHub repository: https://github.com/modelhike/modelhike
 - Homebrew tap: https://github.com/modelhike/homebrew-tap

@@ -31,8 +31,6 @@ Then open http://localhost:4000.
 | `index.html`     | Homepage: product narrative, Homebrew install, Live Lab discovery, and API blueprint comparison. |
 | `language.html`  | Language + compiler reference: annotated DSL, workflow, pipeline, JSON CLI examples, three public project blueprints, agent loop, roadmap. |
 | `faq.html`       | 22-question FAQ covering installation, supported platforms, blueprints, and Live Lab. |
-| `labs.html`      | Live Lab explainer for the embedded browser/WASM experience.             |
-| `labs.md`        | Markdown mirror for the Labs explainer.                                  |
 | `index.md` etc.  | Per-page markdown mirrors for humans + AI (same basename convention).   |
 
 ## Assets
@@ -57,7 +55,7 @@ Every quantitative claim on the site is measured or labeled. The avalanche count
 
 ## Install
 
-The recommended install path is `brew install modelhike/tap/modelhike`. Homebrew requires Blood 0.0.25 to build the CLI during installation; the installed binary does not need Blood at runtime. See the [Quickstart](https://docs.modelhike.com/quickstart/) for platform support and setup details.
+The recommended install path is `brew install modelhike/tap/modelhike`. Homebrew requires Blood 0.0.25 to build the CLI during installation; the installed binary does not need Blood at runtime. See [Install](https://modelhike.com/#start) with Homebrew for the command and platform details.
 
 ## Deploying
 

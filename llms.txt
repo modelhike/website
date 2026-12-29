@@ -1,31 +1,31 @@
 # ModelHike
 
-> ModelHike is a typed application modeling language and deterministic compiler. Source Models define application structures and supported behavior; blueprints compile them into conventional source code.
+> ModelHike is a typed application modeling language and deterministic compiler. Source Models define application structures and declared behavior; blueprints compile them into conventional source code.
 
 ## Product
 
 - The `modelhike` CLI validates models, reports diagnostics, previews generated files, analyzes dependencies, and generates project files.
 - The CLI is non-interactive. Use `--format json` for structured output in scripts and AI-assisted workflows.
-- [Live Lab](https://docs.modelhike.com/lab/) runs the real ModelHike engine as WebAssembly in the browser. It supports editing, diagnostics, verification evidence, simulation, and generated-file previews.
+- [Live Lab](https://docs.modelhike.com/lab/) runs ModelHike in the browser through WebAssembly. Edit HelpDesk, review diagnostics and verification evidence, simulate behavior, and preview generated files.
 
 ## Terminology
 
-- **Source Model**: the typed, version-controlled `.modelhike` file that defines application structure and supported behavior.
-- **Source Code**: conventional implementation files generated from the Source Model by a selected blueprint.
+- **Source Model**: the typed, version-controlled `.modelhike` file that defines application structure and declared behavior.
+- **source code**: conventional application files generated from the Source Model by a selected blueprint.
 - **Intent (the WHY)**: the product outcome an application should serve; the Source Model describes the structures and behavior needed to realize it.
 - **Blueprint**: templates and scripts that map a Source Model to a project stack. The public project targets are listed below.
-- **Model-Native Development**: a workflow that treats the Source Model as an inspectable, reviewable artifact alongside generated code.
+- **Model-Native Development**: a workflow that treats the Source Model as an analyzable, reviewable artifact alongside generated code.
 - **Live Lab**: the documentation site's browser-based WASM experience. It is distinct from the CLI-served playground used in manual local workflows.
 
 ## Verified capabilities
 
 - A typed `.modelhike` DSL for containers, modules, entities, properties, references, methods, flows, rules, and generation configuration.
-- A non-interactive CLI for validation, readiness checks, previews, generation, explanations, dependency inspection, fixes, and blueprint metadata.
+- A non-interactive CLI for validation, readiness checks, previews, generation, explanations, dependency analysis, fixes, and blueprint metadata.
 - Structured diagnostics and JSON output with `--format json`; `--input -` supports stdin-based automation.
-- Bounded verification of supported model behavior, with evidence and counterexamples where applicable.
+- Bounded verification of modeled behavior, with evidence and counterexamples where applicable.
 - Deterministic generation: the same model, blueprint, and toolchain produce the same output; this does not by itself guarantee application correctness.
 - Three public project-generation targets: a React/Vite frontend, a NestJS API, and a Spring Boot API.
-- Live Lab runs the real engine in the browser for model editing, diagnostics, verification, simulation, specification, and generated-file previews.
+- Live Lab is a browser workspace for editing HelpDesk, checking diagnostics and verification evidence, simulating behavior, and previewing generated files.
 
 ## Install
 
@@ -37,7 +37,7 @@ eval "$(brew shellenv)"
 modelhike --help
 ```
 
-Blood is needed to build the CLI during Homebrew installation, not at runtime. See the [Quickstart](https://docs.modelhike.com/quickstart/) for the official Blood installer steps and platform support.
+Blood is needed to build the CLI during Homebrew installation, not at runtime. See [Install](https://modelhike.com/#start) with Homebrew for the command and platform details.
 
 ## Supported platforms
 
@@ -54,11 +54,9 @@ Three public project blueprints ship today: `web-react-app` (React/Vite/TypeScri
 ## Links
 
 - [Documentation](https://docs.modelhike.com/)
-- [Quickstart](https://docs.modelhike.com/quickstart/)
+- [Install](https://modelhike.com/#start) with Homebrew
 - [Live Lab](https://docs.modelhike.com/lab/)
-- [Labs explainer](https://modelhike.com/labs.html)
 - [Language page](https://modelhike.com/language.html)
 - [FAQ](https://modelhike.com/faq.html)
-- [Labs page Markdown](https://modelhike.com/labs.md)
 - [GitHub repository](https://github.com/modelhike/modelhike)
 - [Homebrew tap](https://github.com/modelhike/homebrew-tap)

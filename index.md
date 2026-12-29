@@ -2,13 +2,13 @@
 
 **AI is stealing your time.** Every run, AI interprets the spec again—a different guess each time. Source should not be prompt-guessed. Make it compiled.
 
-[Try Live Lab](https://docs.modelhike.com/lab/) · [Install with Homebrew](https://docs.modelhike.com/quickstart/)
+[Try Live Lab](https://docs.modelhike.com/lab/) · [Install](index.html#start) with Homebrew
 
 ## Your app's behavior is hidden in your code.
 
-One rule. Five files. No single place to read it. A subscription cancellation decision can be scattered across a route guard, service logic, schema, end-to-end test, and billing configuration. Code got cheaper; your attention did not.
+One rule. Five files. No single place to read it. A subscription cancellation decision can be scattered across a route guard, service logic, schema, end-to-end test, and billing configuration. And AI makes it worse. Code got cheaper. Your attention didn’t.
 
-## Source Code has a missing counterpart.
+## Source code has a missing counterpart.
 
 ### Meet the Source Model.
 
@@ -37,7 +37,7 @@ rule notActive
 ```
 
 One rule. One place. Readable and compilable.
-The page separates **Intent** (WHY), the **Source Model** (WHAT), and **Source Code** (HOW).
+The page separates **Intent** (WHY), the **Source Model** (WHAT), and **source code** (HOW).
 
 ## Spec-driven dev has the right intent. And the wrong implementation.
 
@@ -51,12 +51,12 @@ Spec-driven development puts requirements before implementation, but a specifica
 
 Same goal. A better way for the AI era.
 
-| Spec interpreted | Source Model compiled |
+| AI interpretation | Source Model compiled |
 | --- | --- |
-| Spec → AI interpretation → Source Code | Typed Source Model → Compiler + blueprints → Source Code |
+| Requirements → AI interpretation → source code | Typed Source Model → Compiler + blueprints → source code |
 | Interpreted, regenerated, re-reviewed | Validated, compiled, reviewed at the source |
 
-Stop treating the spec as instructions for AI. Start treating it as source.
+Stop treating the spec as instructions for AI.
 
 ## Welcome to Model-Native Development.
 
@@ -69,11 +69,11 @@ ModelHike moves up from source code to the Source Model:
 
 The model can carry a decision forward: drafted with AI, generated, changed as a business rule evolves, then re-targeted as technology changes. It is not a planning document, discarded prompt, or stale architecture diagram.
 
-Model what is meaningful. Code what is necessary. Automate what is repeatable. Generated output is real source code you can read, test, and change; direct edits may not survive regeneration.
+Model what is meaningful. Code what is necessary. Automate what is repeatable. Generated output is conventional source code you can read, test, and change; direct edits may not survive regeneration.
 
-## Own the WHAT. Automate the HOW.
+## Meet ModelHike.
 
-ModelHike is a Markdown-like language for application modelling. You write the Source Model; blueprints compile it into real, readable code.
+ModelHike is a Markdown-like language for application modelling. You write the Source Model; blueprints compile it into conventional, readable code.
 
 The homepage's recorded Flight/Station example uses a 38-line model and `api-springboot-monorepo`. Fresh CLI output contains **38 UTF-8 text/source files, 1,458 newline-terminated lines, and 21 Java files**. Counts exclude the binary Gradle wrapper and build outputs.
 
@@ -92,26 +92,26 @@ Own your business logic, not just your codebase.
 
 ## Meet the model in motion.
 
-[Live Lab](https://docs.modelhike.com/lab/) runs the real ModelHike engine as WebAssembly in your browser. Edit HelpDesk, run verification, inspect evidence, simulate a lifecycle, and preview generated files—without installing the CLI.
+Live Lab puts the ModelHike engine in your browser through WebAssembly—no install required. Open HelpDesk, check verification evidence, simulate a lifecycle, and preview generated files.
 
-[Explore Labs](https://modelhike.com/labs.html)
+[Try Live Lab](https://docs.modelhike.com/lab/)
 
-## Your spec was a prompt. Make it a Source Model.
+## Start with a Source Model.
 
-Install the CLI. Validate your first model.
+Install, then validate your first model.
 
 ```sh
 brew install modelhike/tap/modelhike
 ```
 
-Homebrew uses Blood 0.0.25 to build the CLI; once installed, ModelHike runs without it. Supported on macOS 15+ (Apple Silicon) and Linux x86-64/arm64; on Windows, use WSL. [See setup](https://docs.modelhike.com/quickstart/).
+Homebrew uses Blood 0.0.25 to build the CLI; once installed, ModelHike runs without it. Available for macOS 15+ (Apple Silicon) and Linux x86-64/arm64; on Windows, use WSL.
 
-[Install with Homebrew](https://docs.modelhike.com/quickstart/) · [Explore the DSL](https://modelhike.com/language.html) · [Read the FAQ](https://modelhike.com/faq.html) · [GitHub](https://github.com/modelhike/modelhike)
+[Explore the DSL](https://modelhike.com/language.html) · [Read the FAQ](https://modelhike.com/faq.html) · [GitHub](https://github.com/modelhike/modelhike)
 
 Open source. Real code. No code cage.
 
 ## Links
 
 - [Documentation](https://docs.modelhike.com/)
-- [Quickstart](https://docs.modelhike.com/quickstart/)
+- [Install](index.html#start) with Homebrew
 - [Homebrew tap](https://github.com/modelhike/homebrew-tap)

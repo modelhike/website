@@ -1,10 +1,10 @@
 # A language for WHAT. Blueprints for HOW.
 
-ModelHike is a typed application modeling language and compiler. Lightweight, Markdown-inspired syntax defines application structures and supported behavior. The compiler validates models and turns supported declarations into conventional source code through framework-specific blueprints.
+ModelHike is a typed application modeling language and compiler. Lightweight, Markdown-inspired syntax defines application structures and declared behavior. The compiler validates models and turns model declarations into conventional source code through framework-specific blueprints.
 
 Readable enough to discuss. Precise enough to compile.
 
-## The syntax at a glance
+## The syntax at a glance.
 
 ```modelhike
 ===
@@ -33,15 +33,15 @@ The syntax excerpt omits the `Plan` and `Customer` definitions; a runnable model
 - `===` declares containers and modules; `+` declares a module in a container.
 - `#blueprint(…)` assigns the generation target.
 
-## Define. Validate. Inspect. Compile. Extend.
+## Define. Validate. Explore. Compile. Extend.
 
-1. **Define** application concepts and supported behaviors in the modeling language.
-2. **Validate** supported structural and semantic rules with compiler diagnostics.
-3. **Inspect** entities, operations, dependencies, and generated artifacts.
-4. **Compile** supported definitions into source code using implementation blueprints.
+1. **Define** application concepts and behaviors in the modeling language.
+2. **Validate** structural and semantic rules with compiler diagnostics.
+3. **Explore** entities, operations, dependencies, and generated artifacts.
+4. **Compile** model definitions into source code through blueprints.
 5. **Extend** with conventional code for algorithms and behavior better expressed imperatively.
 
-## The pipeline
+## The pipeline.
 
 The model load path is shared by every command:
 
@@ -52,7 +52,7 @@ The model load path is shared by every command:
 5. **Render** the blueprint's templates and scripts.
 6. **Persist** generated files to the output directory.
 
-## CLI examples
+## CLI examples.
 
 The Smart CLI is non-interactive: human-readable by default, structured output with `--format json`, stdin via `--input -`, and no prompts.
 
@@ -63,7 +63,7 @@ printf '===\nAPIs\n====\n+ Billing\n\n=== Billing ===\n\nSubscription\n=========
   | modelhike validate --input -
 ```
 
-An unresolved `CustomerProfile` produces diagnostic `W301`. Fix the model, or let `modelhike fix` attempt supported corrections first.
+An unresolved `CustomerProfile` produces diagnostic `W301`. Fix the model, or let `modelhike fix` attempt available corrections first.
 
 ### Preview and generate
 
@@ -76,7 +76,7 @@ modelhike generate --input model.modelhike \
 
 `dry-run` previews the output tree without writing files. Without `--output`, generated files go to `./modelhike-output`. When using `--blueprint`, pass a target with `--container` or `--system-view`.
 
-### Explain and inspect
+### Explain and query
 
 ```sh
 modelhike explain --input model.modelhike
@@ -84,7 +84,7 @@ modelhike what-depends-on Payment --input model.modelhike
 modelhike inspect Subscription --input billing.modelhike
 ```
 
-`explain` summarizes containers, entities, APIs, and relationships. `what-depends-on` reports reverse dependencies and rename/remove impact. `inspect` shows the selected model element.
+`explain` summarizes containers, entities, APIs, and relationships. `what-depends-on` reports reverse dependencies and rename/remove impact. The `inspect` command shows the selected model element.
 
 ### Fix and preflight
 
@@ -94,13 +94,13 @@ modelhike preflight --input model.modelhike \
   --blueprint api-nestjs-monorepo
 ```
 
-`fix` attempts supported auto-fixes and returns corrected model text with an audit trail. `preflight` checks validation state, module references, and blueprint assignment.
+`fix` attempts available auto-fixes and returns corrected model text with an audit trail. `preflight` checks validation state, module references, and blueprint assignment.
 
-Exit codes: `0` success, `1` warnings, `2` errors, `3` parse failure, `4` generation failure. Install the CLI with [Homebrew](https://brew.sh/) and follow the [installation guide](https://docs.modelhike.com/quickstart/). Outputs above are transcribed from reference docs unless marked as recorded.
+Exit codes: `0` success, `1` warnings, `2` errors, `3` parse failure, `4` generation failure. Use [Homebrew](https://brew.sh/) to install ModelHike; see [Install](index.html#start) with Homebrew for the command and platform details. Outputs above are transcribed from reference docs unless marked as recorded.
 
-## One CLI for people and automation
+## One CLI for people and automation.
 
-The non-interactive `modelhike` CLI returns human-readable output by default and structured JSON with `--format json`. Agents and CI can validate, preview, generate, and inspect models without a separate server.
+The non-interactive `modelhike` CLI returns human-readable output by default and structured JSON with `--format json`. Agents and CI can validate, preview, generate, and analyze models without a separate server.
 
 | Command | What it does |
 | --- | --- |
@@ -110,7 +110,7 @@ The non-interactive `modelhike` CLI returns human-readable output by default and
 | `modelhike generate --input model.modelhike --container APIs --format json` | Generates files and returns a JSON manifest. |
 | `modelhike what-depends-on Payment --input model.modelhike --format json` | Reports reverse dependencies and rename/remove impact. |
 
-## Blueprints
+## Blueprints.
 
 A blueprint is a folder of templates and scripts that compiles a model into a specific stack. Add your own with `--blueprints <path>`.
 
@@ -127,19 +127,19 @@ These are the three public project blueprints. Live Lab uses additional internal
 Spec-driven development puts requirements and design decisions before implementation. But a specification interpreted by AI is not the same as one understood by a compiler. Interpretation leaves implementation decisions open; probabilistic generation can produce different implementations from the same requirements.
 
 ```text
-Spec interpreted: Specification → AI interpretation → Source Code
-Spec compiled:    Typed Source Model → Compiler + blueprints → Source Code
+Spec interpreted: Specification → AI interpretation → source code
+Spec compiled:    Typed Source Model → Compiler + blueprints → source code
 ```
 
 ## Fix the source. Not the symptoms.
 
-When requirements change, update the supported Source Model, validate it, compile it, and verify the result rather than relying on repeated interpretation:
+When requirements change, update the Source Model, validate it, compile it, and verify the result rather than relying on repeated interpretation:
 
 1. **Model before:** the existing `Subscription` entity.
 2. **The change:** add one optional `pausedAt` date.
 3. **Validate:** run structural and semantic checks.
 4. **Compile:** generate with `api-nestjs-monorepo` for the `Billing APIs` container.
-5. **Inspect impact:** inspect the generated entity and validation definitions; exact output depends on the blueprint.
+5. **Review impact:** review the generated entity and validation definitions; exact output depends on the blueprint.
 6. **Still yours:** behavior, tests, and review remain engineering work.
 
 The richer rule “a refund never exceeds the original charge” is a roadmap direction, not an executable feature today; such rules currently live in code and tests.
@@ -156,10 +156,8 @@ Application types and relationships are a foundation; business software exists t
 
 Roadmap: outcome/constraint modeling, a VS Code extension, and a plugin system.
 
-## Compile the WHAT. Automate the HOW.
+## Start with your first model.
 
-ModelHike — Own the WHAT. Automate the HOW.
+[Install](index.html#start) with Homebrew · [Try Live Lab](https://docs.modelhike.com/lab/) · [Read the FAQ](https://modelhike.com/faq.html) · [GitHub](https://github.com/modelhike/modelhike)
 
-[Install the CLI](https://docs.modelhike.com/quickstart/) · [Open Live Lab](https://docs.modelhike.com/lab/) · [Read the FAQ](https://modelhike.com/faq.html) · [GitHub](https://github.com/modelhike/modelhike)
-
-[Documentation](https://docs.modelhike.com/) · [Labs](https://modelhike.com/labs.html) · [Homebrew tap](https://github.com/modelhike/homebrew-tap)
+[Documentation](https://docs.modelhike.com/) · [Live Lab](https://docs.modelhike.com/lab/) · [Homebrew tap](https://github.com/modelhike/homebrew-tap)

@@ -83,18 +83,43 @@
 
   /* ---------- reveal on scroll ---------- */
   const revealEls = $$('[data-reveal], [data-words]');
+  const revealImmediately = (el) => {
+    el.style.transitionDelay = '0ms';
+    el.classList.add('is-in');
+  };
+  const revealHashTarget = () => {
+    let target = null;
+    try {
+      target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    } catch { /* Ignore malformed fragment escapes. */ }
+    if (!target) return;
+    revealEls.forEach(el => {
+      if (el === target || el.contains(target)) revealImmediately(el);
+    });
+  };
+  revealEls.forEach(el => {
+    if (el.getBoundingClientRect().top < innerHeight) revealImmediately(el);
+  });
+  revealHashTarget();
+  addEventListener('hashchange', revealHashTarget);
+
   if (animated && 'IntersectionObserver' in window) {
     const io = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         if (!entry.isIntersecting) return;
         const parent = entry.target.parentElement;
-        const siblings = parent ? Array.from(parent.children).filter(c => c.hasAttribute('data-reveal')) : [];
-        entry.target.style.transitionDelay = `${Math.min(siblings.indexOf(entry.target), 6) * 60}ms`;
+        const siblings = parent
+          ? Array.from(parent.children).filter(c => c.matches('[data-reveal], [data-words]'))
+          : [];
+        const index = Math.max(0, Math.min(siblings.indexOf(entry.target), 6));
+        entry.target.style.transitionDelay = `${index * 60}ms`;
         entry.target.classList.add('is-in');
         io.unobserve(entry.target);
       });
     }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-    revealEls.forEach(el => io.observe(el));
+    revealEls.forEach(el => {
+      if (!el.classList.contains('is-in')) io.observe(el);
+    });
   } else {
     revealEls.forEach(el => el.classList.add('is-in'));
   }
@@ -135,8 +160,8 @@
   const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 
   /* =============================================================
-   * Hero isometric scene — staged entrance + cursor parallax.
-   * Final state lives in markup; JS just reveals the layers in order.
+   * Hero isometric scene — subtle file-chip entrance + cursor parallax.
+   * Keep scene content visible while optional motion enhances it.
    * ============================================================= */
   const hiso = $('#hiso');
   if (hiso && animated) {
@@ -175,10 +200,14 @@
     const beatLine = $('#hbeat-line');
     const BEATS = [
       'When can a subscription be cancelled? Ask five files.',
-      'The decision is buried.',
-      'And AI makes it worse. Code got cheaper. Your attention didn\'t.',
+      'The route guard controls who may cancel.',
+      'The service checks the subscription state.',
+      'The schema records when cancellation occurred.',
+      'A test keeps access open until period end.',
+      'Billing config decides whether mid-cycle cancellation is allowed.',
+      'And AI makes it worse. Code got cheaper. Your attention didn’t.',
     ];
-    let beatIdx = 2;
+    let beatIdx = 6;
     let beatTimer = 0;
     const setBeat = (i) => {
       if (!beatLine || i === beatIdx) return;
@@ -234,8 +263,9 @@
         if (frags[i]) frags[i].classList.toggle('is-in', lit);
       });
       qcard.classList.toggle('is-stamped', p > 0.9);
-      // crossfading beat line
-      setBeat(p < 0.35 ? 0 : p < 0.75 ? 1 : 2);
+      // Slide the copy between scroll milestones.
+      setBeat(p < 0.12 ? 0 : p < 0.28 ? 1 : p < 0.45 ? 2 :
+        p < 0.61 ? 3 : p < 0.78 ? 4 : p < 0.9 ? 5 : 6);
     };
     /* enter/leave pinned mode when the 900px boundary is crossed (e.g. tablet rotate) */
     const applyMode = () => {
@@ -250,10 +280,10 @@
         cards.forEach(c => c.classList.remove('is-visited'));
         frags.forEach(f => f.classList.remove('is-in'));
         if (qcard) qcard.classList.remove('is-stamped');
-        beatIdx = 2;
+        beatIdx = 6;
         if (beatLine) {
           clearTimeout(beatTimer);
-          beatLine.textContent = BEATS[2];
+          beatLine.textContent = BEATS[6];
           beatLine.classList.remove('is-out');
         }
       }

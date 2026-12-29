@@ -33,7 +33,7 @@
 
   <!-- flow tokens -->
   <g transform="translate(80, 500)" font-family="ui-monospace, Menlo, monospace" font-size="20">
-    <text x="0" y="0"><tspan fill="#F3EFE9">Source Model </tspan><tspan fill="#A8B92A">→</tspan><tspan fill="#F3EFE9"> Compiler + Blueprints </tspan><tspan fill="#A8B92A">→</tspan><tspan fill="#F3EFE9"> Source Code</tspan></text>
+    <text x="0" y="0"><tspan fill="#F3EFE9">Source Model </tspan><tspan fill="#A8B92A">→</tspan><tspan fill="#F3EFE9"> Compiler + Blueprints </tspan><tspan fill="#A8B92A">→</tspan><tspan fill="#F3EFE9"> source code</tspan></text>
   </g>
 
   <!-- bottom strip -->

@@ -1,7 +1,7 @@
 {
   "name": "ModelHike",
   "short_name": "ModelHike",
-  "description": "Own the WHAT. Automate the HOW.",
+  "description": "A typed application modeling language and deterministic compiler.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#0a0a0a",

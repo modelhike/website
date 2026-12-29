@@ -7,9 +7,9 @@
   <meta name="color-scheme" content="light" />
   <meta name="theme-color" content="#0A1128" />
 
-  <title>ModelHike | Compile the WHAT. Automate the HOW.</title>
+  <title>ModelHike | Own the WHAT. Automate the HOW.</title>
   <meta name="description"
-    content="ModelHike is a typed application modeling language and compiler. Turn Source Models into real code with deterministic blueprints. Own the WHAT. Automate the HOW." />
+    content="ModelHike is a typed application modeling language and compiler. Turn Source Models into deterministic, framework-specific application code." />
 
   <link rel="canonical" href="https://modelhike.com/" />
   <link rel="icon" href="assets/logo-mark.svg" type="image/svg+xml" />
@@ -19,17 +19,17 @@
 
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://modelhike.com/" />
-  <meta property="og:title" content="ModelHike | Compile the WHAT. Automate the HOW." />
+  <meta property="og:title" content="ModelHike | Own the WHAT. Automate the HOW." />
   <meta property="og:description"
-    content="Your spec is still a prompt. Compile it. ModelHike turns Source Models into real code with deterministic blueprints." />
+    content="ModelHike compiles typed Source Models into conventional application code through deterministic blueprints." />
   <meta property="og:image" content="https://modelhike.com/assets/og.svg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:site_name" content="ModelHike" />
 
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="ModelHike | Compile the WHAT. Automate the HOW." />
-  <meta name="twitter:description" content="Your spec is still a prompt. Compile it." />
+  <meta name="twitter:title" content="ModelHike | Own the WHAT. Automate the HOW." />
+  <meta name="twitter:description" content="Typed Source Models, compiled into conventional application code." />
   <meta name="twitter:image" content="https://modelhike.com/assets/og.svg" />
 
   <link rel="preload" href="assets/fonts/Wremena%20Bold.woff" as="font" type="font/woff" crossorigin />
@@ -65,7 +65,7 @@
         "name": "ModelHike",
         "url": "https://modelhike.com/",
         "logo": "https://modelhike.com/assets/logo-mark.svg",
-        "description": "ModelHike is a typed application modeling language and compiler. Own the WHAT. Automate the HOW.",
+        "description": "ModelHike is a typed application modeling language and compiler for turning Source Models into deterministic, framework-specific application code.",
         "sameAs": ["https://github.com/modelhike/modelhike"]
       },
       {
@@ -100,7 +100,7 @@
         <span></span><span></span><span></span>
       </button>
       <nav class="nav__links" id="nav-links" aria-label="Primary">
-        <a href="#vs-spec">vs Spec-Driven</a>
+        <a href="#vs-spec">vs Spec-driven</a>
         <a href="https://github.com/modelhike/modelhike" rel="noopener">GitHub</a>
         <a href="https://docs.modelhike.com/quickstart/">Get Started</a>
       </nav>
@@ -120,7 +120,7 @@
           <p class="hero__line" data-reveal>Every run, AI interprets it again — a different guess each time. Source shouldn't be prompt-guessed. <strong>Make it compiled.</strong></p>
           <div class="hero__actions" data-reveal>
             <a class="cta-button cta-button--primary" href="https://docs.modelhike.com/lab/">Try Live Lab <span class="cta-button__arrow" aria-hidden="true">→</span></a>
-            <a class="hero-install-link" href="https://docs.modelhike.com/quickstart/">Install with Homebrew</a>
+            <a class="action-link" href="#start">Install with Homebrew</a>
           </div>
         </div>
 
@@ -130,7 +130,7 @@
               <p class="hiso__tag">interpreted every run</p>
               <p class="hiso__prose">Subscriptions can be cancelled at any time.<br>Cancelled subscriptions stay active until the end of the current billing period.</p>
             </div>
-            <div class="hiso__item hiso__beam" aria-hidden="true"><span class="hiso__beamcore"></span><i class="hiso__dot" style="--pd:0s"></i><i class="hiso__dot" style="--pd:0.8s"></i><i class="hiso__dot" style="--pd:1.6s"></i></div>
+            <div class="hiso__item hiso__beam" aria-hidden="true"><span class="hiso__beamcore"></span><i class="hiso__dot"></i><i class="hiso__dot"></i><i class="hiso__dot"></i></div>
             <div class="hiso__item hiso__model" tabindex="0">
               <pre><code><span class="mh-name">Subscription</span>
 <span class="mh-cmt">============</span>
@@ -149,12 +149,12 @@
 <span class="c-key">| then:</span> canCancel = <span class="c-key">true</span></code></pre>
             </div>
             <div class="hiso__item hiso__files" tabindex="0">
-              <span class="hiso__file" style="--fd:0ms">controller.ts</span>
-              <span class="hiso__file" style="--fd:80ms">service.ts</span>
-              <span class="hiso__file" style="--fd:160ms">entity.ts</span>
-              <span class="hiso__file" style="--fd:240ms">dto/</span>
-              <span class="hiso__file" style="--fd:320ms">module.ts</span>
-              <span class="hiso__file" style="--fd:400ms">requests.http</span>
+              <span class="hiso__file">controller.ts</span>
+              <span class="hiso__file">service.ts</span>
+              <span class="hiso__file">entity.ts</span>
+              <span class="hiso__file">dto/</span>
+              <span class="hiso__file">module.ts</span>
+              <span class="hiso__file">requests.http</span>
             </div>
           </div>
         </div>
@@ -186,31 +186,31 @@
                 <span class="qstamp">No single place to read it.</span>
               </div>
               <div class="hviz__cards" id="hviz-cards">
-                <div class="tcard" style="--x:0%;--y:280px;--r:-1.5deg">
+                <div class="tcard">
                   <p class="tcard__name">subscription.controller.ts</p>
                   <p class="tline"><span class="c-cmt">import { Controller, Post } from '@nestjs/common';</span></p>
                   <p class="tline tline--rule"><mark>@UseGuards(ActiveSubscriptionGuard)</mark></p>
                   <p class="tline"><span class="c-cmt">@Post(':id/cancel')</span></p>
                 </div>
-                <div class="tcard" style="--x:36%;--y:280px;--r:1deg">
+                <div class="tcard">
                   <p class="tcard__name">subscription.service.ts</p>
                   <p class="tline"><span class="c-cmt">async cancel(id: string) {</span></p>
                   <p class="tline tline--rule"><mark>if (sub.status !== 'ACTIVE') throw new ConflictException()</mark></p>
                   <p class="tline"><span class="c-cmt">await this.repo.save(sub)</span></p>
                 </div>
-                <div class="tcard" style="--x:70%;--y:280px;--r:-1deg">
+                <div class="tcard">
                   <p class="tcard__name">subscription.schema.ts</p>
                   <p class="tline"><span class="c-cmt">export const Subscription = z.object({</span></p>
                   <p class="tline tline--rule"><mark>cancelledAt?: Date</mark></p>
                   <p class="tline"><span class="c-cmt">})</span></p>
                 </div>
-                <div class="tcard" style="--x:16%;--y:436px;--r:1.5deg">
+                <div class="tcard">
                   <p class="tcard__name">cancel.e2e-spec.ts</p>
                   <p class="tline"><span class="c-cmt">describe('cancel subscription', () => {</span></p>
                   <p class="tline tline--rule"><mark>it('keeps access until period end', …)</mark></p>
                   <p class="tline"><span class="c-cmt">expect(res.status).toBe(200)</span></p>
                 </div>
-                <div class="tcard" style="--x:54%;--y:436px;--r:-1.5deg">
+                <div class="tcard">
                   <p class="tcard__name">billing.config.ts</p>
                   <p class="tline"><span class="c-cmt">export default {</span></p>
                   <p class="tline tline--rule"><mark>allowMidCycleCancel: false</mark></p>
@@ -235,7 +235,7 @@
       <div class="container">
         <div class="screen__head">
           <span class="chapter-tag" data-reveal>The answer</span>
-          <h2 id="sm-title" class="h-display" data-words>Source Code has a missing counterpart.</h2>
+          <h2 id="sm-title" class="h-display" data-words>Source code has a missing counterpart.</h2>
           <p class="pull" data-reveal><em>Meet the Source Model.</em></p>
         </div>
 
@@ -243,14 +243,14 @@
           <div class="triad-col">
             <p class="punch" data-reveal>Code says HOW. The Source Model says WHAT.</p>
             <p class="line" data-reveal>Typed. Versioned. Validated. Compiled. Kept for the next change.</p>
-            <p class="caption" data-reveal style="margin-top:18px">Today: structure, relationships, operations. Next: outcomes and constraints.</p>
+            <p class="caption mt-2" data-reveal>Today: structure, relationships, operations. Next: outcomes and constraints.</p>
             <div class="triad-scene" data-reveal id="triad-scene">
             <div class="smchip-wrap" aria-hidden="true">
-              <span class="smchip" style="--fx:-190px;--fy:-170px;--fr:-14deg">subscription.controller.ts</span>
-              <span class="smchip" style="--fx:-80px;--fy:-210px;--fr:8deg">subscription.service.ts</span>
-              <span class="smchip" style="--fx:-230px;--fy:-40px;--fr:-6deg">subscription.schema.ts</span>
-              <span class="smchip" style="--fx:-150px;--fy:-110px;--fr:12deg">cancel.e2e-spec.ts</span>
-              <span class="smchip" style="--fx:-40px;--fy:-150px;--fr:-10deg">billing.config.ts</span>
+              <span class="smchip">subscription.controller.ts</span>
+              <span class="smchip">subscription.service.ts</span>
+              <span class="smchip">subscription.schema.ts</span>
+              <span class="smchip">cancel.e2e-spec.ts</span>
+              <span class="smchip">billing.config.ts</span>
             </div>
             <dl class="triad3d" id="triad3d">
               <div class="tlayer tlayer--why" tabindex="0">
@@ -265,7 +265,7 @@
               </div>
               <div class="tlayer tlayer--how" tabindex="0">
                 <dt>HOW</dt>
-                <dd class="tl-name">Source Code</dd>
+                <dd class="tl-name">Source code</dd>
                 <dd class="tl-desc">The implementation.</dd>
               </div>
             </dl>
@@ -275,7 +275,7 @@
             <div class="panel-dark smcode" id="smcode" data-reveal>
               <div class="panel-dark__bar">
                 <span class="tl tl--r"></span><span class="tl tl--y"></span><span class="tl tl--g"></span>
-                <span style="margin-left:10px">subscription.modelhike — the rule, in one place</span>
+                <span class="panel-dark__title">subscription.modelhike — the rule, in one place</span>
               </div>
               <pre><code><span class="mh-name">Subscription</span>
 <span class="mh-cmt">============</span>
@@ -297,7 +297,7 @@
 <span class="c-key">| when:</span> otherwise
 <span class="c-key">| then:</span> canCancel = <span class="c-key">false</span></code></pre>
             </div>
-            <p class="caption" data-reveal style="margin-top:10px">One rule. One place. Readable and compilable.</p>
+            <p class="caption mt-1" data-reveal>One rule. One place. Readable and compilable.</p>
           </div>
         </div>
 
@@ -325,9 +325,9 @@
           </ol>
         </div>
 
-        <div class="flaws" data-reveal style="margin-top:36px">
+        <div class="flaws mt-4" data-reveal>
           <p class="flaws__lead">Prose in. LLM guess out. Different every time.</p>
-          <p class="flaws__head" style="margin-bottom:0">Three flaws, compounding.</p>
+          <p class="flaws__head mb-0">Three flaws, compounding.</p>
         </div>
 
         <div class="bridge" data-reveal>
@@ -349,7 +349,7 @@
         <div class="flow2" id="flow" data-reveal>
           <div class="flane flane--a">
             <div class="flane__nodes">
-              <span class="fnode">Spec</span>
+              <span class="fnode">Requirements</span>
               <span class="farrow" aria-hidden="true">→</span>
               <span class="fnode fnode--ai">AI interprets</span>
               <span class="farrow" aria-hidden="true">→</span>
@@ -381,7 +381,7 @@
           </div>
         </div>
 
-        <p class="pull" data-reveal style="text-align:center;margin-inline:auto;max-width:760px">Stop treating the spec as <em>instructions for AI.</em> Start treating it as <em>source.</em></p>
+        <p class="pull pull--center" data-reveal>Stop treating the spec as <em>instructions for AI.</em></p>
 
         <div class="bridge" data-reveal>
           <a href="#model-native">Here's the other way.</a>
@@ -426,10 +426,10 @@
           <div class="mntl" id="mntl">
             <div class="mntl__track" aria-hidden="true">
               <i class="mntl__fill" id="mn-fill"></i>
-              <span class="mntl__ms" style="--mx:12%">Day 1 · drafted with AI</span>
-              <span class="mntl__ms" style="--mx:40%">Week 2 · generated</span>
-              <span class="mntl__ms" style="--mx:63%">Month 6 · rule changed</span>
-              <span class="mntl__ms" style="--mx:88%">Year 2 · re-targeted</span>
+              <span class="mntl__ms">Day 1 · drafted with AI</span>
+              <span class="mntl__ms">Week 2 · generated</span>
+              <span class="mntl__ms">Month 6 · rule changed</span>
+              <span class="mntl__ms">Year 2 · re-targeted</span>
             </div>
 
             <div class="mntl__model" id="mn-model">
@@ -448,30 +448,30 @@
 <span class="c-key">rule</span> notActive</code></pre>
             </div>
 
-            <div class="mart mart--doc" style="--mx:15%">
+            <div class="mart mart--doc">
               <p class="mart__name">planning.md</p>
               <p class="mart__body">Cancellation policy — please review…</p>
               <p class="mart__cap">Not a planning doc.</p>
               <span class="mart__tag">discarded</span>
             </div>
-            <div class="mart mart--prompt" style="--mx:15%; --mxo:44px; --my:46px">
+            <div class="mart mart--prompt">
               <p class="mart__name">chat · prompt</p>
               <p class="mart__body">“Generate a subscription service that…”</p>
               <p class="mart__cap">Not a discarded prompt.</p>
               <span class="mart__tag">discarded</span>
             </div>
-            <div class="mart mart--stack mart--nestjs" style="--mx:40.8%">
+            <div class="mart mart--stack mart--nestjs">
               <p class="mart__name">output</p>
               <p class="mart__body"><b>NestJS · API output</b></p>
               <span class="mart__tag mart__tag--ok" id="mn-regen">generated</span>
             </div>
-            <div class="mart mart--diagram" style="--mx:62%">
+            <div class="mart mart--diagram">
               <p class="mart__name">architecture.png</p>
               <p class="mart__body">▦ service → repo → db</p>
               <p class="mart__cap">Not a stale diagram.</p>
               <span class="mart__tag mart__tag--warn">stale</span>
             </div>
-            <div class="mart mart--stack mart--spring" style="--mx:85%">
+            <div class="mart mart--stack mart--spring">
               <p class="mart__name">output</p>
               <p class="mart__body"><b>Spring Boot · Java</b></p>
               <span class="mart__tag mart__tag--ok">generated</span>
@@ -484,17 +484,17 @@
       <div class="container">
         <div class="mn-after">
           <ul class="move-triplet">
-            <li data-reveal><em class="mh-highlight" style="font-style:normal">Model</em> what's meaningful.</li>
-            <li data-reveal><em class="mh-highlight" style="font-style:normal">Code</em> what's necessary.</li>
-            <li data-reveal><em class="mh-highlight" style="font-style:normal">Automate</em> what's repeatable.</li>
+            <li data-reveal><em class="mh-highlight">Model</em> what's meaningful.</li>
+            <li data-reveal><em class="mh-highlight">Code</em> what's necessary.</li>
+            <li data-reveal><em class="mh-highlight">Automate</em> what's repeatable.</li>
           </ul>
           <div class="move-cage">
             <b class="stamp" data-reveal>No code cage.</b>
-            <p data-reveal>Output is real source code you can read, test, and change.</p>
+            <p data-reveal>Output is conventional source code you can read, test, and change.</p>
           </div>
         </div>
         <div class="bridge" data-reveal>
-          <a href="#avalanche">Here's what compiling looks like on a real service.</a>
+          <a href="#avalanche">Here's what compiling looks like on a working service.</a>
           <svg class="bridge__arrow" width="16" height="20" viewBox="0 0 16 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 1v16M2 12l6 6 6-6"/></svg>
         </div>
       </div>
@@ -508,9 +508,9 @@
       <div class="container">
         <div class="screen__head" id="language">
           <img class="aval__logo" src="assets/logo-mark.svg" alt="" width="36" height="36" data-reveal>
-          <span class="chapter-tag" data-reveal>Meet ModelHike</span>
-          <h2 id="aval-title" class="h-display" data-words>Own the WHAT. Automate the HOW.</h2>
-          <p class="aval__intro" data-reveal>ModelHike is the markdown-like language for application modelling.<br>You write the Source Model. Blueprints compile it into real, readable code.</p>
+          <span class="chapter-tag" data-reveal>How it works</span>
+          <h2 id="aval-title" class="h-display" data-words>Meet ModelHike.</h2>
+          <p class="aval__intro" data-reveal>ModelHike is the markdown-like language for application modelling.<br>You write the Source Model. Blueprints compile it into conventional, readable code.</p>
           <p class="punch" data-reveal>38 lines in. <em>1,458 lines out.</em></p>
         </div>
 
@@ -525,7 +525,7 @@
             <div class="panel-dark spot">
                 <div class="panel-dark__bar">
                   <span class="tl tl--r"></span><span class="tl tl--y"></span><span class="tl tl--g"></span>
-                  <span style="margin-left:10px">app.modelhike · the model</span>
+                  <span class="panel-dark__title">app.modelhike · the model</span>
                 </div>
                 <pre><code>// Built for AI to write, designed for Humans to read.
 ====
@@ -573,7 +573,7 @@ getPilotLevel(empId: Int) : String
               </div>
               <div class="aval__tiles" id="aval-tiles"><span class="tile"><span class="t-name">.dockerignore</span></span><span class="tile"><span class="t-name">.gitignore</span></span><span class="tile"><span class="t-name">Dockerfile</span></span><span class="tile"><span class="t-name">README.md</span></span><span class="tile"><span class="t-name">docker-compose-apps.yml</span></span><span class="tile"><span class="t-name">docker-compose-base-services.yml</span></span><span class="tile"><span class="t-name">gradlew</span></span><span class="tile"><span class="t-name">gradlew.bat</span></span><span class="tile"><span class="t-name">settings.gradle</span></span><span class="tile"><span class="t-name">build.gradle</span></span><span class="tile"><span class="t-name">settings.gradle</span></span><span class="tile"><span class="t-name">application.yml</span></span><span class="tile"><span class="t-name">flightmodule.graphqls</span></span><span class="tile"><span class="t-name">App.java</span></span><span class="tile"><span class="t-name">AppConfig.java</span></span><span class="tile"><span class="t-name">Reference.java</span></span><span class="tile"><span class="t-name">Apis.http</span></span><span class="tile"><span class="t-name">FlightController.java</span></span><span class="tile"><span class="t-name">CreateFlightCommand.java</span></span><span class="tile"><span class="t-name">DeleteFlightCommand.java</span></span><span class="tile"><span class="t-name">GetFlightByIdQuery.java</span></span><span class="tile"><span class="t-name">ListFlightsQuery.java</span></span><span class="tile"><span class="t-name">listFlightsByArrivalStationQuery.java</span></span><span class="tile"><span class="t-name">Flight.java</span></span><span class="tile"><span class="t-name">FlightInput.java</span></span><span class="tile"><span class="t-name">FlightRepository.java</span></span><span class="tile"><span class="t-name">Apis.http</span></span><span class="tile"><span class="t-name">StationController.java</span></span><span class="tile"><span class="t-name">CreateStationCommand.java</span></span><span class="tile"><span class="t-name">DeleteStationCommand.java</span></span><span class="tile"><span class="t-name">GetStationByIdQuery.java</span></span><span class="tile"><span class="t-name">ListStationsQuery.java</span></span><span class="tile"><span class="t-name">UpdateStationCommand.java</span></span><span class="tile"><span class="t-name">Station.java</span></span><span class="tile"><span class="t-name">StationInput.java</span></span><span class="tile"><span class="t-name">StationRepository.java</span></span><span class="tile"><span class="t-name">flightmodule.puml</span></span><span class="tile"><span class="t-name">gradle-wrapper.properties</span></span></div>
               <p class="player__status" id="aval-status" aria-live="polite">Recorded output · 38 text files · 1,458 lines.</p>
-              <p class="caption caption--dark" style="margin-top:8px">Counts include UTF-8 text/source files; the binary Gradle wrapper and build outputs are excluded.</p>
+              <p class="caption caption--dark mt-1">Counts include UTF-8 text/source files; the binary Gradle wrapper and build outputs are excluded.</p>
             </div>
           </div>
         </div>
@@ -622,7 +622,7 @@ getPilotLevel(empId: Int) : String
             <div class="panel-dark routemodel" id="route-model">
               <div class="panel-dark__bar">
                 <span class="tl tl--r"></span><span class="tl tl--y"></span><span class="tl tl--g"></span>
-                <span style="margin-left:10px">app.modelhike — the model</span>
+                <span class="panel-dark__title">app.modelhike — the model</span>
               </div>
               <pre><code><span class="mh-cmt">====</span>
 APIs <span class="mh-tag" id="bp-tag">#blueprint(api-springboot-monorepo)</span>
@@ -653,12 +653,12 @@ APIs <span class="mh-tag" id="bp-tag">#blueprint(api-springboot-monorepo)</span>
               <li>flight/Apis.http <span class="wl">104</span></li>
               <li>resources/graphql/flightmodule.graphqls</li>
             </ul>
-            <p class="wcap">Recorded output · real generated files.</p>
+            <p class="wcap">Recorded output · generated files.</p>
           </div>
         </div>
 
-        <p class="line" data-reveal style="margin:34px auto 0;text-align:center">Own your business logic. Not just your codebase.</p>
-        <p class="caption" data-reveal style="margin-top:10px;text-align:center">API targets: NestJS and Spring Boot. React is available as a separate frontend target.</p>
+        <p class="line line--center" data-reveal>Own your business logic. Not just your codebase.</p>
+        <p class="caption caption--center mt-1" data-reveal>API targets: NestJS and Spring Boot. React is available as a separate frontend target.</p>
 
         <div class="bridge" data-reveal>
           <a href="#start">So where do you start?</a>
@@ -670,12 +670,11 @@ APIs <span class="mh-tag" id="bp-tag">#blueprint(api-springboot-monorepo)</span>
     <section class="subsection live-lab-promo" aria-labelledby="live-lab-title">
       <div class="container live-lab-promo__grid">
         <div>
-          <span class="eyebrow" data-reveal>Labs · no install required</span>
+          <span class="eyebrow" data-reveal>Live Lab · no install required</span>
           <h2 id="live-lab-title" data-reveal>Meet the model in motion.</h2>
-          <p class="lead" data-reveal>Live Lab runs the real ModelHike engine as WebAssembly in your browser. Edit HelpDesk, run verification, inspect evidence, simulate a lifecycle, and preview generated files.</p>
+          <p class="lead" data-reveal>Live Lab puts the ModelHike engine in your browser through WebAssembly—no install required. Open HelpDesk, check verification evidence, simulate a lifecycle, and preview generated files.</p>
           <div class="live-lab-promo__actions" data-reveal>
             <a class="cta-button cta-button--primary" href="https://docs.modelhike.com/lab/">Try Live Lab <span class="cta-button__arrow" aria-hidden="true">→</span></a>
-            <a class="cta-button cta-button--secondary" href="labs.html">Explore Labs <span class="cta-button__arrow" aria-hidden="true">→</span></a>
           </div>
         </div>
         <div class="live-lab-card" data-reveal aria-label="Live Lab capabilities">
@@ -694,17 +693,16 @@ APIs <span class="mh-tag" id="bp-tag">#blueprint(api-springboot-monorepo)</span>
     <section id="start" class="closer finale" aria-labelledby="start-title">
       <div class="container">
         <span class="chapter-tag">Your move</span>
-        <h2 id="start-title" data-words>Your spec was a prompt.<br /><span class="mh-highlight">Make it a Source Model.</span></h2>
-        <p class="finale__sub" data-reveal>Install the CLI. Validate your first model.</p>
+        <h2 id="start-title" data-words>Start with a <span class="mh-highlight">Source Model.</span></h2>
+        <p class="finale__sub" data-reveal>Install, then validate your first model.</p>
         <div class="startrow" data-reveal>
           <div class="cmdbar">
             <span class="cmdbar__prompt" aria-hidden="true">$</span>
             <code class="cmdbar__text" id="cmdbar-text">brew install modelhike/tap/modelhike</code>
             <button class="copy" type="button" data-copy="brew install modelhike/tap/modelhike">Copy</button>
           </div>
-          <a class="cta-button cta-button--primary cta-button--compact" href="https://docs.modelhike.com/quickstart/">Install with Homebrew <span class="cta-button__arrow" aria-hidden="true">→</span></a>
         </div>
-        <p class="install-note" data-reveal>Homebrew uses Blood 0.0.25 to build the CLI; once installed, ModelHike runs without it. Supported on macOS 15+ (Apple Silicon) and Linux x86-64/arm64; on Windows, use WSL. <a href="https://docs.modelhike.com/quickstart/">See setup</a></p>
+        <p class="install-note" data-reveal>Homebrew uses Blood 0.0.25 to build the CLI; once installed, ModelHike runs without it. Available for macOS 15+ (Apple Silicon) and Linux x86-64/arm64; on Windows, use WSL.</p>
         <p class="startlinks" data-reveal><a href="language.html">Explore the DSL</a><i aria-hidden="true">·</i><a href="faq.html">Read the FAQ</a><i aria-hidden="true">·</i><a href="https://github.com/modelhike/modelhike" rel="noopener">GitHub</a></p>
         <ul class="finale__beats" data-reveal>
           <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M4 12.5l5 5L20 7"/></svg>Open source.</li>
@@ -724,13 +722,13 @@ APIs <span class="mh-tag" id="bp-tag">#blueprint(api-springboot-monorepo)</span>
           <span class="brand__name">ModelHike</span>
         </a>
         <p class="footer__motto">Own the WHAT. Automate the HOW.</p>
-        <p class="footer__sub">The Source Model Compiler.</p>
+        <p class="footer__sub">The Source Model compiler.</p>
       </div>
       <div>
         <h4>Explore</h4>
         <nav aria-label="Explore">
           <a href="#model-native">Model-Native</a>
-          <a href="labs.html">Labs</a>
+          <a href="https://docs.modelhike.com/lab/">Live Lab</a>
           <a href="language.html">Language</a>
           <a href="faq.html">FAQ</a>
         </nav>
@@ -740,7 +738,7 @@ APIs <span class="mh-tag" id="bp-tag">#blueprint(api-springboot-monorepo)</span>
         <nav aria-label="Resources">
           <a href="https://github.com/modelhike/modelhike" rel="noopener">GitHub</a>
           <a href="https://docs.modelhike.com/">Docs</a>
-          <a href="llms-full.txt">llms-full.txt</a>
+          <a href="llms-full.txt">For AI agents</a>
         </nav>
       </div>
     </div>

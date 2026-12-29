@@ -9,7 +9,7 @@
 
   <title>Language &amp; Compiler — ModelHike</title>
   <meta name="description"
-    content="The ModelHike modeling language: typed, Markdown-inspired Source Models — validated, inspected, and compiled through deterministic blueprints. Includes a JSON-native CLI for people and automation." />
+    content="The ModelHike modeling language: typed, Markdown-inspired Source Models — validated, analyzed, and compiled through deterministic blueprints. Includes a JSON-native CLI for people and automation." />
 
   <link rel="canonical" href="https://modelhike.com/language.html" />
   <link rel="icon" href="assets/logo-mark.svg" type="image/svg+xml" />
@@ -62,9 +62,9 @@
         <span></span><span></span><span></span>
       </button>
       <nav class="nav__links" id="nav-links" aria-label="Primary">
-        <a href="index.html#vs-spec">vs Spec-Driven</a>
+        <a href="index.html#vs-spec">vs Spec-driven</a>
         <a href="https://github.com/modelhike/modelhike" rel="noopener">GitHub</a>
-        <a href="https://docs.modelhike.com/quickstart/">Get Started</a>
+        <a href="index.html#start">Install with Homebrew</a>
       </nav>
     </div>
   </header>
@@ -76,8 +76,8 @@
         <span class="eyebrow" data-reveal>Meet ModelHike</span>
         <h1 data-reveal>A language for WHAT.<br />Blueprints for HOW.</h1>
         <p class="punch" data-reveal>ModelHike is a typed application modeling language and compiler.
-          Lightweight, Markdown-inspired syntax defines application structures and supported behavior.
-          The compiler validates models and turns supported declarations into conventional source code through framework-specific blueprints.</p>
+          Lightweight, Markdown-inspired syntax defines application structures and declared behavior.
+          The compiler validates models and turns model declarations into conventional source code through framework-specific blueprints.</p>
         <p class="line" data-reveal>Readable enough to discuss. Precise enough to compile.</p>
       </div>
     </div>
@@ -85,7 +85,7 @@
     <!-- (b) annotated DSL sample -->
     <section class="subsection" aria-labelledby="syntax-title">
       <div class="container">
-        <h2 id="syntax-title" data-reveal>The syntax at a glance</h2>
+        <h2 id="syntax-title" data-reveal>The syntax at a glance.</h2>
         <div class="split split--wide-left">
           <div class="codeframe" data-reveal>
             <div class="codeframe__bar"><span>billing.modelhike — syntax excerpt</span><span>modelhike</span></div>
@@ -116,19 +116,19 @@ Billing APIs   <span class="mh-tag">#blueprint(api-nestjs-monorepo)</span>
             <li><code>#blueprint(…)</code> assigns the generation target</li>
           </ul>
         </div>
-        <p class="caption" data-reveal style="margin-top:14px">Syntax excerpt — Plan and Customer definitions omitted. A runnable model defines every referenced type.</p>
+        <p class="caption mt-2" data-reveal>Syntax excerpt — Plan and Customer definitions omitted. A runnable model defines every referenced type.</p>
       </div>
     </section>
 
     <!-- (c) workflow loop -->
     <section class="subsection" aria-labelledby="loop-title">
       <div class="container">
-        <h2 id="loop-title" data-reveal>Define. Validate. Inspect. Compile. Extend.</h2>
+        <h2 id="loop-title" data-reveal>Define. Validate. Explore. Compile. Extend.</h2>
         <ol class="steps">
-          <li data-reveal><span class="n">01</span><div><b>Define</b><p>Describe application concepts and supported behaviors in the modeling language.</p></div></li>
-          <li data-reveal><span class="n">02</span><div><b>Validate</b><p>Check supported structural and semantic rules with compiler diagnostics.</p></div></li>
-          <li data-reveal><span class="n">03</span><div><b>Inspect</b><p>Explore entities, operations, dependencies, and generated artifacts.</p></div></li>
-          <li data-reveal><span class="n">04</span><div><b>Compile</b><p>Transform supported definitions into source code using implementation blueprints.</p></div></li>
+          <li data-reveal><span class="n">01</span><div><b>Define</b><p>Describe application concepts and behaviors in the modeling language.</p></div></li>
+          <li data-reveal><span class="n">02</span><div><b>Validate</b><p>Check structural and semantic rules with compiler diagnostics.</p></div></li>
+          <li data-reveal><span class="n">03</span><div><b>Explore</b><p>Review entities, operations, dependencies, and generated artifacts.</p></div></li>
+          <li data-reveal><span class="n">04</span><div><b>Compile</b><p>Transform model definitions into source code through blueprints.</p></div></li>
           <li data-reveal><span class="n">05</span><div><b>Extend</b><p>Write conventional code for algorithms and behavior better expressed imperatively.</p></div></li>
         </ol>
       </div>
@@ -137,17 +137,17 @@ Billing APIs   <span class="mh-tag">#blueprint(api-nestjs-monorepo)</span>
     <!-- (d) pipeline -->
     <section class="subsection" aria-labelledby="pipe-title">
       <div class="container">
-        <h2 id="pipe-title" data-reveal>The pipeline</h2>
+        <h2 id="pipe-title" data-reveal>The pipeline.</h2>
         <p class="lead" data-reveal>Six phases. The model load path is shared by every command.</p>
         <div class="pipelinerail" data-reveal aria-label="Compiler pipeline">
-          <span class="pnode" style="--pd:0s"><span>Discover</span></span>
-          <span class="pnode" style="--pd:0.45s"><span>Load</span></span>
-          <span class="pnode" style="--pd:0.9s"><span>Hydrate</span></span>
-          <span class="pnode" style="--pd:1.35s"><span>Validate</span></span>
-          <span class="pnode" style="--pd:1.8s"><span>Render</span></span>
-          <span class="pnode" style="--pd:2.25s"><span>Persist</span></span>
+          <span class="pnode"><span>Discover</span></span>
+          <span class="pnode"><span>Load</span></span>
+          <span class="pnode"><span>Hydrate</span></span>
+          <span class="pnode"><span>Validate</span></span>
+          <span class="pnode"><span>Render</span></span>
+          <span class="pnode"><span>Persist</span></span>
         </div>
-        <ul class="legend" data-reveal style="max-width:680px;margin-top:20px">
+        <ul class="legend legend--standalone" data-reveal>
           <li><b>Discover</b> — find all <code>.modelhike</code> files</li>
           <li><b>Load</b> — parse into the in-memory model</li>
           <li><b>Hydrate</b> — post-load refinements and annotation cascade</li>
@@ -161,7 +161,7 @@ Billing APIs   <span class="mh-tag">#blueprint(api-nestjs-monorepo)</span>
     <!-- (e) CLI examples -->
     <section class="subsection" id="cli" aria-labelledby="cli-title">
       <div class="container">
-        <h2 id="cli-title" data-reveal>CLI examples</h2>
+        <h2 id="cli-title" data-reveal>CLI examples.</h2>
         <p class="lead" data-reveal>A non-interactive Smart CLI: human-readable by default, <code>--format json</code> for structured output, stdin via <code>--input -</code>, no prompts.</p>
 
         <div data-reveal>
@@ -183,7 +183,7 @@ $ printf '===\nAPIs\n====\n+ Billing\n\n=== Billing ===\n\nSubscription\n=======
     | modelhike validate --input -
 
 <span class="c-cmt">→ W301  Type 'CustomerProfile' referenced by property 'owner' in 'Subscription' not found.</span>
-<span class="c-cmt"># fix the model, or let `modelhike fix` attempt supported corrections first</span></code></pre>
+<span class="c-cmt"># fix the model, or let `modelhike fix` attempt available corrections first</span></code></pre>
             </div>
             <div role="tabpanel" id="panel-dry-run" class="tabpanel" aria-labelledby="tab-dry-run" hidden>
               <span class="badge">Example command</span>
@@ -215,7 +215,7 @@ $ printf '===\nAPIs\n====\n+ Billing\n\n=== Billing ===\n\nSubscription\n=======
               <span class="badge">Example command</span>
               <pre><code>$ modelhike fix --input model.modelhike --codes W301
 
-<span class="c-cmt"># attempts supported auto-fixes and returns corrected model text with an audit trail</span></code></pre>
+<span class="c-cmt"># attempts available auto-fixes and returns corrected model text with an audit trail</span></code></pre>
             </div>
             <div role="tabpanel" id="panel-preflight" class="tabpanel" aria-labelledby="tab-preflight" hidden>
               <span class="badge">Example command</span>
@@ -226,16 +226,16 @@ $ printf '===\nAPIs\n====\n+ Billing\n\n=== Billing ===\n\nSubscription\n=======
           </div>
         </div>
 
-        <p class="caption" data-reveal style="margin-top:20px">Exit codes: 0 success · 1 warnings · 2 errors · 3 parse failure · 4 generation failure.</p>
-        <p class="caption" data-reveal style="margin-top:8px">Install the CLI with <a href="https://brew.sh/" rel="noopener" style="text-decoration:underline">Homebrew</a> and follow the <a href="https://docs.modelhike.com/quickstart/">installation guide</a>. Outputs shown here are transcribed from the reference docs unless labeled recorded.</p>
+        <p class="caption mt-3" data-reveal>Exit codes: 0 success · 1 warnings · 2 errors · 3 parse failure · 4 generation failure.</p>
+        <p class="caption mt-1" data-reveal>Use <a href="https://brew.sh/" rel="noopener">Homebrew</a> to install ModelHike; see <a href="index.html#start">Install with Homebrew</a> for the command and platform details. Outputs shown here are transcribed from the reference docs unless labeled recorded.</p>
       </div>
     </section>
 
     <!-- (f) CLI automation -->
     <section class="subsection" aria-labelledby="automation-title">
       <div class="container">
-        <h2 id="automation-title" data-reveal>One CLI for people and automation</h2>
-        <p class="lead" data-reveal>The non-interactive <code>modelhike</code> CLI returns human-readable output by default and structured JSON with <code>--format json</code>. Agents and CI can validate, preview, generate, and inspect models without a separate server.</p>
+        <h2 id="automation-title" data-reveal>One CLI for people and automation.</h2>
+        <p class="lead" data-reveal>The non-interactive <code>modelhike</code> CLI returns human-readable output by default and structured JSON with <code>--format json</code>. Agents and CI can validate, preview, generate, and analyze models without a separate server.</p>
         <div class="tooltable-wrap" data-reveal>
           <table class="tooltable">
             <thead><tr><th scope="col">Command</th><th scope="col">What it does</th></tr></thead>
@@ -248,7 +248,7 @@ $ printf '===\nAPIs\n====\n+ Billing\n\n=== Billing ===\n\nSubscription\n=======
             </tbody>
           </table>
         </div>
-        <div class="cmd cmd--light" data-reveal style="margin-top:20px" role="group" aria-label="JSON CLI example">
+        <div class="cmd cmd--light mt-3" data-reveal role="group" aria-label="JSON CLI example">
           <pre><code>modelhike validate --input model.modelhike --format json</code></pre>
           <button class="copy" type="button" data-copy="modelhike validate --input model.modelhike --format json">Copy</button>
         </div>
@@ -258,7 +258,7 @@ $ printf '===\nAPIs\n====\n+ Billing\n\n=== Billing ===\n\nSubscription\n=======
     <!-- (g) blueprints -->
     <section class="subsection" aria-labelledby="bps-title">
       <div class="container">
-        <h2 id="bps-title" data-reveal>Blueprints</h2>
+        <h2 id="bps-title" data-reveal>Blueprints.</h2>
         <p class="lead" data-reveal>A blueprint is a folder of templates and scripts that compiles a model into a specific stack. Add your own with <code>--blueprints &lt;path&gt;</code>.</p>
         <div class="tooltable-wrap" data-reveal>
           <table class="tooltable">
@@ -270,7 +270,7 @@ $ printf '===\nAPIs\n====\n+ Billing\n\n=== Billing ===\n\nSubscription\n=======
             </tbody>
           </table>
         </div>
-        <p class="caption" data-reveal style="margin-top:14px">These are the three public project blueprints. Live Lab uses additional internal WASM runtime targets that are not standalone project blueprints. A model preserves your definitions; it does not make frameworks identical.</p>
+        <p class="caption mt-2" data-reveal>These are the three public project blueprints. Live Lab uses additional internal WASM runtime targets that are not standalone project blueprints. A model preserves your definitions; it does not make frameworks identical.</p>
       </div>
     </section>
 
@@ -281,18 +281,18 @@ $ printf '===\nAPIs\n====\n+ Billing\n\n=== Billing ===\n\nSubscription\n=======
         <h2 id="why-title" data-reveal>The spec became the source of truth. But the AI still has to guess.</h2>
         <p class="lead" data-reveal>Spec-driven development is an important step forward. It places requirements and design decisions before implementation. But a specification interpreted by an AI and a specification understood by a compiler are not the same thing.</p>
         <p class="lead" data-reveal>Interpretation leaves implementation decisions open. Probabilistic generation may produce different implementations from the same requirements. And someone must verify not only what changed, but whether the implementation still reflects intent.</p>
-        <div class="split" data-reveal style="margin-top:14px">
+        <div class="split mt-2" data-reveal>
           <div class="codeframe">
             <div class="codeframe__bar"><span>Spec interpreted</span></div>
             <pre><code>Specification
   → AI interpretation
-  → Source Code</code></pre>
+  → source code</code></pre>
           </div>
           <div class="codeframe">
             <div class="codeframe__bar"><span>Spec compiled</span></div>
             <pre><code>Typed Source Model
   → Compiler + Blueprints
-  → Source Code</code></pre>
+  → source code</code></pre>
           </div>
         </div>
       </div>
@@ -306,15 +306,15 @@ $ printf '===\nAPIs\n====\n+ Billing\n\n=== Billing ===\n\nSubscription\n=======
         <p class="lead" data-reveal>AI still finds the right change. Once a decision is in a blueprint, nobody reinvents it.</p>
         <div class="split" data-reveal>
           <div class="codeframe">
-            <div class="codeframe__bar"><span>Spec-driven AI workflow</span></div>
-            <pre><code>Update spec
+            <div class="codeframe__bar"><span>AI-assisted workflow</span></div>
+            <pre><code>Update requirements
   → AI interpretation
   → Generated changes
   → Review and correct</code></pre>
           </div>
           <div class="codeframe">
             <div class="codeframe__bar"><span>ModelHike workflow</span></div>
-            <pre><code>Update supported Source Model
+            <pre><code>Update Source Model
   → Validate
   → Compile
   → Verify</code></pre>
@@ -327,7 +327,7 @@ $ printf '===\nAPIs\n====\n+ Billing\n\n=== Billing ===\n\nSubscription\n=======
             <button role="tab" aria-selected="false" data-step="2" id="cs-2" tabindex="-1">2 · The change</button>
             <button role="tab" aria-selected="false" data-step="3" id="cs-3" tabindex="-1">3 · Validate</button>
             <button role="tab" aria-selected="false" data-step="4" id="cs-4" tabindex="-1">4 · Compile</button>
-            <button role="tab" aria-selected="false" data-step="5" id="cs-5" tabindex="-1">5 · Inspect impact</button>
+            <button role="tab" aria-selected="false" data-step="5" id="cs-5" tabindex="-1">5 · Review impact</button>
             <button role="tab" aria-selected="false" data-step="6" id="cs-6" tabindex="-1">6 · Still yours</button>
           </div>
           <div class="stepper__panel is-active" data-panel="1" role="tabpanel" aria-labelledby="cs-1">
@@ -352,27 +352,27 @@ $ printf '===\nAPIs\n====\n+ Billing\n\n=== Billing ===\n\nSubscription\n=======
             <h3>Validate</h3>
             <p>Run the compiler's structural and semantic checks.</p>
             <pre><code>$ modelhike validate --input billing.modelhike</code></pre>
-            <p class="caption" style="margin-top:10px">Example command · the complete fixture defines every referenced type (Plan, Customer)</p>
+            <p class="caption mt-1">Example command · the complete fixture defines every referenced type (Plan, Customer)</p>
           </div>
           <div class="stepper__panel" data-panel="4" role="tabpanel" aria-labelledby="cs-4" hidden>
             <h3>Compile</h3>
             <p>Load → Hydrate → Validate → Render → Persist.</p>
             <pre><code>$ modelhike generate --input billing.modelhike --blueprint api-nestjs-monorepo --container "Billing APIs"</code></pre>
-            <p class="caption" style="margin-top:10px">Example command · with <code style="font-size:inherit">--blueprint</code>, pass a target (<code style="font-size:inherit">--container</code>)</p>
+            <p class="caption mt-1">Example command · with <code>--blueprint</code>, pass a target (<code>--container</code>)</p>
           </div>
           <div class="stepper__panel" data-panel="5" role="tabpanel" aria-labelledby="cs-5" hidden>
-            <h3>Inspect impact</h3>
-            <p>Inspect the generated entity and validation definitions. Exact changes depend on the blueprint.</p>
+            <h3>Review impact</h3>
+            <p>Review the generated entity and validation definitions. Exact changes depend on the blueprint.</p>
             <pre><code>$ modelhike inspect Subscription --input billing.modelhike</code></pre>
-            <p class="caption" style="margin-top:10px">Example command · recorded before/after diffs are added when available</p>
+            <p class="caption mt-1">Example command · recorded before/after diffs are added when available</p>
           </div>
           <div class="stepper__panel" data-panel="6" role="tabpanel" aria-labelledby="cs-6" hidden>
             <h3>Still yours</h3>
-            <p>Behavior, tests, and review remain engineering work. Review the decision. Inspect the implementation. Verify the result.</p>
+            <p>Behavior, tests, and review remain engineering work. Review the decision. Check the generated code. Verify the result.</p>
           </div>
         </div>
 
-        <div class="rule-card" data-reveal style="margin-top:24px">
+        <div class="rule-card mt-3" data-reveal>
           <p class="rule-card__label">Direction of the project — not yet executable</p>
           <p>Richer rule modeling is on the roadmap — e.g. "a refund never exceeds the original charge" as a first-class declaration. Today, such rules live in code and tests.</p>
         </div>
@@ -388,7 +388,7 @@ $ printf '===\nAPIs\n====\n+ Billing\n\n=== Billing ===\n\nSubscription\n=======
         <p class="lead" data-reveal>Agents drive the loop: draft → validate → diagnose → fix → explain → approve → generate.</p>
         <p class="lead" data-reveal>The CLI returns structured JSON with <code>--format json</code>. Every diagnostic carries a stable code and a source location. An agent can drive validation and error-correction while a developer approves the important decisions.</p>
         <p class="pull" data-reveal>Use intelligence where judgment is needed. Use determinism where the rules are known.</p>
-        <p class="caption" data-reveal style="margin-top:14px">Deterministic means repeatable output from fixed model, blueprint, toolchain, and configuration inputs. It does not make an incorrect specification correct.</p>
+        <p class="caption mt-2" data-reveal>Deterministic means repeatable output from fixed model, blueprint, toolchain, and configuration inputs. It does not make an incorrect specification correct.</p>
       </div>
     </section>
 
@@ -398,19 +398,18 @@ $ printf '===\nAPIs\n====\n+ Billing\n\n=== Billing ===\n\nSubscription\n=======
         <span class="eyebrow" data-reveal>Direction of the project</span>
         <h2 id="roadmap-title" data-reveal>From modeling structure to modeling outcomes.</h2>
         <p class="lead" data-reveal>Application types and relationships are a foundation. But business software ultimately exists to produce meaningful outcomes. A payment is authorized. An order is fulfilled. A reservation is cancelled. A refund respects its limits.</p>
-        <p class="lead" data-reveal>ModelHike is evolving toward richer outcome and constraint modeling — business behavior expressed more directly, without the model prescribing every implementation algorithm.</p>
-        <p class="pull" data-reveal>Not simply more code from fewer lines. <em>More application meaning, expressed before implementation.</em></p>
-        <p class="caption" data-reveal style="margin-top:14px">Roadmap: outcome/constraint modeling, VS Code extension, plugin system.</p>
+        <p class="lead" data-reveal>ModelHike is evolving toward richer outcome and constraint modeling — business behavior expressed more directly, without the model prescribing every particular algorithm.</p>
+        <p class="pull" data-reveal>Not simply more code from fewer lines. <em>More application meaning, expressed before code.</em></p>
+        <p class="caption mt-2" data-reveal>Roadmap: outcome/constraint modeling, VS Code extension, plugin system.</p>
       </div>
     </section>
 
     <section class="closer minicloser" aria-label="Get started">
       <div class="container">
-        <h2>Compile the WHAT. Automate the HOW.</h2>
-        <p>ModelHike — Own the WHAT. Automate the HOW.</p>
+        <h2>Start with your first model.</h2>
         <div class="finale__cta">
-          <a class="cta-button cta-button--primary" href="https://docs.modelhike.com/quickstart/">Install the CLI <span class="cta-button__arrow" aria-hidden="true">→</span></a>
-          <a class="btn btn--on-dark btn--lg" href="index.html">Back to the story</a>
+          <a class="cta-button cta-button--primary" href="index.html#start">Install with Homebrew <span class="cta-button__arrow" aria-hidden="true">→</span></a>
+          <a class="action-link action-link--light" href="https://docs.modelhike.com/lab/">Try Live Lab</a>
         </div>
       </div>
     </section>
@@ -425,13 +424,13 @@ $ printf '===\nAPIs\n====\n+ Billing\n\n=== Billing ===\n\nSubscription\n=======
           <span class="brand__name">ModelHike</span>
         </a>
         <p class="footer__motto">Own the WHAT. Automate the HOW.</p>
-        <p class="footer__sub">The Source Model Compiler.</p>
+        <p class="footer__sub">The Source Model compiler.</p>
       </div>
       <div>
         <h4>Explore</h4>
         <nav aria-label="Explore">
           <a href="index.html#model-native">Model-Native</a>
-          <a href="labs.html">Labs</a>
+          <a href="https://docs.modelhike.com/lab/">Live Lab</a>
           <a href="language.html">Language</a>
           <a href="faq.html">FAQ</a>
         </nav>
@@ -441,7 +440,7 @@ $ printf '===\nAPIs\n====\n+ Billing\n\n=== Billing ===\n\nSubscription\n=======
         <nav aria-label="Resources">
           <a href="https://github.com/modelhike/modelhike" rel="noopener">GitHub</a>
           <a href="https://docs.modelhike.com/">Docs</a>
-          <a href="llms-full.txt">llms-full.txt</a>
+          <a href="llms-full.txt">For AI agents</a>
         </nav>
       </div>
     </div>
