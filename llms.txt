@@ -29,7 +29,7 @@
 
 ## Install
 
-Install Blood 0.0.25, then run:
+Install Blood, then run:
 
 ```sh
 brew install modelhike/tap/modelhike

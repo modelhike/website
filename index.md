@@ -104,7 +104,7 @@ Install, then validate your first model.
 brew install modelhike/tap/modelhike
 ```
 
-Homebrew uses Blood 0.0.25 to build the CLI; once installed, ModelHike runs without it. Available for macOS 15+ (Apple Silicon) and Linux x86-64/arm64; on Windows, use WSL.
+Homebrew uses Blood to build the CLI (the build selects the toolchain pinned by the release); once installed, ModelHike runs without it. Available for macOS 15+ (Apple Silicon) and Linux x86-64/arm64; on Windows, use WSL.
 
 [Explore the DSL](https://modelhike.com/language.html) · [Read the FAQ](https://modelhike.com/faq.html) · [GitHub](https://github.com/modelhike/modelhike)
 

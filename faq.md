@@ -63,7 +63,7 @@ Business knowledge in versioned, reviewable artifacts instead of buried in code.
 Richer outcome and constraint modeling: describing what the business promises — a payment authorized, a refund within limits — without prescribing every algorithm. This is the direction of the project, not a shipped feature.
 
 **How do I install the CLI?**
-Install Blood 0.0.25, then run `brew install modelhike/tap/modelhike`. Blood is needed to build the CLI during installation, not to run the installed binary. Homebrew supports macOS 15+ on Apple Silicon and Linux x86-64/arm64 through Homebrew on Linux; use WSL on Windows. See [Install](index.html#start) with Homebrew for the command and platform details.
+Install Blood, then run `brew install modelhike/tap/modelhike`. Blood is needed to build the CLI during installation, not to run the installed binary. Homebrew supports macOS 15+ on Apple Silicon and Linux x86-64/arm64 through Homebrew on Linux; use WSL on Windows. See [Install](index.html#start) with Homebrew for the command and platform details.
 
 **Can I try ModelHike without installing it?**
 Yes. [Live Lab](https://docs.modelhike.com/lab/) uses WebAssembly to run the same ModelHike engine in your browser. Edit HelpDesk, review diagnostics and verification evidence, simulate behavior, and preview generated files.

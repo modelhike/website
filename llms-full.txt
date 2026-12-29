@@ -15,7 +15,7 @@ Your app's behavior is hidden in your code.
 
 One rule. Five files. No single place to read it. When can a subscription be cancelled? Ask five files. The decision is buried. And AI makes it worse. Code got cheaper. Your attention didn’t.
 
-The trace animation visits five files — controller guard, service status check, schema optional field, a test carrying the real rule, a billing feature flag — each collecting a fragment of the answer. End stamp: No single place to read it.
+Trace lines connect the question to five files — controller guard, service status check, schema optional field, a test carrying the real rule, a billing feature flag — showing that each file carries a fragment of the answer. End stamp: No single place to read it.
 
 ### 3 · The answer
 Source code has a missing counterpart. Meet the Source Model.
@@ -116,7 +116,7 @@ brew install modelhike/tap/modelhike
 eval "$(brew shellenv)"
 modelhike --help
 
-Homebrew uses Blood 0.0.25 to build the CLI; once installed, ModelHike runs without it. Available for macOS 15+ (Apple Silicon) and Linux x86-64/arm64; on Windows, use WSL.
+Homebrew uses Blood to build the CLI (the build selects the toolchain pinned by the release); once installed, ModelHike runs without it. Available for macOS 15+ (Apple Silicon) and Linux x86-64/arm64; on Windows, use WSL.
 
 ## Language page (language.html)
 
@@ -187,7 +187,7 @@ Roadmap (labeled direction, not shipped features): richer outcome and constraint
 18. When not worthwhile? — Throwaway prototypes, single-endpoint utilities, fast-moving unknown domains, purely algorithmic apps.
 19. Business value? — Knowledge in versioned artifacts; business-level reviews; automated repeatable structure; options kept open.
 20. What's next? — Outcome/constraint modeling (a payment authorized, a refund within limits). Direction, not shipped.
-21. Install? — Install Blood 0.0.25, then `brew install modelhike/tap/modelhike`; Blood is needed during Homebrew's build, not at runtime. macOS 15+ Apple Silicon, Linux x86-64/arm64 through Homebrew on Linux, or Windows through WSL.
+21. Install? — Install Blood, then `brew install modelhike/tap/modelhike`; Blood is needed during Homebrew's build, not at runtime. macOS 15+ Apple Silicon, Linux x86-64/arm64 through Homebrew on Linux, or Windows through WSL.
 22. Try without installing? — Yes. The documentation site's WebAssembly lab lets you edit HelpDesk, review diagnostics and verification evidence, simulate behavior, and preview generated files in your browser.
 
 ## Product links

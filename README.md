@@ -55,7 +55,7 @@ Every quantitative claim on the site is measured or labeled. The avalanche count
 
 ## Install
 
-The recommended install path is `brew install modelhike/tap/modelhike`. Homebrew requires Blood 0.0.25 to build the CLI during installation; the installed binary does not need Blood at runtime. See [Install](https://modelhike.com/#start) with Homebrew for the command and platform details.
+The recommended install path is `brew install modelhike/tap/modelhike`. Homebrew requires Blood to build the CLI during installation; the installed binary does not need Blood at runtime. See [Install](https://modelhike.com/#start) with Homebrew for the command and platform details.
 
 ## Deploying
 
