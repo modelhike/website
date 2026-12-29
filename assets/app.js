@@ -16,7 +16,6 @@
   const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
   const wait = (ms) => new Promise(r => setTimeout(r, ms));
   const clamp01 = (v) => Math.min(1, Math.max(0, v));
-  const seg = (p, a, b) => clamp01((p - a) / (b - a));
   const ease = (t) => 1 - Math.pow(1 - t, 3);
 
   const TIMING = {
@@ -79,7 +78,6 @@
     return i;
   };
   if (animated) $$('[data-words]').forEach(el => wrapWords(el));
-  $$('[data-scrub]').forEach(el => { if (animated) wrapWords(el); });
 
   /* ---------- reveal on scroll ---------- */
   const revealEls = $$('[data-reveal], [data-words]');
@@ -188,113 +186,39 @@
     });
   }
   /* =============================================================
-   * #hidden — pinned scatter → fuse scroll sequence (≥900px, motion)
+   * #hidden — static trace lines from the question to each file
    * ============================================================= */
   const hviz = $('#hviz');
-  if (hviz && animated) {
-    const mq = matchMedia('(min-width: 900px)');
-    const section = hviz.closest('section');
+  if (hviz) {
     const stage = $('#hviz-stage');
-    const cards = $$('.tcard', stage);
+    const cards = stage ? $$('.tcard', stage) : [];
     const svg = $('#hviz-svg');
-    const beatLine = $('#hbeat-line');
-    const BEATS = [
-      'When can a subscription be cancelled? Ask five files.',
-      'The route guard controls who may cancel.',
-      'The service checks the subscription state.',
-      'The schema records when cancellation occurred.',
-      'A test keeps access open until period end.',
-      'Billing config decides whether mid-cycle cancellation is allowed.',
-      'And AI makes it worse. Code got cheaper. Your attention didn’t.',
-    ];
-    let beatIdx = 6;
-    let beatTimer = 0;
-    const setBeat = (i) => {
-      if (!beatLine || i === beatIdx) return;
-      beatIdx = i;
-      beatLine.classList.add('is-out');
-      clearTimeout(beatTimer);
-      beatTimer = setTimeout(() => {
-        beatLine.textContent = BEATS[i];
-        beatLine.classList.remove('is-out');
-      }, 200);
-    };
-
     const qcard = $('#hviz-q');
-    const frags = $$('#hviz-frags li');
-    let geo = null;
-    const measure = () => {
+
+    const drawTraceLines = () => {
+      if (!stage || !svg || !qcard || !cards.length) return;
       const sr = stage.getBoundingClientRect();
       const qr = qcard.getBoundingClientRect();
       const qx = qr.left - sr.left + qr.width / 2;
       const qy = qr.top - sr.top + qr.height;
-      geo = cards.map(c => {
-        const r = c.getBoundingClientRect();
-        return {
-          el: c,
-          tx: r.left - sr.left + r.width / 2,
-          ty: r.top - sr.top,
-          qx, qy,
-        };
-      });
       svg.setAttribute('viewBox', `0 0 ${sr.width} ${sr.height}`);
-      svg.innerHTML = geo.map(g =>
-        `<line x1="${g.qx}" y1="${g.qy}" x2="${g.tx}" y2="${g.ty}" pathLength="1"/>`).join('');
-    };
-    const lines = () => Array.from(svg.querySelectorAll('line'));
-
-    /* 5 visits evenly across 0→0.9 progress */
-    const drive = () => {
-      if (!mq.matches) return;
-      if (!geo) measure();
-      const sec = section.getBoundingClientRect();
-      const total = sec.height - innerHeight;
-      const p = clamp01(-sec.top / Math.max(total, 1));
-      const ls = lines();
-      geo.forEach((g, i) => {
-        const vp = seg(p, 0.05 + i * 0.165, 0.05 + i * 0.165 + 0.12);
-        if (ls[i]) {
-          // draw a solid segment while tracing, then settle into dashes
-          if (vp >= 1) { ls[i].style.strokeDasharray = '4 5'; ls[i].style.strokeDashoffset = '0'; }
-          else { ls[i].style.strokeDasharray = `${vp} 1`; ls[i].style.strokeDashoffset = '0'; }
-        }
-        const lit = vp > 0.55;
-        g.el.classList.toggle('is-visited', lit);
-        if (frags[i]) frags[i].classList.toggle('is-in', lit);
-      });
-      qcard.classList.toggle('is-stamped', p > 0.9);
-      // Slide the copy between scroll milestones.
-      setBeat(p < 0.12 ? 0 : p < 0.28 ? 1 : p < 0.45 ? 2 :
-        p < 0.61 ? 3 : p < 0.78 ? 4 : p < 0.9 ? 5 : 6);
-    };
-    /* enter/leave pinned mode when the 900px boundary is crossed (e.g. tablet rotate) */
-    const applyMode = () => {
-      if (mq.matches) {
-        section.classList.add('is-pin');
-        geo = null;
-        drive();
-      } else {
-        section.classList.remove('is-pin');
-        svg.innerHTML = '';
-        geo = null;
-        cards.forEach(c => c.classList.remove('is-visited'));
-        frags.forEach(f => f.classList.remove('is-in'));
-        if (qcard) qcard.classList.remove('is-stamped');
-        beatIdx = 6;
-        if (beatLine) {
-          clearTimeout(beatTimer);
-          beatLine.textContent = BEATS[6];
-          beatLine.classList.remove('is-out');
-        }
-      }
+      svg.innerHTML = cards.map(card => {
+        const r = card.getBoundingClientRect();
+        const tx = r.left - sr.left + r.width / 2;
+        const ty = r.top - sr.top;
+        return `<line x1="${qx}" y1="${qy}" x2="${tx}" y2="${ty}"/>`;
+      }).join('');
     };
 
-    let raf = 0;
-    const onScroll = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; drive(); }); };
-    addEventListener('scroll', onScroll, { passive: true });
-    addEventListener('resize', () => { geo = null; onScroll(); });
-    if (mq.addEventListener) mq.addEventListener('change', applyMode);
-    applyMode();
+    let traceFrame = 0;
+    const scheduleTraceLines = () => {
+      cancelAnimationFrame(traceFrame);
+      traceFrame = requestAnimationFrame(drawTraceLines);
+    };
+
+    scheduleTraceLines();
+    addEventListener('resize', scheduleTraceLines);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(scheduleTraceLines);
   }
 
   /* ---------- #source-model — file chips absorb into WHAT layer ---------- */
@@ -612,25 +536,6 @@
     addEventListener('resize', onScrollMn);
     if (mq.addEventListener) mq.addEventListener('change', applyMnMode);
     applyMnMode();
-  }
-
-  /* ---------- #model-native — scroll-scrubbed manifesto words ---------- */
-  const scrubEls = $$('[data-scrub]');
-  if (scrubEls.length && animated) {
-    const words = scrubEls.map(el => ({ el, ws: $$('.w', el) }));
-    const onScrub = () => {
-      const vh = innerHeight;
-      words.forEach(({ el, ws }) => {
-        const r = el.getBoundingClientRect();
-        if (r.bottom < 0 || r.top > vh) return;
-        // progress: 0 when element enters bottom, 1 when its middle hits 45% vh
-        const p = clamp01((vh * 0.9 - r.top) / (vh * 0.5));
-        const lit = Math.floor(p * ws.length);
-        ws.forEach((w, i) => { w.style.opacity = i <= lit ? '1' : '0.2'; });
-      });
-    };
-    addEventListener('scroll', onScrub, { passive: true });
-    onScrub();
   }
 
   /* ---------- #start command bar — typed once in view ---------- */
